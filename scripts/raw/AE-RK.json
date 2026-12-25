@@ -1,0 +1,456 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.6",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-24T11:41:21Z",
+    "timestamp_areas_base": "2026-12-24T10:49:24Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 1494329690,
+  "lat": 25.6971941,
+  "lon": 55.7798088,
+  "tags": {
+    "amenity": "pub",
+    "name": "Al Hamra Yacht Club",
+    "name:en": "Al Hamra Yacht Club"
+  }
+},
+{
+  "type": "node",
+  "id": 1881748186,
+  "lat": 25.6837938,
+  "lon": 55.7729752,
+  "tags": {
+    "amenity": "pub",
+    "name": "The Village English Pub",
+    "name:en": "The Village English Pub"
+  }
+},
+{
+  "type": "node",
+  "id": 1904289158,
+  "lat": 25.7378014,
+  "lon": 55.8881228,
+  "tags": {
+    "amenity": "bar",
+    "name": "Lobby Lounge Café and Bar Breeze",
+    "name:en": "Lobby Lounge Café and Bar Breeze"
+  }
+},
+{
+  "type": "node",
+  "id": 2325603635,
+  "lat": 25.6929796,
+  "lon": 55.7964248,
+  "tags": {
+    "name": "Al Hamra  Cellar",
+    "name:en": "Al Hamra Cellar",
+    "shop": "alcohol",
+    "website": "https://www.alhamracellar.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 2698213716,
+  "lat": 25.6836485,
+  "lon": 55.7728848,
+  "tags": {
+    "amenity": "bar",
+    "name": "Irish Pub",
+    "name:en": "Irish Pub"
+  }
+},
+{
+  "type": "node",
+  "id": 3281993153,
+  "lat": 25.7560556,
+  "lon": 55.9085302,
+  "tags": {
+    "name": "Alcoholic Beverages",
+    "name:en": "Alcoholic Beverages",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 3451600204,
+  "lat": 25.7632331,
+  "lon": 55.9556912,
+  "tags": {
+    "amenity": "bar",
+    "name": "Bunker Bar",
+    "name:en": "Bunker Bar"
+  }
+},
+{
+  "type": "node",
+  "id": 4405611295,
+  "lat": 25.8161763,
+  "lon": 55.9650134,
+  "tags": {
+    "name": "مثلجات طماشه",
+    "name:ar": "مثلجات طماشه",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4420914189,
+  "lat": 25.9301926,
+  "lon": 56.0466325,
+  "tags": {
+    "shop": "wine"
+  }
+},
+{
+  "type": "node",
+  "id": 4449217089,
+  "lat": 25.7860051,
+  "lon": 55.9395963,
+  "tags": {
+    "amenity": "pub"
+  }
+},
+{
+  "type": "node",
+  "id": 4473521697,
+  "lat": 25.7148903,
+  "lon": 55.9059620,
+  "tags": {
+    "name": "Awafi shed",
+    "name:en": "Awafi shed",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4473611989,
+  "lat": 25.8682240,
+  "lon": 56.0145686,
+  "tags": {
+    "name": "الرمس",
+    "name:ar": "الرمس",
+    "name:en": "Al Rams",
+    "name:fa": "الرمس",
+    "name:ur": "الرمس",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4685654701,
+  "lat": 25.7744797,
+  "lon": 55.9636035,
+  "tags": {
+    "amenity": "bar",
+    "name": "Russian Pub",
+    "name:en": "Russian Pub"
+  }
+},
+{
+  "type": "node",
+  "id": 5158573024,
+  "lat": 25.7551638,
+  "lon": 55.9203826,
+  "tags": {
+    "amenity": "bar",
+    "name": "Beit khui Salami",
+    "name:en": "Beit khui Salami"
+  }
+},
+{
+  "type": "node",
+  "id": 5906360188,
+  "lat": 25.6817341,
+  "lon": 55.7800305,
+  "tags": {
+    "name": "Spinneys",
+    "name:en": "Spinneys",
+    "opening_hours": "Sa-Th 09:00-23:00; Fr 10:00-23:00",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 6562292092,
+  "lat": 25.6543181,
+  "lon": 55.7966942,
+  "tags": {
+    "addr:street": "Al Aqeeq Street",
+    "amenity": "bar",
+    "name:en": "Premium Liqour"
+  }
+},
+{
+  "type": "node",
+  "id": 7247059288,
+  "lat": 25.8139511,
+  "lon": 55.9594454,
+  "tags": {
+    "amenity": "pub",
+    "check_date": "2026-02-04",
+    "cuisine": "german;sandwich;polish",
+    "level": "0",
+    "name:en": "Czech Pub",
+    "opening_hours": "-00:00"
+  }
+},
+{
+  "type": "node",
+  "id": 8745756132,
+  "lat": 25.6546319,
+  "lon": 55.7966854,
+  "tags": {
+    "addr:street": "شارع العقيق",
+    "name:en": "Richmond Trading Co. LLC RAK",
+    "phone": "072438843",
+    "shop": "alcohol",
+    "website": "https://www.richmondcellar.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 8745758320,
+  "lat": 25.6673055,
+  "lon": 55.7790690,
+  "tags": {
+    "addr:street": "Al Jazirah Al Hamra",
+    "name:en": "Super Cellar",
+    "phone": "072289579",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 8745761418,
+  "lat": 25.6606246,
+  "lon": 55.7984244,
+  "tags": {
+    "addr:street": "شارع الأكاسيا",
+    "name:en": "The Cellars RAK",
+    "phone": "072432630",
+    "shop": "alcohol",
+    "website": "http://www.thecellars.ae"
+  }
+},
+{
+  "type": "node",
+  "id": 8745831017,
+  "lat": 25.6649002,
+  "lon": 55.7989357,
+  "tags": {
+    "addr:street": "شارع الجايد",
+    "name:en": "JMK Cellars",
+    "phone": "072432025",
+    "shop": "alcohol",
+    "website": "https://www.jmkcellars.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 10620458875,
+  "lat": 25.6778106,
+  "lon": 55.7406633,
+  "tags": {
+    "amenity": "bar"
+  }
+},
+{
+  "type": "node",
+  "id": 12043010518,
+  "lat": 25.6628129,
+  "lon": 55.8007068,
+  "tags": {
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 13534319025,
+  "lat": 25.7269527,
+  "lon": 55.8459230,
+  "tags": {
+    "amenity": "bar",
+    "name": "Sahar Beach Bar"
+  }
+},
+{
+  "type": "way",
+  "id": 136713761,
+  "center": {
+    "lat": 25.7397526,
+    "lon": 55.8864291
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "yes",
+    "internet_access": "wlan",
+    "internet_access:fee": "yes",
+    "level": "0",
+    "name": "Beach Bar Breakers",
+    "name:en": "Beach Bar Breakers",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 136729385,
+  "center": {
+    "lat": 25.7379686,
+    "lon": 55.8877478
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "yes",
+    "level": "0",
+    "name": "Pool Bar Sunset Bar",
+    "name:en": "Pool Bar Sunset Bar",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 136729386,
+  "center": {
+    "lat": 25.7380189,
+    "lon": 55.8877079
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "yes",
+    "level": "0",
+    "name": "Pool Bar Sunset Bar",
+    "name:en": "Pool Bar Sunset Bar",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 337133197,
+  "center": {
+    "lat": 25.7694696,
+    "lon": 55.9377066
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 338586178,
+  "center": {
+    "lat": 25.7953006,
+    "lon": 55.9668925
+  },
+  "tags": {
+    "amenity": "nightclub",
+    "building": "yes",
+    "name": "الفحل",
+    "name:ar": "الفحل",
+    "name:en": "Stallion"
+  }
+},
+{
+  "type": "way",
+  "id": 338587365,
+  "center": {
+    "lat": 25.7964864,
+    "lon": 55.9631928
+  },
+  "tags": {
+    "amenity": "nightclub",
+    "building": "yes",
+    "name": "Little Manila",
+    "name:en": "Little Manila"
+  }
+},
+{
+  "type": "way",
+  "id": 338591863,
+  "center": {
+    "lat": 25.7974766,
+    "lon": 55.9529907
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Centurion International",
+    "name:en": "Centurion International",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "way",
+  "id": 338592095,
+  "center": {
+    "lat": 25.7956838,
+    "lon": 55.9599598
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "yes",
+    "cuisine": "arab",
+    "internet_access": "wlan",
+    "name": "Traditional Cafe",
+    "name:en": "Traditional Cafe"
+  }
+},
+{
+  "type": "way",
+  "id": 759818913,
+  "center": {
+    "lat": 25.6798060,
+    "lon": 55.7461350
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1139588158,
+  "center": {
+    "lat": 25.6782902,
+    "lon": 55.7412235
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1300169150,
+  "center": {
+    "lat": 25.6628885,
+    "lon": 55.8007576
+  },
+  "tags": {
+    "building": "yes",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "way",
+  "id": 1473588774,
+  "center": {
+    "lat": 25.8144863,
+    "lon": 55.9569300
+  },
+  "tags": {
+    "amenity": "bar",
+    "brewery": "yes",
+    "building": "yes",
+    "name": "Highlights",
+    "opening_hours": "09:00-18:00",
+    "website": "https://linktr.ee/highlightsrak"
+  }
+}
+
+  ]
+}

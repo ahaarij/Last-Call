@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Last Call — Compass</title>
+  <meta name="description" content="A compass that points to the nearest liquor store, nightclub or bar.">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Last Call">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/favicon.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-mode="liquor" data-view="compass">
+
+  <!-- Finder view (full screen, behind the chrome) -->
+  <section class="view-finder" id="finder" aria-label="Finder">
+    <div class="f-head">
+      <div class="f-name" id="fName">&nbsp;</div>
+      <div class="f-sub" id="fSub">&nbsp;</div>
+    </div>
+    <div class="f-stage">
+      <svg class="f-arrow" id="fArrow" viewBox="-100 -100 200 200" aria-hidden="true">
+        <path d="M0 74 V-70 M-50 -20 L0 -70 L50 -20"/>
+      </svg>
+      <div class="f-here" id="fHere" aria-hidden="true"></div>
+    </div>
+    <div class="f-foot">
+      <div class="f-dist" id="fDist">—</div>
+      <div class="f-dir" id="fDir">&nbsp;</div>
+    </div>
+  </section>
+
+  <!-- Waypoint view (game-style map) -->
+  <section class="view-game" id="game" aria-label="Waypoint map">
+    <div class="g-map" id="gMap"></div>
+    <div class="g-shade" aria-hidden="true"></div>
+    <div class="g-edge" id="gEdge" aria-hidden="true">
+      <svg viewBox="-20 -20 40 40"><path d="M0 -16 L14 12 L0 5 L-14 12 Z"/></svg>
+      <span id="gEdgeDist"></span>
+    </div>
+    <div class="g-hud">
+      <div class="g-tag" id="gTag">WAYPOINT</div>
+      <div class="g-name" id="gName">&nbsp;</div>
+      <div class="g-dist" id="gDist">&nbsp;</div>
+      <div class="g-turn" id="gTurn" hidden>
+        <svg class="g-turn-icon" id="gTurnIcon" viewBox="-20 -20 40 40" aria-hidden="true"></svg>
+        <div class="g-turn-text">
+          <div class="g-turn-dist" id="gTurnDist"></div>
+          <div class="g-turn-road" id="gTurnRoad"></div>
+        </div>
+      </div>
+    </div>
+    <button class="g-recenter" id="gRecenter" type="button" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3 L19 20 L12 16 L5 20 Z" fill="currentColor"/></svg>
+      RE-CENTER
+    </button>
+    <div class="g-trip">
+      <div class="g-status" id="gStatus"></div>
+      <div class="g-travel" role="group" aria-label="Travel mode">
+        <button type="button" data-travel="foot">WALK</button>
+        <button type="button" data-travel="car">DRIVE</button>
+      </div>
+    </div>
+    <div class="g-credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a></div>
+  </section>
+
+  <main class="app">
+    <header class="top">
+      <span aria-hidden="true"></span>
+      <div class="seg" role="tablist" aria-label="What to find">
+        <span class="seg-thumb" aria-hidden="true"></span>
+        <button role="tab" data-mode="liquor" aria-selected="true">Liquor</button>
+        <button role="tab" data-mode="club" aria-selected="false">Clubs</button>
+        <button role="tab" data-mode="bar" aria-selected="false">Bars</button>
+        <button role="tab" data-mode="home" aria-selected="false">Home</button>
+      </div>
+      <button class="icon-btn" id="settingsBtn" type="button" aria-label="Options" aria-haspopup="menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <circle cx="6" cy="12" r="1.9" fill="currentColor"/><circle cx="12" cy="12" r="1.9" fill="currentColor"/><circle cx="18" cy="12" r="1.9" fill="currentColor"/>
+        </svg>
+      </button>
+    </header>
+
+    <section class="compass-wrap">
+      <div class="compass" id="compass" role="img" aria-label="Compass">
+        <svg class="dial" viewBox="-200 -200 400 400" aria-hidden="true">
+          <g id="dialRot">
+            <g id="ticks"></g>
+            <path class="north-tri" d="M0 -141 L7.5 -127 L-7.5 -127 Z"/>
+          </g>
+          <g id="labels"></g>
+          <line class="heading-line" x1="0" y1="-178" x2="0" y2="-138"/>
+          <g id="cArrow" class="c-arrow">
+            <path d="M0 -84 L40 52 L0 30 L-40 52 Z"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="readout" aria-live="polite">
+      <div class="big" id="big"><span id="distNum">—</span><span class="unit" id="distUnit"></span></div>
+      <h1 class="name" id="placeName">Finding your location…</h1>
+      <p class="line" id="dirLine">&nbsp;</p>
+      <p class="line tertiary" id="addrLine">&nbsp;</p>
+      <button class="coords" id="coords" type="button">&nbsp;</button>
+      <p class="hint" id="hint" hidden></p>
+    </section>
+
+    <footer class="bar">
+      <button class="pill glass" id="listBtn" type="button">Nearby</button>
+      <a class="pill filled" id="goBtn" href="#" target="_blank" rel="noopener">Directions</a>
+    </footer>
+  </main>
+
+  <!-- onboarding -->
+  <div class="onboard" id="startOverlay" hidden>
+    <div class="onboard-body">
+      <img src="icons/icon-192.png" alt="" width="96" height="96">
+      <h2>Last Call</h2>
+      <ul class="features">
+        <li><b>Points the way</b><span>An arrow points to the nearest liquor store, club or bar.</span></li>
+        <li><b>Exact distance</b><span>Straight-line metres from your GPS position, corrected to true north.</span></li>
+        <li><b>Three views</b><span>Compass, Finder and a game-style Waypoint map. Switch in Settings.</span></li>
+      </ul>
+    </div>
+    <div class="onboard-foot">
+      <p class="fine" id="startNote">Uses your location and motion sensors on this device. Only map lookups leave your phone.</p>
+      <button class="pill filled wide" id="startBtn" type="button">Continue</button>
+    </div>
+  </div>
+
+  <!-- options menu (pull-down from the ••• button) -->
+  <div class="menu-catcher" id="menuCatcher" hidden></div>
+  <div class="menu" id="menu" role="menu" aria-hidden="true" aria-labelledby="settingsBtn">
+    <div class="menu-sec" id="viewList" role="group" aria-label="View">
+      <button type="button" role="menuitemradio" data-view="compass"><span class="m-check">✓</span><span class="m-label">Compass</span>
+        <svg class="m-ic" viewBox="0 0 28 28"><circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 6l4 11-4-2.5L10 17z" fill="currentColor"/></svg></button>
+      <button type="button" role="menuitemradio" data-view="finder"><span class="m-check">✓</span><span class="m-label">Finder</span>
+        <svg class="m-ic" viewBox="0 0 28 28"><path d="M14 23V6M7 12.5L14 5.5l7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" role="menuitemradio" data-view="game"><span class="m-check">✓</span><span class="m-label">Waypoint</span>
+        <svg class="m-ic" viewBox="0 0 28 28"><path d="M5 22c4-1 5-6 9-7s5-5 9-8" fill="none" stroke="#ff2d95" stroke-width="2.6" stroke-linecap="round"/><circle cx="23" cy="7" r="3" fill="#ff2d95"/><path d="M5 18l3 7-3-1.5L2 25z" fill="currentColor"/></svg></button>
+    </div>
+    <div class="menu-sec">
+      <label class="m-row" role="menuitemcheckbox"><span class="m-check"></span><span class="m-label">Haptics</span>
+        <input type="checkbox" class="switch small" id="hapticsToggle"></label>
+    </div>
+    <div class="menu-sec">
+      <button type="button" role="menuitem" id="menuHomes"><span class="m-check"></span><span class="m-label">Homes…</span>
+        <svg class="m-ic" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M6 10v9.5h4.5V15h3v4.5H18V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+
+  <!-- nearby sheet -->
+  <div class="scrim" id="sheetBackdrop" hidden></div>
+  <aside class="sheet" id="sheet" aria-hidden="true" aria-labelledby="sheetTitle" role="dialog">
+    <div class="sheet-top">
+      <button class="grabber" type="button" aria-label="Resize sheet"></button>
+      <div class="sheet-head">
+        <span></span>
+        <h3 id="sheetTitle">Nearby</h3>
+        <button class="close" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="sheet-scroll">
+      <button class="autoBtn" id="autoBtn" type="button" hidden>Go back to the nearest one</button>
+      <ul class="group" id="list"></ul>
+      <p class="group-head">Add a missing place</p>
+      <form class="group add" id="addForm">
+        <input id="addName" placeholder="Name" maxlength="60" autocomplete="off" enterkeyhint="done">
+        <button type="submit">Add Here</button>
+      </form>
+      <p class="group-foot">Saves the place at your current position, on this device only.</p>
+      <p class="group-foot credit">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. Magnetic model WMM2025.</p>
+    </div>
+  </aside>
+
+  <!-- settings sheet -->
+  <div class="scrim" id="settingsScrim" hidden></div>
+  <aside class="sheet" id="settingsSheet" aria-hidden="true" aria-labelledby="settingsTitle" role="dialog">
+    <div class="sheet-top">
+      <button class="grabber" type="button" aria-label="Resize sheet"></button>
+      <div class="sheet-head">
+        <span></span>
+        <h3 id="settingsTitle">Homes</h3>
+        <button class="close" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="sheet-scroll">
+      <p class="group-head first">Saved Homes</p>
+      <ul class="group" id="homeList"></ul>
+      <p class="group-head">Add a Home</p>
+      <div class="group add-home">
+        <input id="homeName" placeholder="Name (e.g. Home)" maxlength="40" autocomplete="off" enterkeyhint="next">
+        <input id="homeSearch" type="search" placeholder="Search address or building" autocomplete="off" enterkeyhint="search">
+      </div>
+      <ul class="group results" id="homeResults" hidden></ul>
+      <div class="group"><button class="row-btn" id="homeHere" type="button">Use My Current Location</button></div>
+      <p class="group-foot">You can also long-press anywhere on the Waypoint map.</p>
+
+    </div>
+  </aside>
+
+  <!-- dropped pin sheet -->
+  <div class="scrim" id="pinScrim" hidden></div>
+  <aside class="sheet small" id="pinSheet" aria-hidden="true" aria-labelledby="pinTitle" role="dialog">
+    <div class="sheet-top">
+      <button class="grabber" type="button" aria-label="Resize sheet"></button>
+      <div class="sheet-head">
+        <span></span>
+        <h3 id="pinTitle">Dropped Pin</h3>
+        <button class="close" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="sheet-scroll">
+      <p class="pin-meta" id="pinMeta"></p>
+      <div class="group"><button class="row-btn" id="pinGo" type="button">Go Here</button></div>
+      <p class="group-head">Save as Home</p>
+      <form class="group add" id="pinHomeForm">
+        <input id="pinHomeName" placeholder="Name" value="Home" maxlength="40" autocomplete="off" enterkeyhint="done">
+        <button type="submit">Save</button>
+      </form>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/magvar.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

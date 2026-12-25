@@ -1,0 +1,150 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.6",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-24T11:41:21Z",
+    "timestamp_areas_base": "2026-12-24T10:49:24Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 2935339422,
+  "lat": 25.5961169,
+  "lon": 56.3473004,
+  "tags": {
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 5435526312,
+  "lat": 25.1338622,
+  "lon": 56.3541178,
+  "tags": {
+    "name": "Abeer building materials",
+    "name:en": "Abeer building materials",
+    "shop": "interior_decoration"
+  }
+},
+{
+  "type": "node",
+  "id": 6909264085,
+  "lat": 25.1340382,
+  "lon": 56.2961354,
+  "tags": {
+    "name": "The cellars",
+    "name:en": "The cellars",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 6986844041,
+  "lat": 25.1294545,
+  "lon": 56.3577243,
+  "tags": {
+    "amenity": "bar"
+  }
+},
+{
+  "type": "node",
+  "id": 12222262001,
+  "lat": 25.6003499,
+  "lon": 56.3402228,
+  "tags": {
+    "addr:housenumber": "125590",
+    "addr:street": "P.O. Box",
+    "opening_hours": "Mo-Su 10:00-02:00",
+    "phone": "+97192043100",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 13465515101,
+  "lat": 25.4942791,
+  "lon": 56.3603013,
+  "tags": {
+    "addr:street": "Sandy Beach Hotel and Resort",
+    "name": "The Sandy Cellar",
+    "opening_hours": "Mo-Su 10:00-02:00",
+    "phone": "+971 54 306 5016",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 13882750305,
+  "lat": 25.1204344,
+  "lon": 56.3250841,
+  "tags": {
+    "addr:city": "Fujairah",
+    "addr:street": "Double Tree by Hilton, Al Maktoum Road",
+    "amenity": "bar",
+    "live_music": "no",
+    "min_age": "21",
+    "name": "StrEAT Culture",
+    "opening_hours": "Mo-Su 12:30-01:00"
+  }
+},
+{
+  "type": "node",
+  "id": 13891180158,
+  "lat": 25.1226004,
+  "lon": 56.3248007,
+  "tags": {
+    "addr:city": "Fujairah",
+    "addr:street": "First Floor, City Tower Hotel, Hamad Bin Abdullah Road, Town Centre",
+    "amenity": "bar",
+    "live_music": "yes",
+    "min_age": "21",
+    "name": "Manila Beats",
+    "opening_hours": "Mo-Su 21:00-03:00"
+  }
+},
+{
+  "type": "node",
+  "id": 13891317332,
+  "lat": 25.1605743,
+  "lon": 56.3515618,
+  "tags": {
+    "addr:city": "Fujairah",
+    "addr:street": "Fujairah Hotel & Resort - Al Sodah",
+    "amenity": "nightclub",
+    "live_music": "yes",
+    "min_age": "21",
+    "name": "Octagon",
+    "opening_hours": "Mo-Su 22:00-04:00"
+  }
+},
+{
+  "type": "node",
+  "id": 13891354858,
+  "lat": 25.1225051,
+  "lon": 56.3271024,
+  "tags": {
+    "addr:city": "Fujairah",
+    "addr:street": "Hamad Bin Abdulla Rd - Fujairah City Center",
+    "amenity": "bar",
+    "live_music": "yes",
+    "min_age": "21",
+    "name": "The Bar",
+    "opening_hours": "Mo-Su 17:00-03:00"
+  }
+},
+{
+  "type": "way",
+  "id": 176735166,
+  "center": {
+    "lat": 25.1603525,
+    "lon": 56.3539083
+  },
+  "tags": {
+    "shop": "alcohol"
+  }
+}
+
+  ]
+}

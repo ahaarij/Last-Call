@@ -1,0 +1,1508 @@
+/* Last Call — a compass that points at the nearest liquor store / club / bar.
+ *
+ * Heading:  iOS  → DeviceOrientationEvent.webkitCompassHeading (magnetic)
+ *           Android → 'deviceorientationabsolute' alpha (magnetic)
+ *           both corrected to TRUE north with the WMM2025 declination model,
+ *           and for screen rotation.
+ * Distance/bearing: Vincenty inverse on the WGS-84 ellipsoid (mm-level).
+ * Places: bundled UAE dataset (instant, offline) + live OpenStreetMap
+ *         Overpass lookups (anywhere in the world) + places you add yourself.
+ */
+(() => {
+  'use strict';
+
+  // ---------- config ----------
+  const MODES = {
+    liquor: {
+      label: 'liquor store', plural: 'Liquor stores',
+      q: (a) => `nwr["shop"~"^(alcohol|wine|liquor|spirits)$"](${a});` +
+                `nwr["shop"]["name"~"liquor|cellar|African ?(\\\\+|&|and) ?Eastern|High Spirit|Barracuda|^MMI",i](${a});`,
+    },
+    club: { label: 'nightclub', plural: 'Clubs', q: (a) => `nwr["amenity"="nightclub"](${a});` },
+    bar:  { label: 'bar', plural: 'Bars', q: (a) => `nwr["amenity"~"^(bar|pub|biergarten)$"](${a});` },
+    home: { label: 'home', plural: 'Homes', local: true },
+  };
+  const OVERPASS = [
+    'https://overpass-api.de/api/interpreter',
+    'https://overpass.kumi.systems/api/interpreter',
+    'https://overpass.private.coffee/api/interpreter',
+    'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
+  ];
+  const BUNDLE_BOX = { s: 22.6, n: 26.1, w: 51.5, e: 56.4 }; // UAE (+ borders) covered by data/uae.json
+  const RADII = [3000, 10000, 30000, 80000];
+  const LS = (k) => `lastcall:${k}`;
+
+  // ---------- state ----------
+  const S = {
+    mode: localStorage.getItem(LS('mode')) || 'liquor',
+    pos: null,              // {lat, lon, acc, alt, at, course, speed}
+    decl: 0, declAt: null,
+    magHeading: null, headingAt: 0, headingSrc: null, compassAcc: null,
+    screenAngle: 0,
+    places: { liquor: new Map(), club: new Map(), bar: new Map(), home: new Map() },
+    custom: null,           // a dropped pin you chose to go to
+    pin: null,
+    travel: localStorage.getItem(LS('travel')) || 'auto',
+    live: {},               // mode -> {center, radius, at, loading, failAt, exhausted}
+    pinned: null,           // place id or null (auto = nearest)
+    target: null,           // {place, dist, bearing}
+    ranked: [],
+    started: false,
+    aligned: false,
+    geoError: null,
+    view: localStorage.getItem(LS('view')) || 'compass',
+    haptics: localStorage.getItem(LS('haptics')) !== '0',
+  };
+  if (!MODES[S.mode]) S.mode = 'liquor';
+
+  const $ = (id) => document.getElementById(id);
+  const el = {
+    body: document.body, seg: document.querySelector('.seg'), compass: $('compass'), dialRot: $('dialRot'), ticks: $('ticks'), labels: $('labels'), cArrow: $('cArrow'),
+    big: $('big'), distNum: $('distNum'), distUnit: $('distUnit'), name: $('placeName'),
+    dirLine: $('dirLine'), addrLine: $('addrLine'), coords: $('coords'), hint: $('hint'), go: $('goBtn'),
+    overlay: $('startOverlay'), start: $('startBtn'), startNote: $('startNote'),
+    sheet: $('sheet'), backdrop: $('sheetBackdrop'), list: $('list'), listBtn: $('listBtn'),
+    sheetTitle: $('sheetTitle'), autoBtn: $('autoBtn'), addForm: $('addForm'), addName: $('addName'),
+    settingsBtn: $('settingsBtn'), settingsSheet: $('settingsSheet'), settingsScrim: $('settingsScrim'),
+    viewList: $('viewList'), hapticsToggle: $('hapticsToggle'), menu: $('menu'), menuCatcher: $('menuCatcher'), menuHomes: $('menuHomes'),
+    finder: $('finder'), fName: $('fName'), fSub: $('fSub'), fDist: $('fDist'), fDir: $('fDir'), fArrow: $('fArrow'),
+    gMap: $('gMap'), gTag: $('gTag'), gName: $('gName'), gDist: $('gDist'), gStatus: $('gStatus'),
+    gEdge: $('gEdge'), gEdgeDist: $('gEdgeDist'), gRecenter: $('gRecenter'),
+    gTurn: $('gTurn'), gTurnIcon: $('gTurnIcon'), gTurnDist: $('gTurnDist'), gTurnRoad: $('gTurnRoad'),
+    toast: $('toast'), homeList: $('homeList'), homeName: $('homeName'), homeSearch: $('homeSearch'),
+    homeResults: $('homeResults'), homeHere: $('homeHere'),
+    pinSheet: $('pinSheet'), pinScrim: $('pinScrim'), pinMeta: $('pinMeta'), pinGo: $('pinGo'),
+    pinHomeForm: $('pinHomeForm'), pinHomeName: $('pinHomeName'),
+  };
+
+
+
+  const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) ||
+                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  // ---------- geodesy ----------
+  const RAD = Math.PI / 180, DEG = 180 / Math.PI;
+  const norm360 = (a) => ((a % 360) + 360) % 360;
+  const shortest = (a) => ((a % 360) + 540) % 360 - 180; // → (-180, 180]
+
+  // Vincenty inverse (WGS-84). Returns {dist metres, bearing degrees true}.
+  function vincenty(lat1, lon1, lat2, lon2) {
+    const a = 6378137, f = 1 / 298.257223563, b = a * (1 - f);
+    const L = (lon2 - lon1) * RAD;
+    const U1 = Math.atan((1 - f) * Math.tan(lat1 * RAD));
+    const U2 = Math.atan((1 - f) * Math.tan(lat2 * RAD));
+    const sinU1 = Math.sin(U1), cosU1 = Math.cos(U1), sinU2 = Math.sin(U2), cosU2 = Math.cos(U2);
+    let λ = L, λp, iter = 0, sinσ, cosσ, σ, cos2α, cos2σm, sinλ, cosλ;
+    do {
+      sinλ = Math.sin(λ); cosλ = Math.cos(λ);
+      const t1 = cosU2 * sinλ, t2 = cosU1 * sinU2 - sinU1 * cosU2 * cosλ;
+      sinσ = Math.sqrt(t1 * t1 + t2 * t2);
+      if (sinσ === 0) return { dist: 0, bearing: 0 };
+      cosσ = sinU1 * sinU2 + cosU1 * cosU2 * cosλ;
+      σ = Math.atan2(sinσ, cosσ);
+      const sinα = cosU1 * cosU2 * sinλ / sinσ;
+      cos2α = 1 - sinα * sinα;
+      cos2σm = cos2α !== 0 ? cosσ - 2 * sinU1 * sinU2 / cos2α : 0;
+      const C = f / 16 * cos2α * (4 + f * (4 - 3 * cos2α));
+      λp = λ;
+      λ = L + (1 - C) * f * sinα * (σ + C * sinσ * (cos2σm + C * cosσ * (-1 + 2 * cos2σm * cos2σm)));
+    } while (Math.abs(λ - λp) > 1e-12 && ++iter < 200);
+    if (iter >= 200) return haversine(lat1, lon1, lat2, lon2);
+    const uSq = cos2α * (a * a - b * b) / (b * b);
+    const A = 1 + uSq / 16384 * (4096 + uSq * (-768 + uSq * (320 - 175 * uSq)));
+    const B = uSq / 1024 * (256 + uSq * (-128 + uSq * (74 - 47 * uSq)));
+    const Δσ = B * sinσ * (cos2σm + B / 4 * (cosσ * (-1 + 2 * cos2σm * cos2σm) -
+      B / 6 * cos2σm * (-3 + 4 * sinσ * sinσ) * (-3 + 4 * cos2σm * cos2σm)));
+    const dist = b * A * (σ - Δσ);
+    const brg = Math.atan2(cosU2 * sinλ, cosU1 * sinU2 - sinU1 * cosU2 * cosλ) * DEG;
+    return { dist, bearing: norm360(brg) };
+  }
+  function haversine(lat1, lon1, lat2, lon2) {
+    const φ1 = lat1 * RAD, φ2 = lat2 * RAD, dφ = φ2 - φ1, dλ = (lon2 - lon1) * RAD;
+    const h = Math.sin(dφ / 2) ** 2 + Math.cos(φ1) * Math.cos(φ2) * Math.sin(dλ / 2) ** 2;
+    const dist = 2 * 6371008.8 * Math.asin(Math.min(1, Math.sqrt(h)));
+    const brg = Math.atan2(Math.sin(dλ) * Math.cos(φ2), Math.cos(φ1) * Math.sin(φ2) - Math.sin(φ1) * Math.cos(φ2) * Math.cos(dλ)) * DEG;
+    return { dist, bearing: norm360(brg) };
+  }
+  // cheap planar approximation, only for pre-sorting candidates
+  const approx = (p, q) => {
+    const x = (q.lon - p.lon) * Math.cos((p.lat + q.lat) / 2 * RAD), y = q.lat - p.lat;
+    return Math.sqrt(x * x + y * y) * 111195;
+  };
+
+  const CARD = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
+  const cardinal = (b) => CARD[Math.round(norm360(b) / 22.5) % 16];
+
+  function fmtDist(m) {
+    if (m < 1000) return [String(Math.round(m)), 'm'];
+    if (m < 10000) return [(m / 1000).toFixed(2), 'km'];
+    if (m < 100000) return [(m / 1000).toFixed(1), 'km'];
+    return [String(Math.round(m / 1000)), 'km'];
+  }
+
+  // ---------- places ----------
+  // Same rules as scripts/build-uae-data.py, so live lookups can't bring back what the
+  // hand-checked bundle threw out (smoke shops, juice bars, barber "saloons", pool bars…).
+  const JUNK = /\bsmok(e|ers?|ing)\b|tobacco|vape|shisha|sheesha|hookah|juice|lassi|karak|\btea\b|coffee|saloon|salon|barber|snack|bakery|duty\s*free|tax\s*free|immigration|swimming|office|school|masjid|mosque|clinic|pharmacy|pool\s*(bar|deck)|poolbar/i;
+  const CURATED = { exclude: new Set(), owner: new Map() }; // owner: OSM id -> the mode the bundle files it under
+  function acceptable(mode, p) {
+    if (p.src !== 'live') return true;
+    if (CURATED.exclude.has(p.id)) return false;
+    const owner = CURATED.owner.get(p.id);
+    if (owner && owner !== mode) return false;          // e.g. a liquor store someone tagged as a bar
+    if (JUNK.test(p.name + ' ' + (p.tagText || ''))) return false;
+    if (p.unnamed && mode !== 'liquor') return false;   // an unnamed "bar" could be anything
+    return true;
+  }
+  function addPlace(mode, p) {
+    if (!acceptable(mode, p)) return;
+    const m = S.places[mode];
+    const old = m.get(p.id);
+    if (old && p.src === 'bundle' && old.src !== 'bundle') {
+      // bundle arrived after a cached live copy: keep the bundle's checked name/address
+      m.set(p.id, { ...old, name: p.name, addr: p.addr || old.addr, hours: old.hours || p.hours });
+      return;
+    }
+    if (old && old.src === 'bundle' && p.src === 'live') {
+      // live data may have fresher hours, but the bundle's name/category were hand-checked
+      m.set(p.id, { ...old, hours: p.hours || old.hours });
+      return;
+    }
+    m.set(p.id, p);
+  }
+
+  async function loadBundle() {
+    try {
+      const res = await fetch('data/uae.json');
+      const d = await res.json();
+      for (const id of d.exclude || []) CURATED.exclude.add(id);
+      for (const mode of Object.keys(MODES)) for (const r of d[mode] || []) CURATED.owner.set(r[5], mode);
+      // drop anything already cached from an older, unfiltered lookup
+      for (const mode of Object.keys(MODES)) {
+        for (const [id, p] of S.places[mode]) if (!acceptable(mode, p)) S.places[mode].delete(id);
+      }
+      for (const mode of Object.keys(MODES)) {
+        for (const [lat, lon, name, addr, hours, id] of d[mode] || []) {
+          addPlace(mode, { id, lat, lon, name, addr, hours, src: 'bundle' });
+        }
+      }
+    } catch (e) { console.warn('bundle', e); }
+  }
+
+  function loadSaved() {
+    for (const mode of Object.keys(MODES)) {
+      try {
+        const live = JSON.parse(localStorage.getItem(LS(`live:${mode}`)) || 'null');
+        if (live) {
+          for (const p of live.places) addPlace(mode, p);
+          S.live[mode] = { center: live.center, radius: live.radius, at: live.at, cached: true };
+        }
+      } catch {}
+      for (const p of mine(mode)) addPlace(mode, p);
+    }
+  }
+  const mine = (mode) => { try { return JSON.parse(localStorage.getItem(LS(`mine:${mode}`)) || '[]'); } catch { return []; } };
+
+  const inBundle = (p) => p && p.lat >= BUNDLE_BOX.s && p.lat <= BUNDLE_BOX.n && p.lon >= BUNDLE_BOX.w && p.lon <= BUNDLE_BOX.e;
+
+  function parseOverpass(json, mode) {
+    const out = [];
+    for (const e of json.elements || []) {
+      const t = e.tags || {};
+      const lat = e.lat ?? e.center?.lat, lon = e.lon ?? e.center?.lon;
+      if (lat == null) continue;
+      if (t.disused || t['disused:amenity'] || t['disused:shop']) continue;
+      const real = (t['name:en'] || t['brand:en'] || t.name || t.brand || '').trim();
+      const name = real || MODES[mode].label.replace(/^./, (c) => c.toUpperCase());
+      const tagText = [t.name, t['name:en'], t.brand, t.operator].filter(Boolean).join(' ');
+      const street = [t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' ');
+      const addr = [t['addr:place'] || t['addr:suburb'], street, t['addr:city']].filter(Boolean).join(', ');
+      out.push({ id: e.type[0] + e.id, lat: +lat.toFixed(6), lon: +lon.toFixed(6), name, addr, hours: t.opening_hours || '', src: 'live',
+                 ...(real ? {} : { unnamed: true }), ...(tagText ? { tagText } : {}) });
+    }
+    return out;
+  }
+
+  let goodEndpoint = 0;
+  async function overpass(query, timeoutMs) {
+    let lastErr;
+    for (let i = 0; i < OVERPASS.length; i++) {
+      const idx = (goodEndpoint + i) % OVERPASS.length;
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), timeoutMs);
+      try {
+        const res = await fetch(OVERPASS[idx], {
+          method: 'POST', body: 'data=' + encodeURIComponent(query), signal: ctl.signal,
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        });
+        const text = await res.text();
+        if (!res.ok || text.trimStart()[0] !== '{') throw new Error('HTTP ' + res.status);
+        const json = JSON.parse(text);
+        if (json.remark && /error|timed out/i.test(json.remark)) throw new Error(json.remark);
+        goodEndpoint = idx;
+        return json;
+      } catch (e) { lastErr = e; }
+      finally { clearTimeout(timer); }
+    }
+    throw lastErr;
+  }
+
+  function needLive(mode) {
+    if (MODES[mode].local) return false;
+    const L = S.live[mode], p = S.pos;
+    if (!p || !navigator.onLine) return false;
+    if (L?.loading) return false;
+    if (L?.failAt && Date.now() - L.failAt < 30000) return false;
+    if (!L || L.cached) return true;
+    const moved = approx(L.center, p);
+    if (L.exhausted) return moved > 20000;
+    if (inBundle(p)) return moved > L.radius / 2;
+    // outside the bundle: the nearest result is trustworthy only while it lies inside the searched circle
+    const nearest = S.mode === mode && S.ranked[0] ? S.ranked[0].dist : Infinity;
+    return moved + nearest > L.radius;
+  }
+
+  async function fetchLive(mode) {
+    const p = { lat: S.pos.lat, lon: S.pos.lon };
+    const L = (S.live[mode] = { ...(S.live[mode] || {}), loading: true });
+    render.status();
+    const radii = inBundle(p) ? [5000] : RADII;
+    try {
+      let found = [], radius = 0;
+      for (const r of radii) {
+        radius = r;
+        const area = `around:${r},${p.lat.toFixed(6)},${p.lon.toFixed(6)}`;
+        const q = `[out:json][timeout:25];(${MODES[mode].q(area)});out center tags;`;
+        const json = await overpass(q, r > 20000 ? 30000 : 15000);
+        found = parseOverpass(json, mode);
+        if (found.length) break;
+      }
+      for (const pl of found) addPlace(mode, pl);
+      S.live[mode] = { center: p, radius, at: Date.now(), exhausted: !found.length && !inBundle(p) };
+      try { localStorage.setItem(LS(`live:${mode}`), JSON.stringify({ center: p, radius, at: Date.now(), places: found.slice(0, 400) })); } catch {}
+    } catch (e) {
+      console.warn('overpass', e);
+      S.live[mode] = { ...L, loading: false, failAt: Date.now() };
+    }
+    S.live[mode].loading = false;
+    recompute();
+  }
+
+  // ---------- ranking ----------
+  function recompute() {
+    const p = S.pos;
+    if (!p) { render.all(); return; }
+    const places = [...S.places[S.mode].values()];
+    const pre = places.map((pl) => [approx(p, pl), pl]).sort((a, b) => a[0] - b[0]).slice(0, 15);
+    S.ranked = pre.map(([, pl]) => ({ place: pl, ...vincenty(p.lat, p.lon, pl.lat, pl.lon) }))
+                  .sort((a, b) => a.dist - b.dist);
+    let t = null;
+    if (S.custom) t = { place: S.custom, ...vincenty(p.lat, p.lon, S.custom.lat, S.custom.lon) };
+    else if (S.pinned) {
+      const pl = S.places[S.mode].get(S.pinned);
+      if (pl) t = { place: pl, ...vincenty(p.lat, p.lon, pl.lat, pl.lon) };
+      else S.pinned = null;
+    }
+    S.target = t || S.ranked[0] || null;
+    if (needLive(S.mode)) fetchLive(S.mode);
+    render.all();
+  }
+
+  // ---------- location ----------
+  let geoWatch = null;
+  function startGeo() {
+    if (!('geolocation' in navigator)) { S.geoError = 'This browser has no location support.'; render.all(); return; }
+    const sim = new URLSearchParams(location.search).get('at'); // testing: ?at=25.2048,55.2708
+    if (sim) {
+      const [lat, lon] = sim.split(',').map(Number);
+      onPos({ coords: { latitude: lat, longitude: lon, accuracy: 5, altitude: 0, heading: null, speed: 0 }, timestamp: Date.now() });
+      return;
+    }
+    if (geoWatch != null) return;
+    geoWatch = navigator.geolocation.watchPosition(onPos, onGeoErr, { enableHighAccuracy: true, maximumAge: 0, timeout: 30000 });
+  }
+  function onPos(pos) {
+    const c = pos.coords;
+    // ignore a much worse fix that arrives right after a good one (cell/wifi fallback)
+    if (S.pos && c.accuracy > S.pos.acc * 4 && c.accuracy > 50 && Date.now() - S.pos.at < 10000) return;
+    S.geoError = null;
+    S.pos = { lat: c.latitude, lon: c.longitude, acc: c.accuracy, alt: c.altitude || 0, altKnown: c.altitude != null, at: Date.now(),
+              course: c.heading, speed: c.speed };
+    if (!S.declAt || approx(S.declAt, S.pos) > 5000) {
+      try { S.decl = self.magvar.magvar(S.pos.lat, S.pos.lon, (S.pos.alt || 0) / 1000); } catch { S.decl = 0; }
+      S.declAt = { lat: S.pos.lat, lon: S.pos.lon };
+    }
+    recompute();
+  }
+  function onGeoErr(err) {
+    if (err.code === 1) {
+      S.geoError = isIOS
+        ? 'Location is blocked. Settings → Privacy & Security → Location Services → Safari Websites → “While Using”, then reload.'
+        : 'Location is blocked. Tap the lock icon next to the address → Permissions → Location → Allow, then reload.';
+    } else if (!S.pos) {
+      S.geoError = 'Waiting for a GPS fix… step outside or near a window.';
+    }
+    render.all();
+  }
+
+  // ---------- compass ----------
+  function readScreenAngle() {
+    const a = (screen.orientation && typeof screen.orientation.angle === 'number') ? screen.orientation.angle
+            : (typeof window.orientation === 'number' ? window.orientation : 0);
+    S.screenAngle = a;
+  }
+  function onOrientation(e) {
+    if (e.beta != null && e.gamma != null) S.tilt = { beta: e.beta, gamma: e.gamma, at: performance.now() };
+    let h = null, src = null;
+    if (typeof e.webkitCompassHeading === 'number' && e.webkitCompassHeading >= 0) {
+      h = e.webkitCompassHeading; src = 'ios';
+      S.compassAcc = typeof e.webkitCompassAccuracy === 'number' ? e.webkitCompassAccuracy : null;
+    } else if (e.alpha != null && (e.type === 'deviceorientationabsolute' || e.absolute === true)) {
+      // prefer the dedicated absolute event when the browser sends both
+      if (e.type === 'deviceorientation' && S.absAt && performance.now() - S.absAt < 1000) return;
+      if (e.type === 'deviceorientationabsolute') S.absAt = performance.now();
+      h = 360 - e.alpha; src = 'android';
+    } else {
+      return;
+    }
+    // iOS gives an already-tilt-compensated heading for the top of the device;
+    // add the screen rotation so the arrow is right in landscape too.
+    S.magHeading = norm360(h + S.screenAngle);
+    S.headingSrc = src;
+    if (!S.headingAt) render.status();
+    S.headingAt = performance.now();
+  }
+  let orientationAttached = false;
+  function attachOrientation() {
+    if (orientationAttached) return;
+    orientationAttached = true;
+    readScreenAngle();
+    window.addEventListener('deviceorientationabsolute', onOrientation);
+    window.addEventListener('deviceorientation', onOrientation);
+    if (screen.orientation) screen.orientation.addEventListener?.('change', readScreenAngle);
+    window.addEventListener('orientationchange', readScreenAngle);
+  }
+  const needsMotionPermission = () =>
+    typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function';
+
+  // true heading in degrees, or null
+  function trueHeading() {
+    const fresh = S.headingAt && performance.now() - S.headingAt < 2000;
+    if (fresh && S.magHeading != null) return norm360(S.magHeading + S.decl);
+    const simH = new URLSearchParams(location.search).get('heading');
+    if (simH != null) return norm360(+simH);
+    // no compass sensor: fall back to GPS course while moving
+    if (S.pos && S.pos.course != null && !isNaN(S.pos.course) && (S.pos.speed || 0) > 1) return S.pos.course;
+    return null;
+  }
+
+  // ---------- render ----------
+  const anim = { dial: 0, arrow: 0, last: 0, labelRot: null, liveAt: 0 };
+  const labelEls = [];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const polar = (deg, r) => [r * Math.sin(deg * RAD), -r * Math.cos(deg * RAD)];
+  const haptic = (ms) => { if (S.haptics && navigator.vibrate) navigator.vibrate(ms); };
+
+  function frame(t) {
+    const dt = Math.min(100, t - (anim.last || t)); anim.last = t;
+    const k = 1 - Math.exp(-dt / 70); // frame-rate-independent smoothing
+    const h = trueHeading();
+    const tgt = S.target;
+
+    anim.dial += shortest((h == null ? 0 : -h) - anim.dial) * k;           // dial / map rotation
+    const rel = tgt ? (h == null ? tgt.bearing : tgt.bearing - h) : anim.arrow;
+    anim.arrow += shortest(rel - anim.arrow) * k;                           // arrow relative to you
+
+    // facing the target? (hysteresis so it doesn't flicker) → one light haptic
+    let aligned = false;
+    if (tgt && h != null) {
+      const off = Math.abs(shortest(tgt.bearing - h));
+      aligned = S.aligned ? off < 7 : off < 4;
+    }
+    if (aligned !== S.aligned) {
+      S.aligned = aligned;
+      el.compass.classList.toggle('aligned', aligned);
+      el.finder.classList.toggle('aligned', aligned);
+      if (aligned) haptic(10);
+    }
+
+    if (S.view === 'compass') drawCompass(h, tgt);
+    else if (S.view === 'finder') el.fArrow.style.transform = `rotate(${anim.arrow.toFixed(2)}deg)`;
+    else if (S.view === 'game') game.frame(t, dt, h);
+
+    if (t - anim.liveAt > 120) { anim.liveAt = t; render.live(); }
+    requestAnimationFrame(frame);
+  }
+
+  function drawCompass(h, tgt) {
+    const rot = anim.dial;
+    el.dialRot.setAttribute('transform', `rotate(${rot.toFixed(2)})`);
+    // numbers and N/E/S/W orbit with the dial but stay upright
+    if (anim.labelRot == null || Math.abs(rot - anim.labelRot) > 0.05) {
+      anim.labelRot = rot;
+      for (const L of labelEls) {
+        const [x, y] = polar(L.deg + rot, L.r);
+        L.node.setAttribute('x', x.toFixed(2)); L.node.setAttribute('y', y.toFixed(2));
+      }
+    }
+    el.cArrow.setAttribute('transform', `rotate(${anim.arrow.toFixed(2)})`);
+    el.cArrow.style.display = tgt ? '' : 'none';
+    el.compass.classList.toggle('nosensor', h == null);
+  }
+
+  function buildDial() {
+    const NS = 'http://www.w3.org/2000/svg';
+    for (let d = 0; d < 360; d += 2) {
+      const major = d % 30 === 0;
+      const [x1, y1] = polar(d, major ? 144 : 150), [x2, y2] = polar(d, 170);
+      const ln = document.createElementNS(NS, 'line');
+      ln.setAttribute('x1', x1.toFixed(2)); ln.setAttribute('y1', y1.toFixed(2));
+      ln.setAttribute('x2', x2.toFixed(2)); ln.setAttribute('y2', y2.toFixed(2));
+      ln.setAttribute('class', 'tick' + (major ? ' major' : ''));
+      el.ticks.appendChild(ln);
+    }
+    const add = (deg, r, cls, text) => {
+      const t = document.createElementNS(NS, 'text');
+      t.setAttribute('class', cls); t.textContent = text;
+      el.labels.appendChild(t);
+      labelEls.push({ node: t, deg, r });
+    };
+    for (let d = 0; d < 360; d += 30) add(d, 188, 'deg', String(d));
+    [['N', 0], ['E', 90], ['S', 180], ['W', 270]].forEach(([c, d]) => add(d, 112, 'cardinal', c));
+  }
+
+  function dms(v, pos, neg) {
+    const total = Math.round(Math.abs(v) * 3600);
+    const d = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), s = total % 60;
+    return `${d}°${m}′${s}″ ${v >= 0 ? pos : neg}`;
+  }
+  const setText = (node, text) => { if (node.textContent !== text) node.textContent = text; };
+  const setHTML = (node, html) => { if (node.innerHTML !== html) node.innerHTML = html; };
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const isHere = (t, p) => t && p && t.dist <= Math.max(15, p.acc);
+
+  const render = {
+    all() { this.mode(); this.target(); if (nearby.state) this.list(); },
+    status() { this.target(); },
+    mode() {
+      el.body.dataset.mode = S.mode;
+      for (const b of document.querySelectorAll('.seg button')) b.setAttribute('aria-selected', String(b.dataset.mode === S.mode));
+      el.seg.dataset.pos = String(SEG_ORDER.indexOf(S.mode));
+      setText(el.sheetTitle, `Nearby ${MODES[S.mode].plural}`);
+    },
+    // everything that changes with position / target (≈1×/s)
+    target() {
+      const t = S.target, p = S.pos, live = S.live[S.mode], label = MODES[S.mode].label;
+      el.autoBtn.hidden = !S.pinned && !S.custom;
+      el.big.classList.remove('here');
+      el.finder.classList.remove('here');
+
+      if (p) {
+        setText(el.coords, `${dms(p.lat, 'N', 'S')}  ${dms(p.lon, 'E', 'W')}` +
+          (p.altKnown ? `  ·  ${Math.round(p.alt)} m Elevation` : '') + `  ·  ±${Math.round(p.acc)} m`);
+      } else {
+        setText(el.coords, S.geoError ? '' : 'Locating…');
+      }
+
+      let title, sub, dist = null, unit = '';
+      if (!p) {
+        title = S.geoError ? 'Location Needed' : 'Finding Your Location…';
+        sub = S.geoError || '\u00a0';
+      } else if (!t) {
+        if (S.mode === 'home') {
+          title = 'No Home Saved';
+          sub = 'Add one in Settings, or long-press the Waypoint map.';
+        } else {
+          title = live?.loading ? 'Searching Nearby…' : `No ${MODES[S.mode].plural} Found`;
+          sub = live?.loading ? '\u00a0' : live?.failAt ? 'Map server busy. Retrying…' : 'Nothing mapped within 80 km.';
+        }
+      } else {
+        title = t.place.name;
+        sub = [S.custom ? 'Dropped pin' : S.pinned ? (S.mode === 'home' ? 'Home' : 'Pinned') : `Nearest ${label}`,
+               t.place.addr, t.place.hours].filter(Boolean).join('  ·  ');
+        [dist, unit] = fmtDist(t.dist);
+      }
+      const here = isHere(t, p);
+
+      // Compass
+      setText(el.name, title);
+      if (!t) { setText(el.dirLine, p ? sub : (S.geoError || '\u00a0')); setText(el.addrLine, '\u00a0'); }
+      else setText(el.addrLine, sub);
+      if (here) { setText(el.distNum, 'You’re Here'); setText(el.distUnit, ''); el.big.classList.add('here'); }
+      else { setText(el.distNum, dist ?? '—'); setText(el.distUnit, unit); }
+
+      // Finder
+      setText(el.fName, title);
+      setText(el.fSub, t ? sub : (p ? '\u00a0' : sub));
+      if (here) { setText(el.fDist, 'Here'); el.finder.classList.add('here'); }
+      else setHTML(el.fDist, dist ? `${dist}<small>${unit}</small>` : '—');
+
+      // Waypoint
+      setText(el.gTag, S.custom ? 'DROPPED PIN' : S.mode === 'home' ? 'HOME' : S.pinned ? 'PINNED' : 'WAYPOINT');
+      setText(el.gName, t ? t.place.name : title);
+      setText(el.gDist, t ? (here ? 'YOU’RE HERE' : `${dist} ${unit.toUpperCase()}  ·  ${cardinal(t.bearing)}`) : '\u00a0');
+
+      setGo(t ? t.place : null);
+      this.hint();
+      game.sync();
+    },
+    // heading-dependent text (≈8×/s)
+    live() {
+      const t = S.target, p = S.pos;
+      if (!t || !p) { setText(el.fDir, '\u00a0'); return; }
+      const h = trueHeading();
+      let turn = '', fdir;
+      if (isHere(t, p)) fdir = 'It’s right around you';
+      else if (h == null) fdir = `${Math.round(t.bearing)}° ${cardinal(t.bearing)}`;
+      else {
+        const d = shortest(t.bearing - h), a = Math.abs(d), side = d > 0 ? 'right' : 'left';
+        turn = a < 5 ? 'Straight ahead' : `${Math.round(a)}° to your ${side}`;
+        fdir = a < 7 ? 'ahead' : a > 155 ? 'behind you' : `to your ${side}`;
+      }
+      setHTML(el.dirLine, `<b>${Math.round(t.bearing)}° ${cardinal(t.bearing)}</b>${turn ? `  ·  ${turn}` : ''}`);
+      setText(el.fDir, fdir);
+    },
+    hint() {
+      const h = trueHeading();
+      let html = '';
+      if (S.mode === 'home' && S.pos && !S.target) {
+        html = 'No home saved yet. <button type="button" id="addHomeBtn">Add a Home</button>';
+      } else if (S.pos && h == null && S.started) {
+        html = (isIOS && needsMotionPermission())
+          ? 'The compass is off. <button type="button" id="enableCmp">Turn On Compass</button>'
+          : 'No compass on this device. North is up.';
+      } else if (h != null && S.compassAcc != null && (S.compassAcc < 0 || S.compassAcc > 25)) {
+        html = 'Compass accuracy is low. Move your phone in a figure-8 to calibrate.';
+      }
+      el.hint.hidden = !html;
+      setHTML(el.hint, html);
+      const b = document.getElementById('enableCmp');
+      if (b) b.onclick = requestMotion;
+      const ah = document.getElementById('addHomeBtn');
+      if (ah) ah.onclick = () => { settings.set('large'); setTimeout(() => el.homeSearch.focus(), 350); };
+    },
+    list() {
+      const h = trueHeading();
+      const items = S.ranked.slice(0, 12);
+      if (S.target && !items.some((r) => r.place.id === S.target.place.id)) items.unshift(S.target);
+      if (!items.length) { setHTML(el.list, '<li class="empty">Nothing found yet.</li>'); return; }
+      el.list.innerHTML = '';
+      for (const r of items) {
+        const li = document.createElement('li');
+        const sel = S.target && r.place.id === S.target.place.id;
+        const rot = h == null ? r.bearing : r.bearing - h;
+        const [n, u] = fmtDist(r.dist);
+        li.innerHTML = `
+          <svg class="li-arrow" viewBox="-12 -12 24 24" style="transform:rotate(${rot.toFixed(1)}deg)" aria-hidden="true"><path d="M0 -10 L7 7 L0 3 L-7 7 Z" fill="currentColor"/></svg>
+          <div style="min-width:0"><div class="li-name">${esc(r.place.name)}</div><div class="li-meta"></div></div>
+          <div class="li-dist">${n} ${u}${sel ? ' <span class="check">✓</span>' : ''}</div>`;
+        li.querySelector('.li-meta').textContent =
+          [cardinal(r.bearing), r.place.addr, r.place.src === 'mine' ? 'Added by you' : ''].filter(Boolean).join('  ·  ');
+        if (r.place.src === 'mine') {
+          const del = document.createElement('button');
+          del.type = 'button'; del.className = 'li-del'; del.textContent = 'Delete';
+          del.onclick = (ev) => { ev.stopPropagation(); removeMine(r.place.id); };
+          li.querySelector('.li-meta').after(del);
+        }
+        li.onclick = () => {
+          S.custom = null;
+          S.pinned = (S.ranked[0] && S.ranked[0].place.id === r.place.id) ? null : r.place.id;
+          nearby.set(null); recompute();
+        };
+        el.list.appendChild(li);
+      }
+    },
+  };
+
+  function setGo(place) {
+    if (!place) { el.go.setAttribute('aria-disabled', 'true'); el.go.href = '#'; return; }
+    el.go.removeAttribute('aria-disabled');
+    el.go.href = mapsLink(place.lat, place.lon, place.name, true);
+  }
+  function mapsLink(lat, lon, name, directions) {
+    const ll = `${lat},${lon}`;
+    if (isIOS) return directions ? `https://maps.apple.com/?daddr=${ll}&q=${encodeURIComponent(name)}` : `https://maps.apple.com/?ll=${ll}&q=${encodeURIComponent(name)}`;
+    return directions ? `https://www.google.com/maps/dir/?api=1&destination=${ll}` : `https://www.google.com/maps/search/?api=1&query=${ll}`;
+  }
+
+  // ---------- sheets: medium / large detents, grabber, swipe to dismiss ----------
+  function makeSheet(root, scrim, onOpen, onClose) {
+    const top = root.querySelector('.sheet-top'), scroll = root.querySelector('.sheet-scroll');
+    const grabber = root.querySelector('.grabber'), closeB = root.querySelector('.close');
+    const api = { state: null, set };
+    const H = () => root.getBoundingClientRect().height || innerHeight * 0.94;
+    const detentY = (s) => (s === 'large' ? 0 : Math.max(0, H() - innerHeight * 0.52));
+    function set(state) {
+      api.state = state;
+      root.classList.remove('dragging');
+      if (!state) {
+        root.style.transform = '';
+        root.classList.remove('open');
+        root.setAttribute('aria-hidden', 'true');
+        scrim.hidden = true;
+        if (root.contains(document.activeElement)) document.activeElement.blur();
+        if (onClose) onClose();
+        return;
+      }
+      if (onOpen) onOpen();
+      if (!root.classList.contains('open')) api.openedAt = performance.now();
+      root.classList.add('open');
+      root.setAttribute('aria-hidden', 'false');
+      scrim.hidden = false;
+      root.style.transform = `translateY(${detentY(state)}px)`;
+    }
+    let y0 = 0, base = 0, last = 0, lastT = 0, vel = 0, active = false;
+    const begin = (y) => { active = true; y0 = last = y; lastT = performance.now(); vel = 0; base = detentY(api.state); root.classList.add('dragging'); };
+    const move = (y) => {
+      if (!active) return;
+      const now = performance.now();
+      vel = (y - last) / Math.max(1, now - lastT); last = y; lastT = now;
+      let ty = base + (y - y0);
+      if (ty < 0) ty *= 0.25; // rubber-band past the top
+      root.style.transform = `translateY(${ty}px)`;
+    };
+    const end = (y) => {
+      if (!active) return;
+      active = false;
+      const projected = base + (y - y0) + vel * 200;
+      const opts = [['large', detentY('large')], ['medium', detentY('medium')], [null, H()]];
+      opts.sort((a, b) => Math.abs(a[1] - projected) - Math.abs(b[1] - projected));
+      set(opts[0][0]);
+    };
+    top.addEventListener('pointerdown', (e) => { if (e.target.closest('.close')) return; top.setPointerCapture(e.pointerId); begin(e.clientY); });
+    top.addEventListener('pointermove', (e) => move(e.clientY));
+    top.addEventListener('pointerup', (e) => {
+      const moved = Math.abs(e.clientY - y0) > 6; end(e.clientY);
+      if (!moved && e.target === grabber) set(api.state === 'large' ? 'medium' : 'large');
+    });
+    top.addEventListener('pointercancel', (e) => end(e.clientY));
+    // pulling down from the top of the content also drags the sheet
+    let ty0 = null;
+    scroll.addEventListener('touchstart', (e) => { ty0 = scroll.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
+    scroll.addEventListener('touchmove', (e) => {
+      if (ty0 == null) return;
+      const y = e.touches[0].clientY;
+      if (!active && y - ty0 > 8) begin(ty0);
+      if (active) { e.preventDefault(); move(y); }
+    }, { passive: false });
+    scroll.addEventListener('touchend', (e) => { if (active) end(e.changedTouches[0].clientY); ty0 = null; });
+    closeB.addEventListener('click', () => set(null));
+    // ignore the tap that ends the gesture which opened the sheet (e.g. a long-press)
+    scrim.addEventListener('click', () => { if (performance.now() - (api.openedAt || 0) > 500) set(null); });
+    return api;
+  }
+  const nearby = makeSheet(el.sheet, el.backdrop, () => render.list());
+  const settings = makeSheet(el.settingsSheet, el.settingsScrim, () => renderHomes());
+  const pinSheet = makeSheet(el.pinSheet, el.pinScrim, null, () => game.clearPin());
+
+  // ---------- views ----------
+  const VIEWS = ['compass', 'finder', 'game'];
+  function setView(v) {
+    if (!VIEWS.includes(v)) v = 'compass';
+    S.view = v;
+    localStorage.setItem(LS('view'), v);
+    el.body.dataset.view = v;
+    for (const li of el.viewList.children) li.setAttribute('aria-checked', String(li.dataset.view === v));
+    document.querySelector('meta[name="theme-color"]').content = v === 'game' ? '#141a21' : '#000000';
+    if (v === 'game') game.show();
+    render.all();
+  }
+
+  // ---------- Waypoint: game-style map (MapLibre + OpenFreeMap vector tiles) ----------
+  const PINK = '#ff2d95';
+  const MODE_COLOR = { liquor: '#ff9230', club: '#db34f2', bar: '#00d2e0', home: '#6d7cff' };
+  const lerp = (a, b, e) => a + (b - a) * e;
+  const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+  const travelProfile = (t) => (S.travel !== 'auto' ? S.travel : (t && t.dist < 1500 ? 'foot' : 'car'));
+
+  const game = (() => {
+    let map = null, ready = false, libPromise = null, creating = null, player = null, pinMarker = null;
+    const G = {
+      lat: null, lon: null, zoom: 16, follow: true, blend: null,
+      route: null, cum: null, steps: [], routeKey: null, routeLen: 0, routeDur: 0, routeAt: 0, fetching: false,
+      lastPulse: 0, placesKey: '', progress: null,
+    };
+
+    const roadW = (scale) => ['interpolate', ['exponential', 1.5], ['zoom'],
+      12, ['*', scale, ['match', ['get', 'class'], ['motorway', 'trunk'], 2.2, ['primary', 'secondary'], 1.5, ['tertiary', 'minor'], 0.9, 0.5]],
+      18, ['*', scale, ['match', ['get', 'class'], ['motorway', 'trunk'], 30, ['primary', 'secondary'], 24, ['tertiary', 'minor'], 15, 9]]];
+    const ROADS = ['motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'minor', 'service'];
+    const NAME = ['coalesce', ['get', 'name:en'], ['get', 'name_en'], ['get', 'name:latin'], ['get', 'name']];
+    const STYLE = {
+      version: 8,
+      glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+      sources: { omt: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' } },
+      layers: [
+        { id: 'bg', type: 'background', paint: { 'background-color': '#1b222b' } },
+        { id: 'landcover', type: 'fill', source: 'omt', 'source-layer': 'landcover', paint: { 'fill-color': '#1d2a25', 'fill-opacity': 0.55 } },
+        { id: 'landuse', type: 'fill', source: 'omt', 'source-layer': 'landuse', paint: { 'fill-color': '#202832', 'fill-opacity': 0.5 } },
+        { id: 'park', type: 'fill', source: 'omt', 'source-layer': 'park', paint: { 'fill-color': '#1f3529', 'fill-opacity': 0.85 } },
+        { id: 'water', type: 'fill', source: 'omt', 'source-layer': 'water', paint: { 'fill-color': '#0d2b42' } },
+        { id: 'waterway', type: 'line', source: 'omt', 'source-layer': 'waterway', paint: { 'line-color': '#0d2b42', 'line-width': 2 } },
+        { id: 'aeroway', type: 'fill', source: 'omt', 'source-layer': 'aeroway', filter: ['==', ['geometry-type'], 'Polygon'], paint: { 'fill-color': '#252d37' } },
+        { id: 'paths', type: 'line', source: 'omt', 'source-layer': 'transportation', minzoom: 14,
+          filter: ['match', ['get', 'class'], ['path', 'track'], true, false],
+          paint: { 'line-color': '#3b4552', 'line-width': 1.2, 'line-dasharray': [2, 2] } },
+        { id: 'road-casing', type: 'line', source: 'omt', 'source-layer': 'transportation',
+          filter: ['match', ['get', 'class'], ROADS, true, false],
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': '#0c1015', 'line-width': roadW(1.35) } },
+        { id: 'road', type: 'line', source: 'omt', 'source-layer': 'transportation',
+          filter: ['match', ['get', 'class'], ROADS, true, false],
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': ['match', ['get', 'class'], ['motorway', 'trunk'], '#a3afbd', ['primary', 'secondary'], '#86909d', '#646e7a'], 'line-width': roadW(1) } },
+        { id: 'buildings', type: 'fill-extrusion', source: 'omt', 'source-layer': 'building', minzoom: 14,
+          paint: {
+            'fill-extrusion-color': '#2b3440',
+            'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 8],
+            'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
+            'fill-extrusion-opacity': 0.9,
+          } },
+        { id: 'road-label', type: 'symbol', source: 'omt', 'source-layer': 'transportation_name', minzoom: 14,
+          layout: {
+            'symbol-placement': 'line', 'text-field': NAME, 'text-font': ['Noto Sans Bold'],
+            'text-size': ['interpolate', ['linear'], ['zoom'], 14, 9.5, 18, 13], 'text-transform': 'uppercase',
+            'text-letter-spacing': 0.08, 'text-max-angle': 30, 'text-padding': 4,
+          },
+          paint: { 'text-color': '#c3ccd6', 'text-halo-color': '#0c1015', 'text-halo-width': 1.6 } },
+        { id: 'place-label', type: 'symbol', source: 'omt', 'source-layer': 'place',
+          filter: ['match', ['get', 'class'], ['city', 'town', 'village', 'suburb', 'quarter', 'neighbourhood'], true, false],
+          layout: {
+            'text-field': NAME, 'text-font': ['Noto Sans Bold'], 'text-transform': 'uppercase', 'text-letter-spacing': 0.16,
+            'text-size': ['match', ['get', 'class'], ['city', 'town'], 16, 12.5], 'text-max-width': 8,
+          },
+          paint: { 'text-color': '#e7ecf1', 'text-halo-color': 'rgba(10, 12, 16, .9)', 'text-halo-width': 2, 'text-opacity': 0.8 } },
+      ],
+    };
+
+    function loadLib() {
+      if (window.maplibregl) return Promise.resolve();
+      if (!libPromise) {
+        libPromise = new Promise((res, rej) => {
+          const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'vendor/maplibre/maplibre-gl.css';
+          document.head.appendChild(css);
+          const s = document.createElement('script'); s.src = 'vendor/maplibre/maplibre-gl.js';
+          s.onload = res; s.onerror = () => { libPromise = null; rej(new Error('maplibre failed to load')); };
+          document.head.appendChild(s);
+        });
+      }
+      return libPromise;
+    }
+
+    const line = (coords) => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: coords } });
+    const pointFC = (pl) => ({ type: 'FeatureCollection', features: pl ? [{ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [pl.lon, pl.lat] } }] : [] });
+
+    async function create() {
+      await loadLib();
+      const p = S.pos || { lat: 25.2048, lon: 55.2708 };
+      G.lat = p.lat; G.lon = p.lon;
+      map = new maplibregl.Map({
+        container: el.gMap, style: STYLE, center: [p.lon, p.lat], zoom: 16, pitch: 52, bearing: 0,
+        attributionControl: false, fadeDuration: 0, maxPitch: 65, dragRotate: true, touchPitch: true,
+        pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+      });
+      map.on('error', (e) => console.warn('map', e && e.error && e.error.message));
+      await new Promise((res) => map.once('load', res));
+
+      // places of the current type (tap to go there)
+      map.addSource('places', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+      map.addLayer({ id: 'places-dot', type: 'circle', source: 'places',
+        paint: { 'circle-color': ['get', 'color'], 'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 4, 17, 8],
+                 'circle-stroke-color': '#0b0f14', 'circle-stroke-width': 2, 'circle-pitch-alignment': 'map' } });
+      map.addLayer({ id: 'places-label', type: 'symbol', source: 'places', minzoom: 14.5,
+        layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Italic'], 'text-size': 11.5, 'text-offset': [0, 1.1],
+                  'text-anchor': 'top', 'text-max-width': 9, 'text-optional': true },
+        paint: { 'text-color': '#ffffff', 'text-halo-color': '#0b0f14', 'text-halo-width': 1.6 } });
+
+      // route
+      map.addSource('route', { type: 'geojson', data: line([]) });
+      const w = (a, b) => ['interpolate', ['linear'], ['zoom'], 12, a, 18, b];
+      map.addLayer({ id: 'route-glow', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': PINK, 'line-width': w(10, 30), 'line-opacity': 0.35, 'line-blur': 8 } });
+      map.addLayer({ id: 'route-casing', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': '#3d0420', 'line-width': w(6, 17) } });
+      map.addLayer({ id: 'route', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': PINK, 'line-width': w(3.5, 11) } });
+
+      // waypoint
+      map.addSource('target', { type: 'geojson', data: pointFC(null) });
+      map.addLayer({ id: 'target-pulse', type: 'circle', source: 'target',
+        paint: { 'circle-color': PINK, 'circle-opacity': 0.3, 'circle-radius': 22, 'circle-pitch-alignment': 'map', 'circle-blur': 0.3 } });
+      map.addLayer({ id: 'target-dot', type: 'circle', source: 'target',
+        paint: { 'circle-color': PINK, 'circle-radius': 10, 'circle-stroke-color': '#fff', 'circle-stroke-width': 3, 'circle-pitch-alignment': 'map' } });
+
+      // you: flat game-style arrow lying on the map + orbiting waypoint chevron
+      const me = document.createElement('div');
+      me.className = 'g-me';
+      me.innerHTML = '<svg class="g-orbit" viewBox="-60 -60 120 120"><path d="M0 -52 L9 -38 L0 -42 L-9 -38 Z"/></svg>' +
+                     '<svg class="g-player" viewBox="-30 -30 60 60"><path d="M0 -19 L13 15 L0 8 L-13 15 Z"/></svg>';
+      G.orbit = me.firstElementChild;
+      player = new maplibregl.Marker({ element: me, rotationAlignment: 'map', pitchAlignment: 'map' }).setLngLat([p.lon, p.lat]).addTo(map);
+
+      // gestures → stop following until Re-center. The follow camera moves the map every frame, which would
+      // cancel a gesture as it starts, so pause it as soon as a finger lands and leave follow once it moves.
+      const exitFollow = () => { if (G.follow) { G.follow = false; G.blend = null; el.gRecenter.hidden = false; } };
+      ['dragstart', 'zoomstart', 'rotatestart', 'pitchstart'].forEach((ev) => map.on(ev, (e) => { if (e.originalEvent) exitFollow(); }));
+      const cc = map.getCanvasContainer();
+      let t0 = null;
+      const opt = { passive: true, capture: true };
+      cc.addEventListener('touchstart', (e) => {
+        G.touching = true;
+        t0 = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        if (e.touches.length > 1) exitFollow();
+      }, opt);
+      cc.addEventListener('touchmove', (e) => {
+        if (t0 && (e.touches.length > 1 || Math.hypot(e.touches[0].clientX - t0.x, e.touches[0].clientY - t0.y) > 8)) exitFollow();
+      }, opt);
+      const endTouch = (e) => { if (!e.touches || !e.touches.length) { G.touching = false; t0 = null; G.resumeAt = performance.now() + 350; } };
+      cc.addEventListener('touchend', endTouch, opt);
+      cc.addEventListener('touchcancel', endTouch, opt);
+      cc.addEventListener('mousedown', (e) => { G.touching = true; t0 = { x: e.clientX, y: e.clientY }; }, true);
+      window.addEventListener('mousemove', (e) => { if (G.touching && t0 && Math.hypot(e.clientX - t0.x, e.clientY - t0.y) > 8) exitFollow(); });
+      window.addEventListener('mouseup', () => { if (G.touching) { G.touching = false; t0 = null; G.resumeAt = performance.now() + 350; } });
+      cc.addEventListener('wheel', exitFollow, opt);
+
+      // tap a place → go there
+      map.on('click', 'places-dot', (e) => {
+        const id = e.features && e.features[0] && e.features[0].properties.id;
+        if (!id) return;
+        S.custom = null; S.pinned = id; haptic(10); recompute();
+      });
+      map.on('mouseenter', 'places-dot', () => { map.getCanvas().style.cursor = 'pointer'; });
+      map.on('mouseleave', 'places-dot', () => { map.getCanvas().style.cursor = ''; });
+
+      // long-press (or right-click) → dropped pin
+      let lp = null;
+      const cancelLP = () => { if (lp) { clearTimeout(lp.timer); lp = null; } };
+      map.on('touchstart', (e) => {
+        cancelLP();
+        if (!e.originalEvent.touches || e.originalEvent.touches.length !== 1) return;
+        const pt = e.point;
+        lp = { pt, timer: setTimeout(() => { lp = null; haptic(15); openPin(map.unproject(pt)); }, 550) };
+      });
+      map.on('touchmove', (e) => { if (lp && Math.hypot(e.point.x - lp.pt.x, e.point.y - lp.pt.y) > 10) cancelLP(); });
+      map.on('touchend', cancelLP);
+      map.on('touchcancel', cancelLP);
+      map.on('contextmenu', (e) => openPin(e.lngLat));
+
+      ready = true;
+      sync();
+    }
+
+    function show() {
+      if (!creating) creating = create().catch((e) => { creating = null; setText(el.gStatus, 'MAP FAILED TO LOAD · CHECK CONNECTION'); console.warn(e); });
+      requestAnimationFrame(() => { if (map) map.resize(); });
+      sync();
+    }
+
+    function recenter() {
+      if (!map) return;
+      const c = map.getCenter();
+      G.blend = { t0: performance.now(), from: { lon: c.lng, lat: c.lat, zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch(), top: map.getPadding().top || 0 } };
+      G.follow = true;
+      el.gRecenter.hidden = true;
+    }
+
+    // ----- dropped pin -----
+    function openPin(ll) {
+      if (pinMarker) pinMarker.remove();
+      const elPin = document.createElement('div');
+      elPin.innerHTML = '<svg class="g-pin" viewBox="-17 -40 34 44"><path d="M0 2 C-4 -10 -14 -16 -14 -26 A14 14 0 1 1 14 -26 C14 -16 4 -10 0 2 Z"/><circle cx="0" cy="-26" r="5" fill="#fff"/></svg>';
+      pinMarker = new maplibregl.Marker({ element: elPin, anchor: 'bottom' }).setLngLat(ll).addTo(map);
+      S.pin = { lat: +ll.lat.toFixed(6), lon: +ll.lng.toFixed(6) };
+      openPinSheet();
+    }
+    function clearPin() { if (pinMarker) { pinMarker.remove(); pinMarker = null; } }
+
+    // ----- route geometry helpers -----
+    function nearestOnRoute(p, coords) {
+      const kx = 111320 * Math.cos(p.lat * RAD), ky = 110540;
+      let best = Infinity, idx = 0, bu = 0;
+      for (let i = 0; i < coords.length - 1; i++) {
+        const ax = (coords[i][0] - p.lon) * kx, ay = (coords[i][1] - p.lat) * ky;
+        const bx = (coords[i + 1][0] - p.lon) * kx, by = (coords[i + 1][1] - p.lat) * ky;
+        const dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy;
+        const u = L ? clamp(-(ax * dx + ay * dy) / L, 0, 1) : 0;
+        const d = Math.hypot(ax + u * dx, ay + u * dy);
+        if (d < best) { best = d; idx = i; bu = u; }
+      }
+      return { dist: best, idx, u: bu };
+    }
+    function cumulative(coords) {
+      const cum = [0];
+      for (let i = 1; i < coords.length; i++) {
+        const a = coords[i - 1], b = coords[i];
+        const kx = 111320 * Math.cos(a[1] * RAD);
+        cum.push(cum[i - 1] + Math.hypot((b[0] - a[0]) * kx, (b[1] - a[1]) * 110540));
+      }
+      return cum;
+    }
+
+    const MOD_ANGLE = { straight: 0, 'slight right': 45, right: 90, 'sharp right': 135, uturn: 180, 'sharp left': -135, left: -90, 'slight left': -45 };
+    function instruction(s) {
+      const road = s.name || s.ref || '';
+      const onto = road ? ` onto \u2068${road}\u2069` : '';  // isolate Arabic names from the English text
+      const m = s.modifier || 'straight';
+      switch (s.type) {
+        case 'arrive': return 'Arrive at destination';
+        case 'roundabout': case 'rotary': case 'exit roundabout': case 'exit rotary':
+          return s.exit ? `Roundabout: exit ${s.exit}${onto}` : `Take the roundabout${onto}`;
+        case 'roundabout turn': return `At the roundabout, turn ${m}${onto}`;
+        case 'merge': return `Merge${onto}`;
+        case 'on ramp': return `Take the ramp${onto}`;
+        case 'off ramp': return `Take the exit${onto}`;
+        case 'fork': return `Keep ${m.includes('left') ? 'left' : 'right'}${onto}`;
+        case 'continue': case 'new name': return m === 'straight' ? `Continue${onto}` : `Keep ${m}${onto}`;
+        default:
+          if (m === 'uturn') return 'Make a U-turn';
+          if (m === 'straight') return `Continue straight${onto}`;
+          return `Turn ${m}${onto}`;
+      }
+    }
+    function turnIcon(s) {
+      if (s.type === 'arrive') return '<circle class="dot" cx="0" cy="0" r="9"/>';
+      if (/roundabout|rotary/.test(s.type)) return '<circle cx="0" cy="2" r="8"/><path d="M0 18 V10 M8 -6 L14 -14 M14 -14 L5 -14 M14 -14 L14 -5"/>';
+      const a = MOD_ANGLE[s.modifier || 'straight'] ?? 0;
+      if (a === 180) return '<path d="M-7 16 V-4 A7 7 0 0 1 7 -4 V8 M1 2 L7 9 L13 2"/>';
+      // stem from below, then bend toward the turn direction
+      const r = a * RAD, ex = Math.sin(r) * 14, ey = -Math.cos(r) * 14 - 2;
+      const hx1 = ex - Math.sin(r - 0.6) * 9, hy1 = ey + Math.cos(r - 0.6) * 9;
+      const hx2 = ex - Math.sin(r + 0.6) * 9, hy2 = ey + Math.cos(r + 0.6) * 9;
+      return `<path d="M0 16 V-2 L${ex.toFixed(1)} ${ey.toFixed(1)} M${hx1.toFixed(1)} ${hy1.toFixed(1)} L${ex.toFixed(1)} ${ey.toFixed(1)} L${hx2.toFixed(1)} ${hy2.toFixed(1)}"/>`;
+    }
+
+    async function fetchRoute() {
+      const t = S.target, p = S.pos;
+      if (!t || !p || G.fetching || !navigator.onLine) return;
+      const prof = travelProfile(t);
+      const key = `${t.place.id}|${prof}`;
+      const now = performance.now();
+      if (G.routeKey === key && G.route) {
+        if (nearestOnRoute(p, G.route).dist < 45) return;         // still on the route
+        if (now - G.routeAt < 12000) return;                      // re-route at most every 12 s
+      } else if (G.routeKey === key && now - G.routeAt < 30000) return; // failed recently
+      G.fetching = true; G.routeAt = now;
+      sync(true);
+      const ll = `${p.lon.toFixed(6)},${p.lat.toFixed(6)};${t.place.lon},${t.place.lat}`;
+      const q = '?overview=full&geometries=geojson&steps=true';
+      const urls = [`https://routing.openstreetmap.de/routed-${prof}/route/v1/driving/${ll}${q}`];
+      if (prof === 'car') urls.push(`https://router.project-osrm.org/route/v1/driving/${ll}${q}`);
+      let r = null;
+      for (const u of urls) {
+        const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 9000);
+        try {
+          const j = await (await fetch(u, { signal: ctl.signal })).json();
+          if (j.code === 'Ok' && j.routes && j.routes[0]) { r = j.routes[0]; break; }
+        } catch {} finally { clearTimeout(timer); }
+      }
+      G.fetching = false;
+      const cur = S.target;
+      if (!cur || `${cur.place.id}|${travelProfile(cur)}` !== key) { G.routeKey = null; fetchRoute(); return; }
+      G.routeKey = key;
+      if (r) {
+        G.route = r.geometry.coordinates;
+        G.cum = cumulative(G.route);
+        G.routeLen = r.distance; G.routeDur = r.duration;
+        // map each manoeuvre to its position along the line
+        G.steps = [];
+        let from = 0;
+        for (const st of (r.legs[0] && r.legs[0].steps) || []) {
+          const loc = st.maneuver.location;
+          let bi = from, bd = Infinity;
+          for (let i = from; i < G.route.length; i++) {
+            const d = Math.abs(G.route[i][0] - loc[0]) + Math.abs(G.route[i][1] - loc[1]);
+            if (d < bd) { bd = d; bi = i; }
+            if (d < 1e-7) break;
+          }
+          from = bi;
+          G.steps.push({ type: st.maneuver.type, modifier: st.maneuver.modifier, exit: st.maneuver.exit, name: st.name, ref: st.ref, at: G.cum[bi] });
+        }
+      } else {
+        G.route = null; G.cum = null; G.steps = [];
+      }
+      sync();
+    }
+
+    // push target, places and route to the map; update the turn banner and trip line
+    function sync(skipFetch) {
+      if (S.view !== 'game') return;
+      const t = S.target, p = S.pos;
+      const prof = travelProfile(t);
+      for (const b of document.querySelectorAll('.g-travel button')) b.setAttribute('aria-pressed', String(b.dataset.travel === prof));
+
+      if (ready) {
+        const key = `${S.mode}|${S.places[S.mode].size}`;
+        if (key !== G.placesKey) {
+          G.placesKey = key;
+          const features = [...S.places[S.mode].values()].map((pl) => ({
+            type: 'Feature', properties: { id: pl.id, name: pl.name, color: MODE_COLOR[S.mode] },
+            geometry: { type: 'Point', coordinates: [pl.lon, pl.lat] },
+          }));
+          map.getSource('places').setData({ type: 'FeatureCollection', features });
+        }
+        map.getSource('target').setData(pointFC(t ? t.place : null));
+      }
+
+      const key = t ? `${t.place.id}|${prof}` : null;
+      const haveRoute = !!(t && p && G.route && G.routeKey === key);
+      let status = '', coords = [];
+      el.gTurn.hidden = true;
+      if (!p) status = 'WAITING FOR GPS';
+      else if (!t) status = '';
+      else if (isHere(t, p)) { status = 'YOU HAVE ARRIVED'; coords = []; }
+      else if (haveRoute) {
+        const near = nearestOnRoute(p, G.route);
+        const segLen = G.cum[near.idx + 1] - G.cum[near.idx];
+        const along = G.cum[near.idx] + near.u * segLen;
+        const total = G.cum[G.cum.length - 1] || 1;
+        const remain = Math.max(0, total - along);
+        coords = [[p.lon, p.lat], ...G.route.slice(near.idx + 1), [t.place.lon, t.place.lat]];
+        const secs = G.routeDur * (remain / total);
+        const eta = new Date(Date.now() + secs * 1000);
+        const mins = Math.max(1, Math.round(secs / 60));
+        status = `${mins} MIN  ·  ${fmtDist(remain).join(' ').toUpperCase()}  ·  ARRIVE ${eta.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+        const next = G.steps.find((s) => s.type !== 'depart' && s.at > along + 3);
+        if (next) {
+          el.gTurn.hidden = false;
+          setHTML(el.gTurnIcon, turnIcon(next));
+          setText(el.gTurnDist, next.type === 'arrive' ? fmtDist(Math.max(0, next.at - along)).join(' ').toUpperCase()
+                                                       : fmtDist(Math.max(0, next.at - along)).join(' ').toUpperCase());
+          setText(el.gTurnRoad, instruction(next));
+        }
+      } else {
+        coords = [[p.lon, p.lat], [t.place.lon, t.place.lat]];
+        status = G.fetching ? 'PLOTTING ROUTE…' : navigator.onLine ? 'NO ROUTE FOUND · STRAIGHT LINE' : 'OFFLINE · STRAIGHT LINE';
+      }
+      setText(el.gStatus, status);
+      if (ready) map.getSource('route').setData(line(coords));
+      if (!skipFetch) fetchRoute();
+    }
+
+    function frame(t, dt, h) {
+      const tgt = S.target, p = S.pos;
+      if (!ready || !p) return;
+
+      // glide between GPS fixes instead of jumping
+      const kp = 1 - Math.exp(-dt / 450);
+      G.lat += (p.lat - G.lat) * kp; G.lon += (p.lon - G.lon) * kp;
+      const heading = norm360(-anim.dial);
+      player.setLngLat([G.lon, G.lat]);
+      player.setRotation(heading);
+      G.orbit.style.display = tgt ? '' : 'none';
+      G.orbit.style.transform = `rotate(${anim.arrow.toFixed(2)}deg)`;
+
+      if (G.follow && !G.touching && t > (G.resumeAt || 0)) {
+        let zt = 16.6;
+        if (tgt) {
+          const mpp = tgt.dist / (Math.min(innerWidth, innerHeight) * 0.42);
+          zt = clamp(Math.log2(156543.03 * Math.cos(G.lat * RAD) / Math.max(mpp, 0.01)), 13, 17.4);
+        }
+        G.zoom += (zt - G.zoom) * (1 - Math.exp(-dt / 700));
+        const want = { lon: G.lon, lat: G.lat, zoom: G.zoom, bearing: heading, pitch: 52, top: innerHeight * 0.28 };
+        let cam = want;
+        if (G.blend) { // ease back from wherever the user left the camera
+          const e = easeOut(clamp((t - G.blend.t0) / 700, 0, 1)), f = G.blend.from;
+          cam = {
+            lon: lerp(f.lon, want.lon, e), lat: lerp(f.lat, want.lat, e), zoom: lerp(f.zoom, want.zoom, e),
+            bearing: f.bearing + shortest(want.bearing - f.bearing) * e, pitch: lerp(f.pitch, want.pitch, e), top: lerp(f.top, want.top, e),
+          };
+          if (e >= 1) G.blend = null;
+        }
+        map.jumpTo({ center: [cam.lon, cam.lat], zoom: cam.zoom, bearing: cam.bearing, pitch: cam.pitch,
+                     padding: { top: cam.top, bottom: 0, left: 0, right: 0 } });
+      }
+
+      // pulsing waypoint
+      if (t - G.lastPulse > 33) {
+        G.lastPulse = t;
+        const ph = (t % 1600) / 1600;
+        map.setPaintProperty('target-pulse', 'circle-radius', 12 + ph * 26);
+        map.setPaintProperty('target-pulse', 'circle-opacity', 0.45 * (1 - ph));
+      }
+
+      // waypoint off-screen → pink arrow on the screen edge pointing the way
+      if (tgt) {
+        const W = innerWidth, H = innerHeight;
+        const L = 44, R = W - 44, T = 170, B = H - 190;
+        const me = map.project([G.lon, G.lat]);
+        const sp = map.project([tgt.place.lon, tgt.place.lat]);
+        let a;
+        if (G.follow) a = anim.arrow;
+        else a = Math.atan2(sp.x - me.x, -(sp.y - me.y)) * DEG;
+        const facingAway = G.follow && Math.abs(shortest(anim.arrow)) > 100;
+        const onScreen = !facingAway && sp.x > L && sp.x < R && sp.y > T && sp.y < B;
+        if (onScreen) { el.gEdge.style.display = 'none'; }
+        else {
+          const ox = clamp(me.x, L, R), oy = clamp(me.y, T, B), ar = a * RAD;
+          const dx = Math.sin(ar), dy = -Math.cos(ar);
+          let s = Infinity;
+          if (dx > 1e-6) s = Math.min(s, (R - ox) / dx); else if (dx < -1e-6) s = Math.min(s, (L - ox) / dx);
+          if (dy > 1e-6) s = Math.min(s, (B - oy) / dy); else if (dy < -1e-6) s = Math.min(s, (T - oy) / dy);
+          if (!isFinite(s)) s = 0;
+          el.gEdge.style.display = 'block';
+          el.gEdge.style.transform = `translate(${(ox + dx * s).toFixed(1)}px, ${(oy + dy * s).toFixed(1)}px)`;
+          el.gEdge.firstElementChild.style.transform = `rotate(${a.toFixed(1)}deg)`;
+          setText(el.gEdgeDist, fmtDist(tgt.dist).join(' ').toUpperCase());
+        }
+      } else {
+        el.gEdge.style.display = 'none';
+      }
+    }
+
+    return { show, sync, frame, recenter, clearPin, resize: () => map && map.resize() };
+  })();
+
+  // ---------- homes, dropped pin, toast ----------
+  let toastTimer = null;
+  function toast(msg) {
+    setText(el.toast, msg);
+    el.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.toast.classList.remove('show'), 1800);
+  }
+
+  function addHome(name, lat, lon, addr) {
+    const p = { id: 'h' + Date.now(), lat: +(+lat).toFixed(6), lon: +(+lon).toFixed(6), name: (name || 'Home').trim() || 'Home', addr: addr || '', hours: '', src: 'mine' };
+    const list = mine('home'); list.push(p);
+    localStorage.setItem(LS('mine:home'), JSON.stringify(list));
+    addPlace('home', p);
+    renderHomes();
+    recompute();
+    toast(`Saved “${p.name}”`);
+    return p;
+  }
+
+  const HOUSE = '<svg class="home-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 10v9.5h4.5V15h3v4.5H18V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function renderHomes() {
+    const homes = mine('home');
+    el.homeList.innerHTML = '';
+    if (!homes.length) { el.homeList.innerHTML = '<li class="empty">No homes yet.</li>'; return; }
+    for (const h of homes) {
+      const li = document.createElement('li');
+      const d = S.pos ? fmtDist(vincenty(S.pos.lat, S.pos.lon, h.lat, h.lon).dist).join(' ') : '';
+      li.innerHTML = `${HOUSE}<div style="min-width:0"><div class="li-name"></div><div class="li-meta"></div></div><button type="button" class="li-del">Delete</button>`;
+      li.querySelector('.li-name').textContent = h.name;
+      li.querySelector('.li-meta').textContent = [d, h.addr || `${h.lat.toFixed(5)}, ${h.lon.toFixed(5)}`].filter(Boolean).join('  ·  ');
+      li.querySelector('.li-del').onclick = (ev) => { ev.stopPropagation(); removeMine(h.id, 'home'); renderHomes(); toast('Home deleted'); };
+      li.onclick = () => goHome(h.id);
+      el.homeList.appendChild(li);
+    }
+  }
+  function goHome(id) {
+    S.mode = 'home'; S.custom = null; S.pinned = id || null;
+    localStorage.setItem(LS('mode'), S.mode);
+    settings.set(null);
+    recompute();
+  }
+
+  let searchTimer = null, searchSeq = 0;
+  function homeSearch() {
+    clearTimeout(searchTimer);
+    const q = el.homeSearch.value.trim();
+    if (q.length < 3) { el.homeResults.hidden = true; el.homeResults.innerHTML = ''; return; }
+    searchTimer = setTimeout(async () => {
+      const seq = ++searchSeq;
+      const bias = S.pos ? `&lat=${S.pos.lat.toFixed(3)}&lon=${S.pos.lon.toFixed(3)}` : '';
+      let feats = [];
+      try {
+        const j = await (await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=6&lang=en${bias}`)).json();
+        feats = j.features || [];
+      } catch { feats = null; }
+      if (seq !== searchSeq) return;
+      el.homeResults.hidden = false;
+      el.homeResults.innerHTML = '';
+      if (!feats) { el.homeResults.innerHTML = '<li class="empty">Search needs an internet connection.</li>'; return; }
+      if (!feats.length) { el.homeResults.innerHTML = '<li class="empty">No matches.</li>'; return; }
+      for (const f of feats) {
+        const pr = f.properties || {}, [lon, lat] = f.geometry.coordinates;
+        const title = pr.name || [pr.housenumber, pr.street].filter(Boolean).join(' ') || 'Location';
+        const sub = [pr.street && pr.name ? pr.street : '', pr.district || pr.locality, pr.city, pr.country].filter(Boolean).join(', ');
+        const li = document.createElement('li');
+        li.innerHTML = `${HOUSE}<div style="min-width:0"><div class="li-name"></div><div class="li-meta"></div></div><span class="li-dist"></span>`;
+        li.querySelector('.li-name').textContent = title;
+        li.querySelector('.li-meta').textContent = sub;
+        if (S.pos) li.querySelector('.li-dist').textContent = fmtDist(vincenty(S.pos.lat, S.pos.lon, lat, lon).dist).join(' ');
+        li.onclick = () => {
+          addHome(el.homeName.value, lat, lon, [title, sub].filter(Boolean).join(', '));
+          el.homeSearch.value = ''; el.homeName.value = '';
+          el.homeResults.hidden = true; el.homeResults.innerHTML = '';
+        };
+        el.homeResults.appendChild(li);
+      }
+    }, 350);
+  }
+
+  function openPinSheet() {
+    const p = S.pin;
+    const d = S.pos ? `  ·  ${fmtDist(vincenty(S.pos.lat, S.pos.lon, p.lat, p.lon).dist).join(' ')} away` : '';
+    setText(el.pinMeta, `${dms(p.lat, 'N', 'S')}  ${dms(p.lon, 'E', 'W')}${d}`);
+    el.pinHomeName.value = 'Home';
+    pinSheet.set('medium');
+  }
+
+  function removeMine(id, mode = S.mode) {
+    const list = mine(mode).filter((p) => p.id !== id);
+    localStorage.setItem(LS(`mine:${mode}`), JSON.stringify(list));
+    S.places[mode].delete(id);
+    if (S.pinned === id) S.pinned = null;
+    recompute();
+  }
+
+  // ---------- options menu: iOS-style pull-down from the ••• button ----------
+  let menuOpen = false;
+  function openMenu() {
+    if (menuOpen) return;
+    menuOpen = true;
+    el.menu.classList.add('open');
+    el.menu.setAttribute('aria-hidden', 'false');
+    el.settingsBtn.setAttribute('aria-expanded', 'true');
+    el.menuCatcher.hidden = false;
+    haptic(8);
+  }
+  function closeMenu() {
+    if (!menuOpen) return;
+    menuOpen = false;
+    el.menu.classList.remove('open');
+    el.menu.setAttribute('aria-hidden', 'true');
+    el.settingsBtn.setAttribute('aria-expanded', 'false');
+    el.menuCatcher.hidden = true;
+    el.menu.querySelectorAll('.hl').forEach((b) => b.classList.remove('hl'));
+  }
+  function menuAction(btn) {
+    if (!btn) return;
+    if (btn.dataset.view) {
+      setView(btn.dataset.view);           // checkmark moves instantly…
+      haptic(8);
+      setTimeout(closeMenu, 140);          // …then the menu tucks away
+    } else if (btn === el.menuHomes) {
+      closeMenu();
+      settings.set('large');
+    }
+  }
+  function bindMenu() {
+    const btn = el.settingsBtn;
+    const itemAt = (x, y) => { const t = document.elementFromPoint(x, y); return t && t.closest('#menu button'); };
+    let press = null; // {id, x, y, wasOpen, dragged}
+    btn.addEventListener('pointerdown', (e) => {
+      press = { id: e.pointerId, x: e.clientX, y: e.clientY, wasOpen: menuOpen, dragged: false };
+      try { btn.setPointerCapture(e.pointerId); } catch {}
+      btn.classList.add('pressed');
+      if (!menuOpen) openMenu();             // opens on touch-down, like iOS
+    });
+    btn.addEventListener('pointermove', (e) => {
+      if (!press || e.pointerId !== press.id) return;
+      if (Math.hypot(e.clientX - press.x, e.clientY - press.y) > 10) press.dragged = true;
+      const it = itemAt(e.clientX, e.clientY);
+      el.menu.querySelectorAll('.hl').forEach((b) => { if (b !== it) b.classList.remove('hl'); });
+      if (it && !it.classList.contains('hl')) { it.classList.add('hl'); haptic(5); }
+    });
+    const release = (e) => {
+      if (!press || e.pointerId !== press.id) return;
+      btn.classList.remove('pressed');
+      const it = itemAt(e.clientX, e.clientY);
+      if (press.dragged && it) menuAction(it);                    // press-drag-release onto an option
+      else if (!press.dragged && press.wasOpen) closeMenu();      // tapping the button again closes it
+      el.menu.querySelectorAll('.hl').forEach((b) => b.classList.remove('hl'));
+      press = null;
+    };
+    btn.addEventListener('pointerup', release);
+    btn.addEventListener('pointercancel', (e) => { btn.classList.remove('pressed'); press = null; });
+    btn.addEventListener('click', (e) => { if (e.detail === 0) (menuOpen ? closeMenu() : openMenu()); }); // keyboard
+    el.menuCatcher.addEventListener('pointerdown', (e) => { e.preventDefault(); closeMenu(); });
+    for (const b of el.menu.querySelectorAll('button')) b.addEventListener('click', () => menuAction(b));
+  }
+
+  // ---------- segmented control: one big touch target, thumb follows the finger (like iOS) ----------
+  const SEG_ORDER = ['liquor', 'club', 'bar', 'home'];
+  function selectMode(mode) {
+    if (!MODES[mode]) return;
+    if (S.mode !== mode) {
+      S.mode = mode; S.pinned = null; S.custom = null;
+      localStorage.setItem(LS('mode'), S.mode);
+      haptic(8);
+      render.mode();          // paint the new state immediately…
+      recompute();            // …then do the work
+    } else {
+      render.mode();
+    }
+  }
+  function bindSegmented() {
+    const seg = el.seg, btns = [...seg.querySelectorAll('button')];
+    const indexAt = (x) => {
+      const r = seg.getBoundingClientRect();
+      return clamp(Math.floor((x - r.left) / (r.width / btns.length)), 0, btns.length - 1);
+    };
+    const show = (i) => { seg.dataset.pos = String(i); btns.forEach((b, j) => b.classList.toggle('pressed', j === i)); };
+    const clear = () => btns.forEach((b) => b.classList.remove('pressed'));
+    let pid = null;
+    seg.addEventListener('pointerdown', (e) => {
+      pid = e.pointerId;
+      try { seg.setPointerCapture(pid); } catch {}
+      show(indexAt(e.clientX));
+      e.preventDefault();
+    });
+    seg.addEventListener('pointermove', (e) => { if (e.pointerId === pid) show(indexAt(e.clientX)); });
+    seg.addEventListener('pointerup', (e) => {
+      if (e.pointerId !== pid) return;
+      pid = null; clear();
+      selectMode(SEG_ORDER[indexAt(e.clientX)]);
+    });
+    seg.addEventListener('pointercancel', () => { pid = null; clear(); render.mode(); });
+    // keyboard / assistive tech still activate the individual buttons
+    btns.forEach((b) => b.addEventListener('click', (e) => { if (e.detail === 0) selectMode(b.dataset.mode); }));
+  }
+
+  // ---------- start-up ----------
+  async function requestMotion() {
+    if (!needsMotionPermission()) { attachOrientation(); return; }
+    try {
+      const r = await DeviceOrientationEvent.requestPermission();
+      if (r === 'granted') { localStorage.setItem(LS('motion'), '1'); attachOrientation(); }
+      else S.motionDenied = true;
+    } catch { S.motionDenied = true; }
+    // Listen regardless: harmless if the browser sends nothing, and some
+    // browsers expose requestPermission but deliver events without it.
+    attachOrientation();
+    render.all();
+  }
+
+  function start() {
+    // iOS: the permission request must be the first thing in the tap handler
+    const motion = requestMotion();
+    S.started = true;
+    localStorage.setItem(LS('started'), '1');
+    el.overlay.hidden = true;
+    startGeo();
+    requestWakeLock();
+    motion.then(() => setTimeout(() => render.all(), 1500));
+  }
+
+  let wakeLock = null;
+  async function requestWakeLock() {
+    try { if ('wakeLock' in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); } } catch {}
+  }
+
+  function bind() {
+    el.start.addEventListener('click', start);
+    bindSegmented();
+    el.listBtn.addEventListener('click', () => nearby.set('medium'));
+    bindMenu();
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (menuOpen) closeMenu(); else if (pinSheet.state) pinSheet.set(null); else if (settings.state) settings.set(null); else if (nearby.state) nearby.set(null);
+    });
+    el.autoBtn.addEventListener('click', () => { S.pinned = null; S.custom = null; nearby.set(null); recompute(); });
+    el.gRecenter.addEventListener('click', () => game.recenter());
+    for (const b of document.querySelectorAll('.g-travel button')) {
+      b.addEventListener('click', () => {
+        S.travel = b.dataset.travel;
+        localStorage.setItem(LS('travel'), S.travel);
+        haptic(8);
+        game.sync();
+      });
+    }
+    el.homeSearch.addEventListener('input', homeSearch);
+    el.homeSearch.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); homeSearch(); } });
+    el.homeName.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); el.homeSearch.focus(); } });
+    el.homeHere.addEventListener('click', () => {
+      if (!S.pos) { toast('Waiting for your location…'); return; }
+      addHome(el.homeName.value, S.pos.lat, S.pos.lon, '');
+      el.homeName.value = '';
+    });
+    el.pinGo.addEventListener('click', () => {
+      const p = S.pin; if (!p) return;
+      S.custom = { id: 'pin', lat: p.lat, lon: p.lon, name: 'Dropped Pin', addr: `${dms(p.lat, 'N', 'S')} ${dms(p.lon, 'E', 'W')}`, hours: '', src: 'pin' };
+      S.pinned = null;
+      pinSheet.set(null);
+      recompute();
+    });
+    el.pinHomeForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const p = S.pin; if (!p) return;
+      addHome(el.pinHomeName.value, p.lat, p.lon, '');
+      pinSheet.set(null);
+    });
+
+    el.hapticsToggle.checked = S.haptics;
+    el.hapticsToggle.addEventListener('change', () => {
+      S.haptics = el.hapticsToggle.checked;
+      localStorage.setItem(LS('haptics'), S.haptics ? '1' : '0');
+      if (S.haptics) haptic(10);
+    });
+    el.coords.addEventListener('click', () => { if (S.pos) window.open(mapsLink(S.pos.lat, S.pos.lon, 'My Location', false), '_blank', 'noopener'); });
+    el.addForm.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const name = el.addName.value.trim();
+      if (!name || !S.pos) return;
+      const p = { id: 'u' + Date.now(), lat: +S.pos.lat.toFixed(6), lon: +S.pos.lon.toFixed(6), name, addr: '', hours: '', src: 'mine' };
+      const list = mine(S.mode); list.push(p);
+      localStorage.setItem(LS(`mine:${S.mode}`), JSON.stringify(list));
+      addPlace(S.mode, p);
+      el.addName.value = '';
+      recompute();
+    });
+
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && S.started) { requestWakeLock(); recompute(); } });
+    window.addEventListener('online', recompute);
+    // keep text readouts fresh (heading-dependent bits + staleness)
+    setInterval(() => { render.target(); if (nearby.state) render.list(); }, 1000);
+    window.addEventListener('resize', () => {
+      if (nearby.state) nearby.set(nearby.state);
+      if (settings.state) settings.set(settings.state);
+      game.resize();
+    });
+  }
+
+  async function init() {
+    buildDial();
+    bind();
+    setView(S.view);
+    loadSaved();
+    render.all();
+    requestAnimationFrame(frame);
+    await loadBundle();
+    recompute();
+
+    // Returning users: start straight away where the platform allows it.
+    let geoGranted = false;
+    try { geoGranted = (await navigator.permissions.query({ name: 'geolocation' })).state === 'granted'; } catch {}
+    const returning = localStorage.getItem(LS('started')) === '1';
+    if (new URLSearchParams(location.search).has('at')) geoGranted = true;
+    if (returning && (geoGranted || isIOS)) {
+      S.started = true;
+      startGeo();
+      requestWakeLock();
+      // On iOS events flow only if an earlier grant still holds; otherwise the hint shows a button.
+      attachOrientation();
+      render.all();
+    } else {
+      el.overlay.hidden = false;
+      if (isIOS && !navigator.standalone) {
+        el.startNote.textContent = 'Tip: tap Share → “Add to Home Screen” to install it like an app.';
+      }
+    }
+  }
+
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    const hadController = !!navigator.serviceWorker.controller;
+    const reg = navigator.serviceWorker.register('sw.js').catch(() => null);
+    // An installed app left open (iOS resumes it without reloading) would never look for a
+    // new version, so check whenever it comes back to the foreground, and hourly while open.
+    let lastCheck = Date.now();
+    const checkForUpdate = async () => {
+      if (Date.now() - lastCheck < 60e3) return;
+      lastCheck = Date.now();
+      try { (await reg)?.update(); } catch {}
+    };
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) checkForUpdate(); });
+    setInterval(checkForUpdate, 3600e3);
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (reloaded || !hadController) return; // first install: nothing to refresh
+      reloaded = true;
+      location.reload();
+    });
+  }
+
+  init();
+})();

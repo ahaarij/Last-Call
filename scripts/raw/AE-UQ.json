@@ -1,0 +1,92 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.6",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-24T11:41:21Z",
+    "timestamp_areas_base": "2026-12-24T10:49:24Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 2119044847,
+  "lat": 25.5875677,
+  "lon": 55.6514323,
+  "tags": {
+    "amenity": "bar"
+  }
+},
+{
+  "type": "node",
+  "id": 2119044903,
+  "lat": 25.5876476,
+  "lon": 55.6514430,
+  "tags": {
+    "name": "Barracuda",
+    "operator": "Barracuda",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 4473512995,
+  "lat": 25.5335327,
+  "lon": 55.5357761,
+  "tags": {
+    "name": "Uaq 📱 complain",
+    "name:en": "Uaq 📱 complain",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4481946992,
+  "lat": 25.4925125,
+  "lon": 55.5884411,
+  "tags": {
+    "name": "بب50",
+    "name:ar": "بب50",
+    "name:en": "Bob50",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 5112028124,
+  "lat": 25.5032899,
+  "lon": 55.5547294,
+  "tags": {
+    "amenity": "bar"
+  }
+},
+{
+  "type": "node",
+  "id": 12598872801,
+  "lat": 25.5474253,
+  "lon": 55.5375218,
+  "tags": {
+    "addr:street": "شارع الشيخ سعود بن راشد المعلا",
+    "level": "0",
+    "name": "Lighthouse Liquor Store",
+    "opening_hours": "Mo-Su 10:00-00:00",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "way",
+  "id": 1084469215,
+  "center": {
+    "lat": 25.5448244,
+    "lon": 55.5591921
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Pearl hotel liquor store",
+    "operator": "Pearl Hotel",
+    "shop": "alcohol"
+  }
+}
+
+  ]
+}

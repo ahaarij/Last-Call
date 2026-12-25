@@ -1,0 +1,410 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.6",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-24T11:41:21Z",
+    "timestamp_areas_base": "2026-12-24T10:49:24Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 2478773700,
+  "lat": 25.4023815,
+  "lon": 55.4273013,
+  "tags": {
+    "amenity": "pub"
+  }
+},
+{
+  "type": "node",
+  "id": 2478773757,
+  "lat": 25.4021440,
+  "lon": 55.4273013,
+  "tags": {
+    "amenity": "pub"
+  }
+},
+{
+  "type": "node",
+  "id": 4424407689,
+  "lat": 25.4048068,
+  "lon": 55.4295121,
+  "tags": {
+    "amenity": "bar",
+    "name": "Ajman Beach",
+    "name:en": "Ajman Beach"
+  }
+},
+{
+  "type": "node",
+  "id": 4428007591,
+  "lat": 25.3830256,
+  "lon": 55.5070997,
+  "tags": {
+    "name": "Tt",
+    "name:en": "Tt",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4428034189,
+  "lat": 25.3839052,
+  "lon": 55.5019817,
+  "tags": {
+    "name": "Bft/4619/1.10.16.",
+    "name:en": "Bft/4619/1.10.16.",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4441221589,
+  "lat": 25.4115014,
+  "lon": 55.4781226,
+  "tags": {
+    "name": "Hamood",
+    "name:en": "Hamood",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4441221690,
+  "lat": 25.4198076,
+  "lon": 55.5060008,
+  "tags": {
+    "name": "Jerf v/100",
+    "name:en": "Jerf v/100",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4473509793,
+  "lat": 25.3997089,
+  "lon": 55.5449263,
+  "tags": {
+    "name": "24",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4473513591,
+  "lat": 25.3862886,
+  "lon": 55.4806494,
+  "tags": {
+    "name": "Costing ajman sanaih",
+    "name:en": "Costing ajman sanaih",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4473527392,
+  "lat": 25.3242953,
+  "lon": 55.9878335,
+  "tags": {
+    "name": "المنامة",
+    "name:ar": "المنامة",
+    "name:en": "Manama",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4481946398,
+  "lat": 25.4153039,
+  "lon": 55.5442577,
+  "tags": {
+    "name": "Bft v/1735",
+    "name:en": "Bft v/1735",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4481970991,
+  "lat": 25.4178857,
+  "lon": 55.4928820,
+  "tags": {
+    "name": "Rib v/ 103",
+    "name:en": "Rib v/ 103",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4489404890,
+  "lat": 25.4254690,
+  "lon": 55.5039875,
+  "tags": {
+    "name": "V/40 madam. Jerf",
+    "name:en": "V/40 madam. Jerf",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4749426522,
+  "lat": 25.3783178,
+  "lon": 55.4731154,
+  "tags": {
+    "name": "near al barj garage",
+    "name:en": "near al barj garage",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4933337101,
+  "lat": 25.4025476,
+  "lon": 55.4835731,
+  "tags": {
+    "name": "Winer",
+    "name:en": "Winer",
+    "shop": "food",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4940867428,
+  "lat": 25.3924578,
+  "lon": 55.4615137,
+  "tags": {
+    "name": "Abeer",
+    "name:en": "Abeer",
+    "shop": "tailor",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4940961216,
+  "lat": 25.3846665,
+  "lon": 55.4429158,
+  "tags": {
+    "addr:street": "Ajman Ring Road",
+    "name": "Al Abeer Opticals",
+    "name:en": "Al Abeer Opticals",
+    "shop": "optician",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4941014580,
+  "lat": 25.4103706,
+  "lon": 55.4470748,
+  "tags": {
+    "addr:street": "21 Street",
+    "name": "Al Abeer Cargo Services",
+    "name:en": "Al Abeer Cargo Services",
+    "shop": "yes",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4941448589,
+  "lat": 25.3888372,
+  "lon": 55.4682185,
+  "tags": {
+    "addr:city": "النعيمية",
+    "addr:housenumber": "600 st",
+    "addr:street": "شارع الإتحاد",
+    "air_conditioning": "yes",
+    "amenity": "cafe",
+    "bar": "yes",
+    "cuisine": "coffee_shop;fast_food;breakfast",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Casa Cafe",
+    "opening_hours": "24/24",
+    "outdoor_seating": "no",
+    "phone": "00971581082544",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 4942611623,
+  "lat": 25.3999961,
+  "lon": 55.4484298,
+  "tags": {
+    "addr:street": "19 Street",
+    "amenity": "bar",
+    "name": "Al Zaeem Billiardo & Games Hall",
+    "name:en": "Al Zaeem Billiardo & Games Hall",
+    "source": "Kaart Ground Survey 2017",
+    "sport": "billiards"
+  }
+},
+{
+  "type": "node",
+  "id": 4944405514,
+  "lat": 25.4007402,
+  "lon": 55.4416347,
+  "tags": {
+    "addr:street": "80 Street",
+    "name": "Abeer",
+    "name:en": "Abeer",
+    "shop": "mobile_phone",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4952701150,
+  "lat": 25.3913054,
+  "lon": 55.4374783,
+  "tags": {
+    "addr:street": "Abad bin Bashar Street",
+    "name": "Al Abeer Cutting Saloon",
+    "name:en": "Al Abeer Cutting Saloon",
+    "shop": "hairdresser",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4987245825,
+  "lat": 25.3937997,
+  "lon": 55.4613279,
+  "tags": {
+    "amenity": "bar",
+    "name": "أستور عجمان ١",
+    "name:ar": "أستور عجمان ١"
+  }
+},
+{
+  "type": "node",
+  "id": 4987250224,
+  "lat": 25.4153433,
+  "lon": 55.4527496,
+  "tags": {
+    "amenity": "bar",
+    "name": "أستور عجمان المينه",
+    "name:ar": "أستور عجمان المينه"
+  }
+},
+{
+  "type": "node",
+  "id": 5159087921,
+  "lat": 25.3936908,
+  "lon": 55.4614201,
+  "tags": {
+    "amenity": "pub"
+  }
+},
+{
+  "type": "node",
+  "id": 5210853224,
+  "lat": 25.4154234,
+  "lon": 55.4531910,
+  "tags": {
+    "name": "Alco Market",
+    "name:en": "Alco Market",
+    "name:ru": "ДютиФри",
+    "shop": "wine"
+  }
+},
+{
+  "type": "node",
+  "id": 5210853225,
+  "lat": 25.3938750,
+  "lon": 55.4615560,
+  "tags": {
+    "name": "Alco Market",
+    "name:en": "Alco Market",
+    "name:ru": "Алкомаркет",
+    "shop": "wine"
+  }
+},
+{
+  "type": "node",
+  "id": 5215775422,
+  "lat": 25.4160675,
+  "lon": 55.4534819,
+  "tags": {
+    "opening_hours": "Mo-Su 10:00-12:00, 16:00-19:00, 20:00-22:00",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "way",
+  "id": 444307402,
+  "center": {
+    "lat": 25.4205684,
+    "lon": 55.4408909
+  },
+  "tags": {
+    "amenity": "pub",
+    "building": "yes",
+    "name": "Marina",
+    "name:en": "Marina",
+    "smoking": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 456735799,
+  "center": {
+    "lat": 25.3707893,
+    "lon": 55.4691515
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Unisat",
+    "name:en": "Unisat",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "way",
+  "id": 845234854,
+  "center": {
+    "lat": 25.4275740,
+    "lon": 55.5293494
+  },
+  "tags": {
+    "building": "yes",
+    "name:en": "Unisat Ajman",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "way",
+  "id": 1304051587,
+  "center": {
+    "lat": 25.4226521,
+    "lon": 55.4415150
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "yes",
+    "name": "Zanzibar",
+    "opening_hours": "Mo-Su 11:00-23:30"
+  }
+},
+{
+  "type": "way",
+  "id": 1533998211,
+  "center": {
+    "lat": 25.4193371,
+    "lon": 55.4406087
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Oscars Grand Cellar",
+    "name:ru": "Алкоголь",
+    "shop": "alcohol"
+  }
+}
+
+  ]
+}

@@ -1,0 +1,397 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.6",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-24T11:41:21Z",
+    "timestamp_areas_base": "2026-12-24T10:49:24Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 4327412590,
+  "lat": 25.3378162,
+  "lon": 55.3936880,
+  "tags": {
+    "addr:street": "way 68511351",
+    "amenity": "bar"
+  }
+},
+{
+  "type": "node",
+  "id": 4424224094,
+  "lat": 25.2876087,
+  "lon": 55.8823238,
+  "tags": {
+    "name": "Right",
+    "name:en": "Right",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4424224095,
+  "lat": 25.2820331,
+  "lon": 55.8784154,
+  "tags": {
+    "name": "Left",
+    "name:en": "Left",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4424265491,
+  "lat": 25.3137335,
+  "lon": 55.5439207,
+  "tags": {
+    "name": "Al Qarain",
+    "name:en": "Al Qarain",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4441177206,
+  "lat": 25.3572608,
+  "lon": 55.5728390,
+  "tags": {
+    "name": "Rehmaniah dr/vld",
+    "name:en": "Rehmaniah dr/vld",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4441190093,
+  "lat": 25.2806582,
+  "lon": 55.4575705,
+  "tags": {
+    "name": "Malia signal",
+    "name:en": "Malia signal",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4441190291,
+  "lat": 25.3572229,
+  "lon": 55.5728533,
+  "tags": {
+    "name": "4.10.16",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4441190292,
+  "lat": 25.3234502,
+  "lon": 55.6490752,
+  "tags": {
+    "name": "Murad aluminium casting",
+    "name:en": "Murad aluminium casting",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4441190390,
+  "lat": 25.3416756,
+  "lon": 55.4396343,
+  "tags": {
+    "name": "Khazamia v6(veel change)",
+    "name:en": "Khazamia v6(veel change)",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4441221689,
+  "lat": 25.3241288,
+  "lon": 55.6470478,
+  "tags": {
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4473440309,
+  "lat": 25.2951351,
+  "lon": 55.4274724,
+  "tags": {
+    "name": "Al arbi",
+    "name:en": "Al arbi",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4473512994,
+  "lat": 25.3793654,
+  "lon": 55.6327672,
+  "tags": {
+    "name": "Zobair",
+    "name:en": "Zobair",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4473512997,
+  "lat": 25.2963126,
+  "lon": 55.5884361,
+  "tags": {
+    "name": "456 brashi",
+    "name:en": "456 brashi",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4473611991,
+  "lat": 25.3192397,
+  "lon": 55.4332146,
+  "tags": {
+    "name": "I-Grafic",
+    "name:en": "I-Grafic",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4489368594,
+  "lat": 25.3487350,
+  "lon": 55.4469060,
+  "tags": {
+    "name": "Veel chng v/5",
+    "name:en": "Veel chng v/5",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4489391891,
+  "lat": 25.3396746,
+  "lon": 55.4271075,
+  "tags": {
+    "name": "40 v store. Samnan",
+    "name:en": "40 v store. Samnan",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4489404889,
+  "lat": 25.2883769,
+  "lon": 55.5238765,
+  "tags": {
+    "name": "Somfy reinstall 2458",
+    "name:en": "Somfy reinstall 2458",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4520685490,
+  "lat": 25.3103973,
+  "lon": 55.4061546,
+  "tags": {
+    "amenity": "bar"
+  }
+},
+{
+  "type": "node",
+  "id": 4663165891,
+  "lat": 25.2771422,
+  "lon": 55.4543892,
+  "tags": {
+    "name": "ADMMI Store",
+    "name:en": "ADMMI Store",
+    "shop": "hardware"
+  }
+},
+{
+  "type": "node",
+  "id": 4748916426,
+  "lat": 25.3177671,
+  "lon": 55.4480644,
+  "tags": {
+    "addr:street": "University Road, Sharjah",
+    "amenity": "pub",
+    "cuisine": "german",
+    "internet_access": "wlan",
+    "name": "Doner Kebab;D🏺ner Kebab®",
+    "name:en": "Doner Kebab",
+    "opening_hours": "24/7",
+    "phone": "06 5550144"
+  }
+},
+{
+  "type": "node",
+  "id": 4919816723,
+  "lat": 25.3194798,
+  "lon": 55.3873664,
+  "tags": {
+    "name": "Abeer Crystal",
+    "name:en": "Abeer Crystal",
+    "shop": "yes",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4926900976,
+  "lat": 25.3049309,
+  "lon": 55.3801621,
+  "tags": {
+    "addr:street": "25 Street",
+    "name": "Al Tadbeer Bakery",
+    "name:en": "Al Tadbeer Bakery",
+    "shop": "bakery",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4929592681,
+  "lat": 25.3595757,
+  "lon": 55.3882610,
+  "tags": {
+    "name": "Al Shiraa Al Kabeer Hardware",
+    "name:en": "Al Shiraa Al Kabeer Hardware",
+    "shop": "hardware",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4937036486,
+  "lat": 25.3386032,
+  "lon": 55.3967624,
+  "tags": {
+    "addr:street": "Talaha Bin Obaid Allah Street",
+    "name": "Abeer Al Ward Ready Made",
+    "name:en": "Abeer Al Ward Ready Made",
+    "shop": "yes",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4938731355,
+  "lat": 25.3527377,
+  "lon": 55.3865189,
+  "tags": {
+    "addr:street": "Um Al Tarafa Street",
+    "name": "Al Maha Al Kabeera Roaster",
+    "name:en": "Al Maha Al Kabeera Roaster",
+    "shop": "food",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4942989158,
+  "lat": 25.3446043,
+  "lon": 55.4035877,
+  "tags": {
+    "addr:street": "University City Road",
+    "name": "Qashabeer Gems Trading",
+    "name:en": "Qashabeer Gems Trading",
+    "shop": "jewelry",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 5242299121,
+  "lat": 25.3474629,
+  "lon": 55.4791664,
+  "tags": {
+    "amenity": "bar"
+  }
+},
+{
+  "type": "node",
+  "id": 5432741524,
+  "lat": 25.3696419,
+  "lon": 55.3935609,
+  "tags": {
+    "name:ru": "лучший фреш",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 5919365242,
+  "lat": 25.3218510,
+  "lon": 55.3861498,
+  "tags": {
+    "name": "al balloon al kabeer",
+    "shop": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7719767621,
+  "lat": 25.3351810,
+  "lon": 55.4161230,
+  "tags": {
+    "contact:email": "mmjagda00@gmail.com",
+    "contact:facebook": "https://facebook.com/al.kabeer.3538",
+    "contact:phone": "+971 50 796 9281;+971 6 554 2254",
+    "contact:website": "https://www.alkabeerjewellery.com/",
+    "name": "Al Kabeer Jewellers",
+    "opening_hours": "Fr 16:00-23:00; Mo-Th,Sa-Su 10:00-23:00",
+    "operator": "Al Kabeer Jewellers LLC",
+    "shop": "jewelry"
+  }
+},
+{
+  "type": "node",
+  "id": 7719767622,
+  "lat": 25.3560127,
+  "lon": 55.3874824,
+  "tags": {
+    "contact:email": "mmjagda00@gmail.com",
+    "contact:facebook": "https://facebook.com/al.kabeer.3538",
+    "contact:phone": "+971 50 796 9281;+971 55 491 3777;+971 6 562 2288",
+    "contact:website": "https://alkabeerjewellery.com/",
+    "name": "Al Kabeer Jewellers",
+    "opening_hours": "Fr 09:00-11:30,16:00-23:00;Mo-Th,Sa-Su 09:00-23:00",
+    "operator": "Al Kabeer Jewellers LLC",
+    "shop": "jewelry"
+  }
+},
+{
+  "type": "way",
+  "id": 599704240,
+  "center": {
+    "lat": 25.3391431,
+    "lon": 55.4190588
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "yes",
+    "name": "Joe's Bar",
+    "operator": "Sharjah Wanderers"
+  }
+},
+{
+  "type": "way",
+  "id": 599704245,
+  "center": {
+    "lat": 25.3392263,
+    "lon": 55.4193427
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "yes",
+    "name": "Dive Bar",
+    "operator": "Sharjah Wanderers"
+  }
+}
+
+  ]
+}

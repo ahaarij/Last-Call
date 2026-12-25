@@ -1,0 +1,126 @@
+{
+  "_about": "Hand-review of every OpenStreetMap candidate in the UAE. Rules in build-uae-data.py catch the obvious junk; these are the per-venue fixes. Keys are OSM ids (n=node, w=way).",
+  "exclude": {
+    "n3129065959": "Smokers Point — smoke shop mis-tagged as alcohol",
+    "n8456454317": "Al Baron smoking supplies — smoke shop mis-tagged as alcohol",
+    "n4741776528": "Abu Dhabi airport duty free — airside, passengers only",
+    "n14161562489": "Dubai airport duty free — airside, passengers only",
+    "n4542951690": "'Tax Free' — unverifiable pin",
+    "n3053763359": "'Borocay' — unverifiable, tagged as wine shop",
+    "n4424407689": "Ajman Beach — a beach, not a bar",
+    "n4942611623": "Billiards & games hall",
+    "n4987250224": "Arabic 'store' pin, not a bar",
+    "n4987245825": "Arabic 'store' pin, not a bar",
+    "w444307402": "'Marina' Ajman — unverifiable pub pin",
+    "w1265736705": "Snack bar (food)",
+    "n3982087531": "Café",
+    "n4753761620": "Barber 'saloon'",
+    "n4758419278": "Barber 'saloon'",
+    "n4758776912": "Barber 'saloon'",
+    "n4796103928": "Location note, not a venue",
+    "n3884918658": "Restaurant",
+    "n5403739823": "'Free jam' — unverifiable",
+    "n12245768901": "Residential building",
+    "n4319967090": "Nursery",
+    "n4914336421": "Beach",
+    "n4344951998": "Gas",
+    "n4353037091": "School",
+    "n4987245823": "Port",
+    "n8686446331": "Emirati food kitchen (no alcohol)",
+    "n4683021991": "Asics shoe shop",
+    "n6404126485": "Black Tap — burger restaurant",
+    "n4787925427": "Company office",
+    "n14453782796": "Beer advert, not a venue",
+    "n5831276720": "Beer advert, not a venue",
+    "n6074466776": "Beer advert, not a venue",
+    "n11769348769": "Wings restaurant",
+    "n7200026468": "South Indian restaurant",
+    "n7309250328": "Nigerian restaurant",
+    "n13426960689": "Fish restaurant",
+    "n4584886891": "Fish restaurant",
+    "n7047374685": "Lassi (yoghurt drink) bar",
+    "n4100335163": "Restaurant",
+    "n5462836121": "Restaurant",
+    "n4847429523": "Office",
+    "n4284970989": "Joke pin",
+    "w1128092726": "Shisha lounge",
+    "n6219004845": "Shisha café",
+    "n3815261186": "Arabic restaurant",
+    "n12736386140": "Coffee shop",
+    "n4941448589": "Coffee shop",
+    "n3834065157": "Restaurant",
+    "w182900207": "Restaurant",
+    "n13882750305": "Street-food place",
+    "n5158573024": "House, not a bar",
+    "w1473588774": "'Highlights' 9–6 — not a bar",
+    "w338592095": "Traditional (Arabic) café",
+    "n5285408025": "Second pin for Eurostar Cellar ICAD Gate 3, 1.2 km from the first"
+  },
+  "reclassify": {
+    "n5257594622": [
+      "liquor",
+      "African + Eastern",
+      "Liquor store mis-tagged as a bar"
+    ],
+    "n4622087994": [
+      "liquor",
+      "African + Eastern",
+      "Liquor store mis-tagged as a bar"
+    ],
+    "n4510693106": [
+      "liquor",
+      "African + Eastern",
+      "Liquor store tagged as 'beverages'"
+    ],
+    "n5257583123": [
+      "liquor",
+      "Eurostar Cellar (ICAD Gate 3)",
+      "Liquor store mis-tagged as a bar"
+    ],
+    "n6562292092": [
+      "liquor",
+      "Premium Liquor",
+      "Liquor store mis-tagged as a bar"
+    ],
+    "n3178343265": [
+      "liquor",
+      "MMI Festival City",
+      "Tagged as a mall"
+    ],
+    "n3053763371": [
+      "bar",
+      null,
+      "Fox & Hounds is a pub, mis-tagged as a wine shop"
+    ],
+    "n3837360862": [
+      "bar",
+      null,
+      "Beach club, tagged as restaurant"
+    ],
+    "n2246454437": [
+      "club",
+      null,
+      "Nightclub tagged as bar"
+    ],
+    "n2246487478": [
+      "club",
+      null,
+      "Nightclub tagged as bar"
+    ],
+    "n2778451858": [
+      "club",
+      null,
+      "Nightclub tagged as bar"
+    ],
+    "n9211747103": [
+      "club",
+      null,
+      "Nightclub tagged as bar"
+    ],
+    "n5713804839": [
+      "bar",
+      "Das Brauhaus",
+      "Wrong English name ('Ally Pally')"
+    ]
+  }
+}

@@ -1,0 +1,8378 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-22T12:44:09Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 384770032,
+  "lat": 25.2386440,
+  "lon": 55.3122511,
+  "tags": {
+    "amenity": "nightclub",
+    "name": "Chi",
+    "name:en": "Chi"
+  }
+},
+{
+  "type": "node",
+  "id": 622542589,
+  "lat": 25.0347754,
+  "lon": 55.1182132,
+  "tags": {
+    "amenity": "bar",
+    "name": "Jebel Ali Club",
+    "name:en": "Jebel Ali Club"
+  }
+},
+{
+  "type": "node",
+  "id": 900308732,
+  "lat": 24.4947347,
+  "lon": 54.3845185,
+  "tags": {
+    "addr:city": "أبو ظبي",
+    "addr:city:ar": "أبو ظبي",
+    "addr:city:en": "Abu Dhabi",
+    "addr:city:ur": "ابوظہبی",
+    "addr:country": "AE",
+    "addr:housename": "Beach Rotana Hotel",
+    "amenity": "pub",
+    "name": "Brauhaus",
+    "name:en": "Brauhaus"
+  }
+},
+{
+  "type": "node",
+  "id": 913249507,
+  "lat": 24.4625240,
+  "lon": 54.3255185,
+  "tags": {
+    "addr:city": "أبو ظبي",
+    "addr:city:ar": "أبو ظبي",
+    "addr:city:en": "Abu Dhabi",
+    "addr:city:ur": "ابوظہبی",
+    "addr:country": "AE",
+    "addr:housename": "Hilton Hotel Khalidiyah",
+    "addr:street": "Corniche Road West",
+    "amenity": "bar",
+    "name": "Hemingways",
+    "name:en": "Hemingways"
+  }
+},
+{
+  "type": "node",
+  "id": 913249631,
+  "lat": 24.4625314,
+  "lon": 54.3254483,
+  "tags": {
+    "addr:city": "أبو ظبي",
+    "addr:city:ar": "أبو ظبي",
+    "addr:city:en": "Abu Dhabi",
+    "addr:city:ur": "ابوظہبی",
+    "addr:country": "AE",
+    "addr:housename": "Hilton Hotel Khalidiyah",
+    "addr:street": "Corniche Road West",
+    "amenity": "bar",
+    "name": "The Jazz Club",
+    "name:en": "The Jazz Club"
+  }
+},
+{
+  "type": "node",
+  "id": 1032767176,
+  "lat": 24.4066186,
+  "lon": 54.4900960,
+  "tags": {
+    "amenity": "bar",
+    "name": "Pearls Bar",
+    "name:en": "Pearls Bar"
+  }
+},
+{
+  "type": "node",
+  "id": 1139081536,
+  "lat": 25.1689713,
+  "lon": 55.2275271,
+  "tags": {
+    "name": "African & Eastern",
+    "name:en": "African & Eastern",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 1139081543,
+  "lat": 25.1683974,
+  "lon": 55.2284958,
+  "tags": {
+    "name": "MMI",
+    "name:en": "MMI",
+    "opening_hours": "Mo-Su 10:00-22:00",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 1285758214,
+  "lat": 25.1910895,
+  "lon": 55.2777473,
+  "tags": {
+    "amenity": "pub"
+  }
+},
+{
+  "type": "node",
+  "id": 1394625306,
+  "lat": 24.4657034,
+  "lon": 54.3342576,
+  "tags": {
+    "contact:email": "spnkha@spinneysauh.com",
+    "contact:facebook": "https://facebook.com/Spinneysbev",
+    "contact:instagram": "https://instagram.com/spinneysbev",
+    "contact:phone": "+971 2 681 2356",
+    "contact:twitter": "https://twitter.com/spinneysbev",
+    "contact:website": "https://spinneysauh.com/",
+    "name": "Spinneys",
+    "name:en": "Spinneys",
+    "opening_hours": "Mo-Su 09:00-22:00",
+    "operator": "Spinneys Liquor",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 1457602181,
+  "lat": 24.4199301,
+  "lon": 54.4389202,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "name": "Relax @ 12",
+    "name:en": "Relax @ 12",
+    "outdoor_seating": "no",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "smoking": "no",
+    "toilets": "no",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 1494329690,
+  "lat": 25.6971941,
+  "lon": 55.7798088,
+  "tags": {
+    "amenity": "pub",
+    "name": "Al Hamra Yacht Club",
+    "name:en": "Al Hamra Yacht Club"
+  }
+},
+{
+  "type": "node",
+  "id": 1550041200,
+  "lat": 24.4214178,
+  "lon": 54.4461429,
+  "tags": {
+    "name": "High Spirits",
+    "name:en": "High Spirits",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 1600848309,
+  "lat": 24.4424512,
+  "lon": 54.6074371,
+  "tags": {
+    "addr:city": "أبو ظبي",
+    "addr:city:ar": "أبو ظبي",
+    "addr:city:en": "Abu Dhabi",
+    "addr:city:ur": "ابوظہبی",
+    "alt_name": "High Spirits Etihad Plaza",
+    "currency:AED": "yes",
+    "min_age": "21",
+    "name": "High Spirits",
+    "name:en": "High Spirits",
+    "opening_hours": "Mo-Su 09:00-22:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "phone": "+971547694288",
+    "shop": "alcohol",
+    "source": "Kaart Ground Survey 2017;local knowledge",
+    "website": "https://www.highspiritsuae.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 1604504261,
+  "lat": 25.0896725,
+  "lon": 55.1523138,
+  "tags": {
+    "amenity": "bar",
+    "name": "M:ZONE",
+    "name:en": "M:ZONE"
+  }
+},
+{
+  "type": "node",
+  "id": 1660186978,
+  "lat": 25.0756714,
+  "lon": 55.1317963,
+  "tags": {
+    "addr:housename": "Sofitel Dubai Jumeirah Beach",
+    "addr:postcode": "473828",
+    "addr:street": "Dubai Marina",
+    "amenity": "bar",
+    "designation": "poolside lounge",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Infini Pool Lounge",
+    "name:en": "Infini Pool Lounge",
+    "website": "https://www.sofitel-dubai-jumeirahbeach.com/restaurants-bar/infini-pool-lounge/"
+  }
+},
+{
+  "type": "node",
+  "id": 1660189746,
+  "lat": 25.0751319,
+  "lon": 55.1324014,
+  "tags": {
+    "addr:housename": "Sofitel Dubai Jumeirah Beach",
+    "addr:postcode": "473828",
+    "addr:street": "شارع الملك سلمان بن عبدالعزيز آل سعود",
+    "amenity": "pub",
+    "designation": "Irish Bar",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "The Hub",
+    "name:en": "The Hub",
+    "website": "http://www.sofitel.com/gb/hotel-6146-sofitel-dubai-jumeirah-beach/bar.shtml"
+  }
+},
+{
+  "type": "node",
+  "id": 1810143951,
+  "lat": 24.4234933,
+  "lon": 54.4737721,
+  "tags": {
+    "amenity": "pub",
+    "indoor_seating": "yes",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Cooper's Bar & Restaurant",
+    "name:en": "Cooper's Bar & Restaurant",
+    "outdoor_seating": "no",
+    "smoking": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1814901876,
+  "lat": 24.4708258,
+  "lon": 54.3492874,
+  "tags": {
+    "name": "Gray McKenziie",
+    "name:en": "Gray McKenziie",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 1881748186,
+  "lat": 25.6837938,
+  "lon": 55.7729752,
+  "tags": {
+    "amenity": "pub",
+    "name": "The Village English Pub",
+    "name:en": "The Village English Pub"
+  }
+},
+{
+  "type": "node",
+  "id": 1904289158,
+  "lat": 25.7378014,
+  "lon": 55.8881228,
+  "tags": {
+    "amenity": "bar",
+    "name": "Lobby Lounge Café and Bar Breeze",
+    "name:en": "Lobby Lounge Café and Bar Breeze"
+  }
+},
+{
+  "type": "node",
+  "id": 1935628202,
+  "lat": 25.1398733,
+  "lon": 55.1889107,
+  "tags": {
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 2039466893,
+  "lat": 24.4652893,
+  "lon": 54.5972735,
+  "tags": {
+    "amenity": "bar",
+    "name": "Stills",
+    "name:en": "Stills"
+  }
+},
+{
+  "type": "node",
+  "id": 2043297365,
+  "lat": 25.0373048,
+  "lon": 55.2534061,
+  "tags": {
+    "amenity": "bar",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2043297381,
+  "lat": 25.0376915,
+  "lon": 55.2538141,
+  "tags": {
+    "amenity": "bar",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2043412850,
+  "lat": 25.0459152,
+  "lon": 55.2424350,
+  "tags": {
+    "access": "permissive",
+    "name": "MMI",
+    "shop": "alcohol",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 2045397422,
+  "lat": 25.0726238,
+  "lon": 55.1360650,
+  "tags": {
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "name": "Aquara Restaurant & Lounge",
+    "name:en": "Aquara Restaurant & Lounge",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2045397423,
+  "lat": 25.0727404,
+  "lon": 55.1363007,
+  "tags": {
+    "amenity": "pub",
+    "indoor_seating": "yes",
+    "name": "Yots Sports Lounge",
+    "name:en": "Yots Sports Lounge",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2059550879,
+  "lat": 25.0917740,
+  "lon": 55.1458121,
+  "tags": {
+    "amenity": "nightclub",
+    "name": "Barasti",
+    "name:en": "Barasti"
+  }
+},
+{
+  "type": "node",
+  "id": 2071125634,
+  "lat": 25.0982700,
+  "lon": 55.1795448,
+  "tags": {
+    "amenity": "bar",
+    "check_date": "2024-10-13",
+    "name": "Rock Bottom",
+    "name:en": "Rock Bottom"
+  }
+},
+{
+  "type": "node",
+  "id": 2096035516,
+  "lat": 24.0586085,
+  "lon": 55.7787423,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "outdoor_seating": "yes",
+    "smoking": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2119044847,
+  "lat": 25.5875677,
+  "lon": 55.6514323,
+  "tags": {
+    "amenity": "bar"
+  }
+},
+{
+  "type": "node",
+  "id": 2119044903,
+  "lat": 25.5876476,
+  "lon": 55.6514430,
+  "tags": {
+    "name": "Barracuda",
+    "operator": "Barracuda",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 2147566731,
+  "lat": 24.4664639,
+  "lon": 54.5992533,
+  "tags": {
+    "addr:housename": "Rotana",
+    "addr:street": "Yas Plaza",
+    "amenity": "bar",
+    "name": "Y bar",
+    "name:en": "Y bar"
+  }
+},
+{
+  "type": "node",
+  "id": 2157179059,
+  "lat": 24.4683480,
+  "lon": 54.5980638,
+  "tags": {
+    "amenity": "bar",
+    "name": "Sands Pool Bar",
+    "name:en": "Sands Pool Bar"
+  }
+},
+{
+  "type": "node",
+  "id": 2157201452,
+  "lat": 24.4663443,
+  "lon": 54.5995707,
+  "tags": {
+    "amenity": "bar",
+    "name": "Aquarius Pool Bar",
+    "name:en": "Aquarius Pool Bar"
+  }
+},
+{
+  "type": "node",
+  "id": 2157201453,
+  "lat": 24.4655701,
+  "lon": 54.5971447,
+  "tags": {
+    "amenity": "bar",
+    "name": "Sundowner Pool Bar",
+    "name:en": "Sundowner Pool Bar"
+  }
+},
+{
+  "type": "node",
+  "id": 2246442670,
+  "lat": 25.2432821,
+  "lon": 55.3418249,
+  "tags": {
+    "addr:housename": "Aviation Club",
+    "addr:street": "-Al Garhoud",
+    "amenity": "bar",
+    "name": "The Irish Village",
+    "name:en": "The Irish Village",
+    "source": "+971 4 282 4750",
+    "toilets:wheelchair": "yes",
+    "website": "http://www.irishvillage.ae/HomePage",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2246454437,
+  "lat": 25.2264412,
+  "lon": 55.2841433,
+  "tags": {
+    "addr:housename": "Fairmont Hotel",
+    "addr:street": "Sheikh Zayed Road",
+    "amenity": "bar",
+    "name": "Cavalli Club",
+    "name:en": "Cavalli Club",
+    "source": "+971 4 332 9260",
+    "website": "http://www.cavalliclubdubai.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 2246487478,
+  "lat": 25.2263473,
+  "lon": 55.2840585,
+  "tags": {
+    "addr:housename": "Fairmont Hotel",
+    "addr:street": "Sheikh Zayed Road",
+    "amenity": "bar",
+    "name": "Cirque du Soir",
+    "name:en": "Cirque du Soir",
+    "source": "+971 4 332 4900",
+    "website": "http://www.cirquedusoirdubai.com"
+  }
+},
+{
+  "type": "node",
+  "id": 2246494395,
+  "lat": 25.1395457,
+  "lon": 55.2192977,
+  "tags": {
+    "addr:housename": "Time Square Center",
+    "addr:street": "4B Street",
+    "amenity": "bar",
+    "name": "Chill Out Lounge",
+    "name:en": "Chill Out Lounge"
+  }
+},
+{
+  "type": "node",
+  "id": 2325603635,
+  "lat": 25.6929796,
+  "lon": 55.7964248,
+  "tags": {
+    "name": "Al Hamra  Cellar",
+    "name:en": "Al Hamra Cellar",
+    "shop": "alcohol",
+    "website": "https://www.alhamracellar.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 2358969060,
+  "lat": 25.0269788,
+  "lon": 55.2815395,
+  "tags": {
+    "access": "private",
+    "addr:street": "Road E",
+    "covered": "no",
+    "horse": "no",
+    "leisure": "swimming_pool",
+    "motor_vehicle": "no",
+    "name": "Layan Swimming Pool",
+    "name:en": "Layan Swimming Pool",
+    "sport": "swimming"
+  }
+},
+{
+  "type": "node",
+  "id": 2363804298,
+  "lat": 24.2073499,
+  "lon": 55.7843241,
+  "tags": {
+    "name": "High Spirits",
+    "name:en": "High Spirits",
+    "shop": "alcohol",
+    "website": "http://www.highspirits-adnh.com/english/enter.asp"
+  }
+},
+{
+  "type": "node",
+  "id": 2374654288,
+  "lat": 24.4922649,
+  "lon": 54.3816038,
+  "tags": {
+    "amenity": "nightclub",
+    "name": "Indian Night Club",
+    "name:en": "Indian Night Club",
+    "name:pa": "ਇੰਡੀਅਨ ਨਾਈਟ ਕਲੱਬ",
+    "name:ur": "انڈین نائٹ کلب"
+  }
+},
+{
+  "type": "node",
+  "id": 2381989050,
+  "lat": 24.4979220,
+  "lon": 54.3781565,
+  "tags": {
+    "name": "African & Eastern",
+    "name:en": "African & Eastern",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 2381996222,
+  "lat": 24.5025964,
+  "lon": 54.3738732,
+  "tags": {
+    "name": "High Spirit",
+    "name:en": "High Spirit",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 2404431721,
+  "lat": 25.0301599,
+  "lon": 55.2864029,
+  "tags": {
+    "covered": "no",
+    "leisure": "swimming_pool",
+    "name": "Al Waha's swimming pool",
+    "name:en": "Al Waha's swimming pool",
+    "sport": "swimming"
+  }
+},
+{
+  "type": "node",
+  "id": 2478773700,
+  "lat": 25.4023815,
+  "lon": 55.4273013,
+  "tags": {
+    "amenity": "pub"
+  }
+},
+{
+  "type": "node",
+  "id": 2478773757,
+  "lat": 25.4021440,
+  "lon": 55.4273013,
+  "tags": {
+    "amenity": "pub"
+  }
+},
+{
+  "type": "node",
+  "id": 2567734497,
+  "lat": 25.1851919,
+  "lon": 51.5985045,
+  "tags": {
+    "building": "office",
+    "name": "Immigration Center, Al Wakra"
+  }
+},
+{
+  "type": "node",
+  "id": 2626890882,
+  "lat": 25.0080422,
+  "lon": 55.0858066,
+  "tags": {
+    "addr:city": "دبي",
+    "addr:city:ar": "دبي",
+    "addr:city:en": "Dubai",
+    "addr:city:ur": "دبئی",
+    "addr:housename": "DNRD Jebel Ali Branch",
+    "addr:postcode": "4333",
+    "addr:street": "Jebel Ali Free Zone near Gate 3",
+    "email": "amer@dnrd.ae",
+    "name": "DNRD Jebel Ali branch - Immigration",
+    "name:en": "DNRD Jebel Ali branch -Immigration",
+    "office": "government",
+    "opening_hours": "Su-Th 07:30-20:00",
+    "phone": "043139999",
+    "website": "https://dnrd.ae/en/jebel-ali-section"
+  }
+},
+{
+  "type": "node",
+  "id": 2631006552,
+  "lat": 25.1139632,
+  "lon": 55.3809193,
+  "tags": {
+    "check_date:opening_hours": "2024-01-04",
+    "name": "MMI",
+    "name:en": "MMI",
+    "opening_hours": "10:00-22:00",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "alcohol",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 2631016717,
+  "lat": 25.1265734,
+  "lon": 55.3968741,
+  "tags": {
+    "check_date:opening_hours": "2024-01-04",
+    "name": "MMI",
+    "name:en": "MMI",
+    "opening_hours": "10:00-22:00",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "alcohol",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2649709920,
+  "lat": 25.1293644,
+  "lon": 55.1524628,
+  "tags": {
+    "amenity": "bar",
+    "name": "Mai Bar",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 2698213716,
+  "lat": 25.6836485,
+  "lon": 55.7728848,
+  "tags": {
+    "amenity": "bar",
+    "name": "Irish Pub",
+    "name:en": "Irish Pub"
+  }
+},
+{
+  "type": "node",
+  "id": 2778451858,
+  "lat": 25.0858232,
+  "lon": 55.1430730,
+  "tags": {
+    "amenity": "bar",
+    "name": "Embassy",
+    "name:en": "Embassy",
+    "opening_hours": "20:00-02:00",
+    "phone": "043176000",
+    "website": "http://www.embassy-dubai.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 2827595520,
+  "lat": 25.0712013,
+  "lon": 55.1348288,
+  "tags": {
+    "amenity": "nightclub",
+    "name": "Society",
+    "name:en": "Society",
+    "note": "First Floor, Marina Byblos Hotel, Dubai Marina",
+    "phone": "0503571126",
+    "source": "www.societe.ae",
+    "website": "www.societe.ae"
+  }
+},
+{
+  "type": "node",
+  "id": 2885076882,
+  "lat": 24.4581621,
+  "lon": 54.3914731,
+  "tags": {
+    "name": "Technology Development Committee (TDC)",
+    "name:en": "Technology Development Committee (TDC)",
+    "office": "government",
+    "website": "http://tdc.gov.ae/tdc/weben/default.aspx"
+  }
+},
+{
+  "type": "node",
+  "id": 2935339422,
+  "lat": 25.5961169,
+  "lon": 56.3473004,
+  "tags": {
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 3053763359,
+  "lat": 25.2700246,
+  "lon": 55.3253026,
+  "tags": {
+    "name": "Borocay",
+    "name:en": "Borocay",
+    "shop": "wine"
+  }
+},
+{
+  "type": "node",
+  "id": 3053763371,
+  "lat": 25.2739224,
+  "lon": 55.3190554,
+  "tags": {
+    "name": "Fox & Hounds",
+    "name:en": "Fox & Hounds",
+    "shop": "wine"
+  }
+},
+{
+  "type": "node",
+  "id": 3129065959,
+  "lat": 25.2684734,
+  "lon": 55.3058931,
+  "tags": {
+    "name": "Smokers Point",
+    "name:en": "Smokers Point",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 3177646838,
+  "lat": 24.4511235,
+  "lon": 54.6011930,
+  "tags": {
+    "contact:email": "albandar@spinneysauh.com",
+    "contact:facebook": "https://facebook.com/Spinneysbev",
+    "contact:instagram": "https://instagram.com/spinneysbev",
+    "contact:phone": "+971 2 557 1341",
+    "contact:twitter": "https://twitter.com/spinneysbev",
+    "contact:website": "https://spinneysauh.com/",
+    "name": "Spinneys",
+    "opening_hours": "Mo-Su 09:00-22:00",
+    "operator": "Spinneys Liquor",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 3177849061,
+  "lat": 24.4385339,
+  "lon": 54.5729706,
+  "tags": {
+    "amenity": "pub",
+    "name": "McGettigan's Irish Pub",
+    "name:en": "McGettigan's Irish Pub"
+  }
+},
+{
+  "type": "node",
+  "id": 3178343265,
+  "lat": 25.2226291,
+  "lon": 55.3557302,
+  "tags": {
+    "changing_table": "yes",
+    "name": "MMI Festival City",
+    "name:en": "MMI Festival City",
+    "opening_hours": "Mo-Su 10:00-24:00",
+    "shop": "mall",
+    "toilets": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3179613572,
+  "lat": 24.4621122,
+  "lon": 54.6050777,
+  "tags": {
+    "amenity": "nightclub",
+    "name": "O1NE Nightclub",
+    "name:en": "O1NE Nightclub"
+  }
+},
+{
+  "type": "node",
+  "id": 3215795611,
+  "lat": 24.1627361,
+  "lon": 52.6442836,
+  "tags": {
+    "name": "Liquor Store",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 3281993153,
+  "lat": 25.7560556,
+  "lon": 55.9085302,
+  "tags": {
+    "name": "Alcoholic Beverages",
+    "name:en": "Alcoholic Beverages",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 3314492944,
+  "lat": 25.3603976,
+  "lon": 51.5258570,
+  "tags": {
+    "amenity": "bar",
+    "designation": "chocolate_bar",
+    "name": "Chaclate",
+    "name:en": "Chaclate",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 3431793864,
+  "lat": 25.1940704,
+  "lon": 55.2789638,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "name": "NEOS",
+    "name:en": "NEOS",
+    "outdoor_seating": "no",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "smoking": "no",
+    "toilets": "yes",
+    "toilets:wheelchair": "limited",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 3435510499,
+  "lat": 24.0858166,
+  "lon": 52.7512821,
+  "tags": {
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 3437662049,
+  "lat": 24.4966854,
+  "lon": 54.3796802,
+  "tags": {
+    "amenity": "nightclub",
+    "capacity": "150",
+    "name": "49ers",
+    "name:en": "49ers",
+    "opening_hours": "12:00-03:00",
+    "operator": "Dana Hotel",
+    "website": "https://www.aldiarhotels.com/aldiardanahotel/dining/"
+  }
+},
+{
+  "type": "node",
+  "id": 3451600204,
+  "lat": 25.7632331,
+  "lon": 55.9556912,
+  "tags": {
+    "amenity": "bar",
+    "name": "Bunker Bar",
+    "name:en": "Bunker Bar"
+  }
+},
+{
+  "type": "node",
+  "id": 3688770722,
+  "lat": 25.1169614,
+  "lon": 55.3696830,
+  "tags": {
+    "amenity": "bar",
+    "name": "Pool Bar & Lounge",
+    "name:en": "Pool Bar & Lounge"
+  }
+},
+{
+  "type": "node",
+  "id": 3708435225,
+  "lat": 24.2450022,
+  "lon": 55.7530516,
+  "tags": {
+    "name": "Fruits",
+    "name:en": "Fruits",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 3712490461,
+  "lat": 25.2599252,
+  "lon": 55.3181605,
+  "tags": {
+    "amenity": "bar",
+    "name": "The Edge Pool & Bar",
+    "name:en": "The Edge Pool & Bar",
+    "opening_hours": "6:00-22:00"
+  }
+},
+{
+  "type": "node",
+  "id": 3715823195,
+  "lat": 24.4992398,
+  "lon": 54.3819722,
+  "tags": {
+    "amenity": "bar",
+    "name": "Wakataua Terrace & Lounge",
+    "name:en": "Wakataua Terrace & Lounge",
+    "opening_hours": "Mo-Fr 17:00-01:00; Sa-Su 12:00-01:00",
+    "website": "http://www.lemeridienabudhabi.com/en/wakataua-terrace"
+  }
+},
+{
+  "type": "node",
+  "id": 3715831100,
+  "lat": 24.4985110,
+  "lon": 54.3815457,
+  "tags": {
+    "amenity": "pub",
+    "name": "Captains Arms",
+    "name:en": "Captains Arms",
+    "note": "English Pub",
+    "operator": "Starwood",
+    "phone": "+971 2 644 6666",
+    "website": "http://www.captainsarms-abudhabi.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 3715845809,
+  "lat": 24.4619186,
+  "lon": 54.3167157,
+  "tags": {
+    "amenity": "bar",
+    "name": "Havana Club",
+    "name:en": "Havana Club",
+    "opening_hours": "19:00-02:00",
+    "phone": "+971 2 690 7999",
+    "website": "https://www.kempinski.com/en/abudhabi/emirates-palace/dining/lounges-and-bars/Havana-Club/"
+  }
+},
+{
+  "type": "node",
+  "id": 3715948824,
+  "lat": 24.4960467,
+  "lon": 54.3657552,
+  "tags": {
+    "amenity": "bar",
+    "name": "Sax",
+    "name:en": "Sax",
+    "opening_hours": "Su-We 17:00-02:00; Th-Sa 17:00-03:00",
+    "phone": "+971 2 674 2020",
+    "website": "http://www.leroyalmeridienabudhabi.com/en/sax-club-lounge"
+  }
+},
+{
+  "type": "node",
+  "id": 3715955109,
+  "lat": 24.4968340,
+  "lon": 54.3658317,
+  "tags": {
+    "amenity": "pub",
+    "fixme": "name, name:en mismatch.",
+    "name": "PJ O'Reilly's",
+    "name:en": "PJ O'Reilly's (Irish pub)",
+    "opening_hours": "Sa-We 12:00-02:00; Th-Fr 12:00-03:00",
+    "phone": "+971 800 101 101",
+    "website": "https://www.pjspubabudhabi.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 3716072757,
+  "lat": 24.4658280,
+  "lon": 54.5973175,
+  "tags": {
+    "amenity": "nightclub",
+    "name": "Heroes",
+    "name:en": "Heroes",
+    "opening_hours": "12:00-04:00",
+    "phone": "+ 971 2-6166132",
+    "smoking": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3716075125,
+  "lat": 24.5028503,
+  "lon": 54.3739788,
+  "tags": {
+    "amenity": "bar",
+    "name": "Mardi Gras",
+    "name:en": "Mardi Gras",
+    "opening_hours": "12:00-03:30",
+    "website": "https://www.aldiarhotels.com/aldiarcapitalhotel/dining/"
+  }
+},
+{
+  "type": "node",
+  "id": 3716087248,
+  "lat": 24.4092768,
+  "lon": 54.4906571,
+  "tags": {
+    "amenity": "bar",
+    "name": "Left Bank",
+    "phone": "+971 2 558 1680"
+  }
+},
+{
+  "type": "node",
+  "id": 3716147562,
+  "lat": 24.4890012,
+  "lon": 54.3681767,
+  "tags": {
+    "amenity": "pub",
+    "name": "Harvesters Pub",
+    "name:en": "Harvesters Pub",
+    "website": "https://www.ihg.com/holidayinn/hotels/us/en/abu-dhabi/auhhi/hoteldetail/dining"
+  }
+},
+{
+  "type": "node",
+  "id": 3716152894,
+  "lat": 24.4831923,
+  "lon": 54.3506502,
+  "tags": {
+    "access": "permissive",
+    "amenity": "pub",
+    "name": "Rabbit Hutch",
+    "name:en": "Rabbit Hutch"
+  }
+},
+{
+  "type": "node",
+  "id": 3717466080,
+  "lat": 25.2674872,
+  "lon": 55.3156494,
+  "tags": {
+    "amenity": "pub",
+    "name": "Jockey's Pub",
+    "name:en": "Jockey's Pub"
+  }
+},
+{
+  "type": "node",
+  "id": 3717477831,
+  "lat": 25.2534827,
+  "lon": 55.2936187,
+  "tags": {
+    "amenity": "pub",
+    "name": "Barrels",
+    "name:en": "Barrels"
+  }
+},
+{
+  "type": "node",
+  "id": 3717485710,
+  "lat": 25.2533183,
+  "lon": 55.3039474,
+  "tags": {
+    "amenity": "bar",
+    "name": "Bollywood Café"
+  }
+},
+{
+  "type": "node",
+  "id": 3717499789,
+  "lat": 25.2590794,
+  "lon": 55.2913393,
+  "tags": {
+    "amenity": "bar",
+    "name": "Chill Rooftop Lounge",
+    "name:en": "Chill Rooftop Lounge"
+  }
+},
+{
+  "type": "node",
+  "id": 3717502309,
+  "lat": 25.2553129,
+  "lon": 55.2849018,
+  "tags": {
+    "amenity": "bar",
+    "check_date": "2026-01-02",
+    "name": "Marines Club",
+    "name:en": "Marines Club",
+    "website": "https://www.seaviewhoteldubai.com/restaurants"
+  }
+},
+{
+  "type": "node",
+  "id": 3717618561,
+  "lat": 25.0854374,
+  "lon": 55.1438313,
+  "tags": {
+    "amenity": "bar",
+    "name": "Bar 44",
+    "name:en": "Bar 44",
+    "note": "top floor",
+    "opening_hours": "Fr-We 18:00-02:00, Th 18:00-03:00",
+    "operator": "Starwood",
+    "website": "https://www.bar44-dubai.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 3722031824,
+  "lat": 25.2202844,
+  "lon": 55.2802173,
+  "tags": {
+    "addr:street": "Sheikh Zayed Road",
+    "amenity": "bar",
+    "name": "Harverters"
+  }
+},
+{
+  "type": "node",
+  "id": 3722057054,
+  "lat": 25.2263553,
+  "lon": 55.2842183,
+  "tags": {
+    "amenity": "bar",
+    "name": "Cigar Bar Room",
+    "name:en": "Cigar Bar Room",
+    "opening_hours": "Sa-We 17:00-01:00, Th 17:00-02:00, Fr 15:00-02:00",
+    "website": "https://www.fairmont.com/palm-dubai/dining/cigar-room/"
+  }
+},
+{
+  "type": "node",
+  "id": 3722661363,
+  "lat": 24.3304188,
+  "lon": 54.6231453,
+  "tags": {
+    "amenity": "bar",
+    "name": "Hunter B&R",
+    "name:en": "Hunter B&R",
+    "website": "https://www.mafraq-hotel.com/dining-en.html"
+  }
+},
+{
+  "type": "node",
+  "id": 3722680645,
+  "lat": 24.3304946,
+  "lon": 54.6230688,
+  "tags": {
+    "amenity": "bar",
+    "name": "Rimal",
+    "name:en": "Rimal",
+    "note": "Oriental bar",
+    "opening_hours": "14:00-01:00",
+    "operator": "Mafraq Hotel",
+    "phone": "+971 2 6596666",
+    "website": "https://www.mafraq-hotel.com/dining-en.html"
+  }
+},
+{
+  "type": "node",
+  "id": 3722712635,
+  "lat": 24.4971144,
+  "lon": 54.3650218,
+  "tags": {
+    "amenity": "bar",
+    "name": "Cheers",
+    "name:en": "Cheers",
+    "operator": "Al Ain Hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 3722712641,
+  "lat": 24.4969330,
+  "lon": 54.3650005,
+  "tags": {
+    "amenity": "pub",
+    "name": "Ally Pally",
+    "name:en": "Ally Pally"
+  }
+},
+{
+  "type": "node",
+  "id": 3722712642,
+  "lat": 24.4969183,
+  "lon": 54.3649549,
+  "tags": {
+    "amenity": "bar",
+    "name": "Tambayan",
+    "name:en": "Tambayan",
+    "operator": "Al Ain Hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 3724061295,
+  "lat": 24.9876303,
+  "lon": 55.0230251,
+  "tags": {
+    "amenity": "bar",
+    "name": "Mushref Bar",
+    "name:en": "Mushref Bar",
+    "opening_hours": "19:00-02:00",
+    "phone": "+971 4 814 5604",
+    "website": "https://www.jaresortshotels.com/Properties/JAGR/JebelAliHotel/Dining/Bars/mushref-bar.aspx"
+  }
+},
+{
+  "type": "node",
+  "id": 3724066537,
+  "lat": 24.9880722,
+  "lon": 55.0225312,
+  "tags": {
+    "amenity": "bar",
+    "name": "Palmito Pool Bar",
+    "name:en": "Palmito Pool Bar",
+    "opening_hours": "8:30-18:00",
+    "website": "https://www.jaresortshotels.com/Properties/JAGR/PalmTreeCourt/Dining/Bars/palmito-pool-bar.aspx"
+  }
+},
+{
+  "type": "node",
+  "id": 3724467709,
+  "lat": 24.9877660,
+  "lon": 55.0229841,
+  "tags": {
+    "amenity": "bar",
+    "cuisine": "sushi",
+    "dress_code": "casual",
+    "name": "Sunset Lounge",
+    "name:en": "Sunset Lounge",
+    "opening_hours": "08:00-23:00",
+    "phone": "+34 971 637 886"
+  }
+},
+{
+  "type": "node",
+  "id": 3724467710,
+  "lat": 24.9885638,
+  "lon": 55.0223996,
+  "tags": {
+    "amenity": "bar",
+    "name": "Captain's",
+    "name:en": "Captain's",
+    "opening_hours": "12:00-17:00,19:00-23:00",
+    "website": "https://www.jaresortshotels.com/Properties/JAGR/Dining/Restaurants/captains.aspx"
+  }
+},
+{
+  "type": "node",
+  "id": 3724467711,
+  "lat": 24.9877918,
+  "lon": 55.0213037,
+  "tags": {
+    "amenity": "bar",
+    "name": "The Anchor",
+    "name:en": "The Anchor",
+    "opening_hours": "9:00-18:00",
+    "phone": "+971 4 814 5604",
+    "website": "https://www.jaresortshotels.com/Properties/JAGR/Dining/Restaurants/anchor.aspx"
+  }
+},
+{
+  "type": "node",
+  "id": 3724467712,
+  "lat": 24.9875382,
+  "lon": 55.0215728,
+  "tags": {
+    "amenity": "bar",
+    "name": "La Fontana Pool Bar",
+    "name:en": "La Fontana Pool Bar",
+    "website": "https://www.jaresortshotels.com/Properties/JAGR/Dining/Restaurants/lafontana.aspx"
+  }
+},
+{
+  "type": "node",
+  "id": 3724467713,
+  "lat": 24.9892685,
+  "lon": 55.0259011,
+  "tags": {
+    "amenity": "bar",
+    "dress_code": "casual",
+    "name": "Divaz",
+    "name:en": "Divaz",
+    "opening_hours": "Th-Tu 18:30-23:00 \"closed during ramadan\"",
+    "website": "https://www.jaresortshotels.com/Properties/JAGR/Dining/Restaurants/Divaz.aspx"
+  }
+},
+{
+  "type": "node",
+  "id": 3724494289,
+  "lat": 24.9587435,
+  "lon": 55.0347895,
+  "tags": {
+    "amenity": "bar",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Shooters",
+    "name:en": "Shooters",
+    "note": "billiards cafe with 9 billiard tables, 1 Snooker table",
+    "opening_hours": "11:00-03:00",
+    "sport": "billiards",
+    "website": "http://shootersdubai.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 3724551162,
+  "lat": 25.0030211,
+  "lon": 55.1643165,
+  "tags": {
+    "amenity": "bar",
+    "name": "The Bar",
+    "name:en": "The Bar",
+    "opening_hours": "12:00-02:00",
+    "website": "https://www.marriottdiningatcy.ae/restaurant/hotels/hotel-information/travel/dxbcy/restaurant.asp?id=003"
+  }
+},
+{
+  "type": "node",
+  "id": 3725053798,
+  "lat": 25.2474504,
+  "lon": 55.3467222,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "name": "Warehouse",
+    "name:en": "Warehouse",
+    "opening_hours": "12:00-03:00",
+    "operator": "Starwood",
+    "outdoor_seating": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "smoking": "no",
+    "toilets": "no",
+    "website": "https://www.warehouse-dubai.com/",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 3725053799,
+  "lat": 25.2478490,
+  "lon": 55.3460897,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "name": "The Dubliner's",
+    "name:en": "The Dubliner's",
+    "operator": "Starwood",
+    "outdoor_seating": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "smoking": "no",
+    "toilets": "no",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 3815261186,
+  "lat": 25.2199922,
+  "lon": 55.3658692,
+  "tags": {
+    "amenity": "bar",
+    "name": "Al Areesh",
+    "name:en": "Al Areesh",
+    "smoking": "outside"
+  }
+},
+{
+  "type": "node",
+  "id": 3830169080,
+  "lat": 24.5003844,
+  "lon": 54.3712822,
+  "tags": {
+    "addr:street": "Southern Sun Abu Dhabi",
+    "amenity": "bar",
+    "name": "Hytes Bar",
+    "name:en": "Hytes",
+    "opening_hours": "Su-Sa 12:00-24:00",
+    "phone": "+971 02 818 4888",
+    "smoking": "yes",
+    "website": "https://www.southernsun.com/southern-sun-abu-dhabi/dining/hytes-bar",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3837354556,
+  "lat": 25.0876239,
+  "lon": 55.1463277,
+  "tags": {
+    "amenity": "pub",
+    "name": "The Croft",
+    "name:en": "The Croft"
+  }
+},
+{
+  "type": "node",
+  "id": 3838862282,
+  "lat": 24.8577261,
+  "lon": 54.8962576,
+  "tags": {
+    "amenity": "bar",
+    "name": "Bounty Bar",
+    "name:en": "Bounty Bar",
+    "opening_hours": "17:00-02:00",
+    "outdoor:serving": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3838862551,
+  "lat": 24.8577273,
+  "lon": 54.8964586,
+  "tags": {
+    "amenity": "bar",
+    "name": "Café De Baileys",
+    "operator": "Golden Tulip",
+    "website": "http://www.goldentulipaljazira.com/en/restaurants"
+  }
+},
+{
+  "type": "node",
+  "id": 3843377782,
+  "lat": 25.0419545,
+  "lon": 55.1154656,
+  "tags": {
+    "addr:street": "Dubai Ibn Battuta Gate",
+    "amenity": "bar",
+    "drink:alcohol": "served",
+    "drink:wine": "served",
+    "name": "Moroc Bar",
+    "name:en": "Moroc Bar",
+    "note": "couples night on Tu",
+    "opening_hours": "16:00-02:00",
+    "operator": "Mövenpick Hotel Ibn Battuta Gate Dubai",
+    "outdoor_seating": "yes",
+    "phone": "+ 971 4 444 56 13",
+    "website": "https://www.movenpick.com/en/middle-east/uae/dubai/hotel-dubai-ibn-battuta/restaurants/moroc-lounge-bar/"
+  }
+},
+{
+  "type": "node",
+  "id": 3843658125,
+  "lat": 25.1416650,
+  "lon": 55.1904976,
+  "tags": {
+    "amenity": "bar",
+    "name": "Palm Court",
+    "name:en": "Palm Court",
+    "opening_hours": "07:00-01:00",
+    "operator": "Jumeirah Beach Hotel, Dubai",
+    "phone": "+971 4 432 3232",
+    "website": "https://www.jumeirah.com/en/hotels-resorts/dubai/jumeirah-beach-hotel/restaurants/palm-court/"
+  }
+},
+{
+  "type": "node",
+  "id": 3843778085,
+  "lat": 24.8576401,
+  "lon": 54.8961582,
+  "tags": {
+    "amenity": "bar",
+    "name": "Pool Bar",
+    "name:en": "Pool Bar"
+  }
+},
+{
+  "type": "node",
+  "id": 3848390645,
+  "lat": 24.4136907,
+  "lon": 54.4587331,
+  "tags": {
+    "amenity": "pub",
+    "name": "Sportsman's Arms"
+  }
+},
+{
+  "type": "node",
+  "id": 3870407706,
+  "lat": 24.4193740,
+  "lon": 54.4531951,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Hummingbird Restaurant",
+    "name:en": "Hummingbird Restaurant"
+  }
+},
+{
+  "type": "node",
+  "id": 3875117441,
+  "lat": 25.0795814,
+  "lon": 55.1333898,
+  "tags": {
+    "addr:city": "Dubai",
+    "addr:housenumber": "Tower A",
+    "addr:street": "The Walk",
+    "amenity": "bar",
+    "contact:facebook": "https://www.facebook.com/wavebreakerjbr",
+    "contact:instagram": "https://www.instagram.com/wavebreaker_jbr/",
+    "email": "Restaurant.jbr@hilton.com",
+    "name": "Wavebreaker Beachside Restaurant",
+    "name:en": "Wavebreaker Beachside Restaurant",
+    "opening_hours": "Mon-Fri: 12:00-23:00, Sat-Sun: 10-00-23:00",
+    "phone": "+971 4 318 2319",
+    "website": "https://www.jbr-restaurants.com/wavebreaker"
+  }
+},
+{
+  "type": "node",
+  "id": 3884918658,
+  "lat": 24.4989524,
+  "lon": 54.3814035,
+  "tags": {
+    "amenity": "bar",
+    "name": "Lateer Recipe",
+    "name:en": "Lateer Recipe"
+  }
+},
+{
+  "type": "node",
+  "id": 3890684310,
+  "lat": 25.2024285,
+  "lon": 55.2775403,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "name": "Double Decker Pub",
+    "name:en": "Double Decker Pub",
+    "outdoor_seating": "no",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "smoking": "no",
+    "toilets": "yes",
+    "toilets:wheelchair": "limited",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 3903685263,
+  "lat": 24.4286593,
+  "lon": 54.4367918,
+  "tags": {
+    "amenity": "bar",
+    "name": "Thirty 1st Bar & Lounge",
+    "name:en": "Thirty 1st Bar & Lounge"
+  }
+},
+{
+  "type": "node",
+  "id": 3949779215,
+  "lat": 24.4102559,
+  "lon": 54.4910061,
+  "tags": {
+    "amenity": "bar",
+    "name": "Poolbar"
+  }
+},
+{
+  "type": "node",
+  "id": 3949785309,
+  "lat": 24.4088710,
+  "lon": 54.4905930,
+  "tags": {
+    "amenity": "bar",
+    "name": "Eight"
+  }
+},
+{
+  "type": "node",
+  "id": 3949789138,
+  "lat": 24.4067549,
+  "lon": 54.4901216,
+  "tags": {
+    "amenity": "bar",
+    "name": "The Pool Bar & Restaurant",
+    "name:en": "The Pool Bar & Restaurant"
+  }
+},
+{
+  "type": "node",
+  "id": 3961065064,
+  "lat": 24.4233419,
+  "lon": 54.4732732,
+  "tags": {
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "name": "Aquarius Pool Bar",
+    "name:en": "Aquarius Pool Bar",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3982087531,
+  "lat": 24.4867300,
+  "lon": 54.3574862,
+  "tags": {
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "name": "5th Street Cafe",
+    "name:en": "5th Street Cafe",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3988506413,
+  "lat": 24.4201918,
+  "lon": 54.4406005,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "name": "Drinks O'Clock",
+    "name:en": "Drinks O'Clock",
+    "outdoor_seating": "no",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "smoking": "no",
+    "toilets": "yes",
+    "toilets:wheelchair": "limited",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 3988578322,
+  "lat": 24.4201492,
+  "lon": 54.4446556,
+  "tags": {
+    "name": "Cheers",
+    "name:en": "Cheers",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 3988823374,
+  "lat": 24.4177794,
+  "lon": 54.4407400,
+  "tags": {
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "name": "c. mondo",
+    "name:en": "c. mondo",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4002007812,
+  "lat": 24.4294036,
+  "lon": 54.4289066,
+  "tags": {
+    "amenity": "bar",
+    "name": "Waves Pool Bar",
+    "name:en": "Waves Pool Bar"
+  }
+},
+{
+  "type": "node",
+  "id": 4002009389,
+  "lat": 24.4291944,
+  "lon": 54.4288978,
+  "tags": {
+    "amenity": "bar",
+    "name": "Amber Bar",
+    "name:en": "Amber Bar",
+    "opening_hours:covid19": "off"
+  }
+},
+{
+  "type": "node",
+  "id": 4003582013,
+  "lat": 24.4693002,
+  "lon": 54.3408215,
+  "tags": {
+    "amenity": "bar",
+    "name": "Blue Line Bar",
+    "name:en": "Blue Line Bar"
+  }
+},
+{
+  "type": "node",
+  "id": 4003649290,
+  "lat": 24.4692013,
+  "lon": 54.3410197,
+  "tags": {
+    "name": "High Spirits",
+    "name:en": "High Spirits",
+    "opening_hours": "Sa-Th 09:00-21:00; Fr 15:00-20:00",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 4005100648,
+  "lat": 25.0974209,
+  "lon": 55.1736226,
+  "tags": {
+    "amenity": "nightclub",
+    "name": "Chameleon",
+    "name:en": "Chameleon"
+  }
+},
+{
+  "type": "node",
+  "id": 4008939525,
+  "lat": 25.0388048,
+  "lon": 55.2263656,
+  "tags": {
+    "addr:city": "Dubai Sports City",
+    "addr:street": "The Dome",
+    "amenity": "pub",
+    "cuisine": "international",
+    "name": "Kickers Sports Bar",
+    "name:en": "Kickers Sports Bar",
+    "smoking": "outside",
+    "website": "https://www.zomato.com/dubai/kickers-sports-bar-dubai-sports-city"
+  }
+},
+{
+  "type": "node",
+  "id": 4009195200,
+  "lat": 25.0083423,
+  "lon": 55.1567551,
+  "tags": {
+    "amenity": "pub",
+    "name": "Mr Toad's Pub & Kitchen",
+    "name:en": "Mr Toad's Pub & Kitchen",
+    "opening_hours": "Sa-We 12:00-01:00, Th,Fr 12:00-03:00",
+    "phone": "+971 4 885 1899",
+    "website": "http://www.emiratesleisureretail.com/Brands/MrToads.aspx"
+  }
+},
+{
+  "type": "node",
+  "id": 4012470676,
+  "lat": 24.5243323,
+  "lon": 54.4346040,
+  "tags": {
+    "leisure": "swimming_pool",
+    "level": "-1",
+    "name": "NYUAD Swimming Pool",
+    "name:en": "NYUAD Swimming Pool",
+    "operator": "NYU Abu Dhabi",
+    "sport": "swimming",
+    "swimming_pool": "indoor"
+  }
+},
+{
+  "type": "node",
+  "id": 4012690245,
+  "lat": 24.3963336,
+  "lon": 54.5176898,
+  "tags": {
+    "amenity": "bar",
+    "name": "Pool Bar",
+    "name:en": "Pool Bar"
+  }
+},
+{
+  "type": "node",
+  "id": 4027307544,
+  "lat": 24.4643445,
+  "lon": 54.3275374,
+  "tags": {
+    "amenity": "bar",
+    "name": "The Bar At The Terrace",
+    "name:en": "The Bar At The Terrace"
+  }
+},
+{
+  "type": "node",
+  "id": 4069707928,
+  "lat": 25.0981980,
+  "lon": 55.1796061,
+  "tags": {
+    "amenity": "bar",
+    "name": "Good fellas sport bar",
+    "name:en": "Good fellas sport bar",
+    "smoking": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4088064985,
+  "lat": 24.4467828,
+  "lon": 54.4369896,
+  "tags": {
+    "amenity": "bar",
+    "name": "The Pool Deck",
+    "name:en": "The Pool Deck"
+  }
+},
+{
+  "type": "node",
+  "id": 4088071108,
+  "lat": 24.4465215,
+  "lon": 54.4369317,
+  "tags": {
+    "amenity": "bar",
+    "name": "Impressions Rooftop Lounge",
+    "name:en": "Impressions Rooftop Lounge"
+  }
+},
+{
+  "type": "node",
+  "id": 4100335163,
+  "lat": 25.0654490,
+  "lon": 55.1380259,
+  "tags": {
+    "amenity": "bar",
+    "name": "spice & ice",
+    "name:en": "spice & ice"
+  }
+},
+{
+  "type": "node",
+  "id": 4103036789,
+  "lat": 24.4731859,
+  "lon": 54.3897606,
+  "tags": {
+    "name": "Squiz Fresh Juice",
+    "name:en": "Squiz Fresh Juice",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4115288390,
+  "lat": 25.2730051,
+  "lon": 51.5410384,
+  "tags": {
+    "amenity": "bar",
+    "cuisine": "chinese;american;filipino;arab",
+    "internet_access": "wlan",
+    "name": "Misturado",
+    "name:en": "Misturado",
+    "opening_hours": "Su-Th 12:00-01:00",
+    "phone": "44087777"
+  }
+},
+{
+  "type": "node",
+  "id": 4144840490,
+  "lat": 25.2313183,
+  "lon": 55.2637756,
+  "tags": {
+    "name": "African +Eastern",
+    "name:en": "African +Eastern",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 4158704995,
+  "lat": 24.4761474,
+  "lon": 54.3530901,
+  "tags": {
+    "name": "Fruits",
+    "name:en": "Fruits",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4168509625,
+  "lat": 24.4559059,
+  "lon": 54.3292476,
+  "tags": {
+    "addr:city": "أبو ظبي",
+    "addr:city:ar": "أبو ظبي",
+    "addr:city:en": "Abu Dhabi",
+    "addr:city:ur": "ابوظہبی",
+    "drive_through": "no",
+    "name": "Cheers Intercontinental Shop",
+    "name:en": "Cheers Intercontinental Shop",
+    "operator": "Cheers Abu Dhabi",
+    "phone": "+971 02 6224539",
+    "shop": "alcohol",
+    "website": "http://cheersabudhabi.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 4182390390,
+  "lat": 25.0690635,
+  "lon": 55.1458127,
+  "tags": {
+    "name": "FUKUR office",
+    "name:en": "FUKUR office",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4199923452,
+  "lat": 25.3449194,
+  "lon": 55.3922207,
+  "tags": {
+    "access": "customers",
+    "leisure": "sports_centre",
+    "name": "Gym and Swimming Pool",
+    "name:en": "Gym and Swimming Pool",
+    "operator": "Manazil Towers",
+    "sport": "swimming"
+  }
+},
+{
+  "type": "node",
+  "id": 4212497390,
+  "lat": 25.2649379,
+  "lon": 55.3199789,
+  "tags": {
+    "amenity": "nightclub",
+    "internet_access": "wlan"
+  }
+},
+{
+  "type": "node",
+  "id": 4223255689,
+  "lat": 25.2509228,
+  "lon": 55.2920329,
+  "tags": {
+    "addr:street": "Kuwait Road",
+    "amenity": "bar",
+    "internet_access": "wlan",
+    "name": "The Huddle Sports Bar & Grill at Citymax Hotel",
+    "name:en": "The Huddle Sports Bar & Grill at Citymax Hotel",
+    "opening_hours": "Mo-Sa 00:00-03:00"
+  }
+},
+{
+  "type": "node",
+  "id": 4233011589,
+  "lat": 25.0494036,
+  "lon": 55.1306437,
+  "tags": {
+    "name": "Barracuda Wine Shop",
+    "name:en": "Barracuda Wine Shop",
+    "opening_hours": "Mo-Su 08:00-11:00",
+    "phone": "067681555",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 4246014791,
+  "lat": 24.4472673,
+  "lon": 54.4014975,
+  "tags": {
+    "amenity": "nightclub"
+  }
+},
+{
+  "type": "node",
+  "id": 4269921596,
+  "lat": 24.4897850,
+  "lon": 54.3717724,
+  "tags": {
+    "addr:city:ar": "أبو ظبي",
+    "addr:city:ur": "ابوظہبی",
+    "contact:email": "spnnajda@spinneysauh.com",
+    "contact:facebook": "https://facebook.com/Spinneysbev",
+    "contact:instagram": "https://instagram.com/spinneysbev",
+    "contact:phone": "+971 2 671 7992",
+    "contact:twitter": "https://twitter.com/spinneysbev",
+    "contact:website": "https://spinneysauh.com/",
+    "name": "Spinneys",
+    "opening_hours": "Mo-Su 09:00-22:00",
+    "operator": "Spinneys Liquor",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 4284970989,
+  "lat": 25.0719045,
+  "lon": 55.1406628,
+  "tags": {
+    "amenity": "bar",
+    "name": "алкалааа"
+  }
+},
+{
+  "type": "node",
+  "id": 4291196390,
+  "lat": 24.1739410,
+  "lon": 55.6557160,
+  "tags": {
+    "amenity": "pub",
+    "food": "yes",
+    "name": "Rugby Club Restaurant",
+    "name:en": "Rugby Club Restaurant",
+    "outdoor_seating": "yes",
+    "smoking": "separated"
+  }
+},
+{
+  "type": "node",
+  "id": 4292791153,
+  "lat": 24.4947982,
+  "lon": 54.3720699,
+  "tags": {
+    "name": "Baqala",
+    "name:en": "Baqala",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4308888212,
+  "lat": 24.4996529,
+  "lon": 54.3735597,
+  "tags": {
+    "addr:street": "Al Fakhr Street",
+    "name": "GNC",
+    "name:en": "GNC",
+    "shop": "beverages",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4309026289,
+  "lat": 24.4940238,
+  "lon": 54.3700225,
+  "tags": {
+    "addr:street": "Hamdan Bin Mohammed Street",
+    "name": "GNC",
+    "name:en": "GNC",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4319967090,
+  "lat": 24.2822704,
+  "lon": 54.6542598,
+  "tags": {
+    "amenity": "bar",
+    "name": "براعم العين",
+    "name:ar": "براعم العين"
+  }
+},
+{
+  "type": "node",
+  "id": 4321765890,
+  "lat": 24.3626723,
+  "lon": 54.5153808,
+  "tags": {
+    "name": "تصليح سيارة",
+    "name:ar": "تصليح سيارة",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4327412590,
+  "lat": 25.3378162,
+  "lon": 55.3936880,
+  "tags": {
+    "addr:street": "way 68511351",
+    "amenity": "bar"
+  }
+},
+{
+  "type": "node",
+  "id": 4338255295,
+  "lat": 24.0726363,
+  "lon": 53.4727171,
+  "tags": {
+    "name": "ايس باك",
+    "name:ar": "ايس باك",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4344951998,
+  "lat": 24.3890082,
+  "lon": 54.6940248,
+  "tags": {
+    "amenity": "bar",
+    "name": "غاز",
+    "name:ar": "غاز"
+  }
+},
+{
+  "type": "node",
+  "id": 4350126708,
+  "lat": 25.1503969,
+  "lon": 51.5829151,
+  "tags": {
+    "amenity": "nightclub",
+    "name": "مركز شباب الوكره",
+    "name:ar": "مركز شباب الوكره"
+  }
+},
+{
+  "type": "node",
+  "id": 4353037091,
+  "lat": 24.3273108,
+  "lon": 54.5331597,
+  "tags": {
+    "amenity": "bar",
+    "name": "مدرسة بيت المقدس الدولية",
+    "name:ar": "مدرسة بيت المقدس الدولية"
+  }
+},
+{
+  "type": "node",
+  "id": 4386186092,
+  "lat": 25.2128104,
+  "lon": 55.2753284,
+  "tags": {
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "name": "Long's Bar",
+    "name:en": "Long's Bar",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4400713490,
+  "lat": 24.4768388,
+  "lon": 54.3548912,
+  "tags": {
+    "name": "جشت فريش",
+    "name:ar": "جشت فريش",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4404170091,
+  "lat": 25.1012419,
+  "lon": 55.1776213,
+  "tags": {
+    "amenity": "bar",
+    "level": "8",
+    "name": "Lock, Stock & Barrel",
+    "name:en": "Lock, Stock & Barrel",
+    "website": "https://www.lsbdubai.com"
+  }
+},
+{
+  "type": "node",
+  "id": 4405534290,
+  "lat": 25.0970952,
+  "lon": 55.1503697,
+  "tags": {
+    "amenity": "bar",
+    "name": "Jetty Lounge - One & Only",
+    "name:en": "Jetty Lounge - One & Only"
+  }
+},
+{
+  "type": "node",
+  "id": 4405611295,
+  "lat": 25.8161763,
+  "lon": 55.9650134,
+  "tags": {
+    "name": "مثلجات طماشه",
+    "name:ar": "مثلجات طماشه",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4415850489,
+  "lat": 24.4932016,
+  "lon": 54.3687856,
+  "tags": {
+    "addr:street": "Hamdan Bin Mohammed Street",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 4420914189,
+  "lat": 25.9301926,
+  "lon": 56.0466325,
+  "tags": {
+    "shop": "wine"
+  }
+},
+{
+  "type": "node",
+  "id": 4424224094,
+  "lat": 25.2876087,
+  "lon": 55.8823238,
+  "tags": {
+    "name": "Right",
+    "name:en": "Right",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4424224095,
+  "lat": 25.2820331,
+  "lon": 55.8784154,
+  "tags": {
+    "name": "Left",
+    "name:en": "Left",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4424265491,
+  "lat": 25.3137335,
+  "lon": 55.5439207,
+  "tags": {
+    "name": "Al Qarain",
+    "name:en": "Al Qarain",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4424407689,
+  "lat": 25.4048068,
+  "lon": 55.4295121,
+  "tags": {
+    "amenity": "bar",
+    "name": "Ajman Beach",
+    "name:en": "Ajman Beach"
+  }
+},
+{
+  "type": "node",
+  "id": 4427541979,
+  "lat": 25.2766040,
+  "lon": 51.5135315,
+  "tags": {
+    "addr:city": "Doha",
+    "amenity": "bar",
+    "smoking": "outside",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 4428007591,
+  "lat": 25.3830256,
+  "lon": 55.5070997,
+  "tags": {
+    "name": "Tt",
+    "name:en": "Tt",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4428034189,
+  "lat": 25.3839052,
+  "lon": 55.5019817,
+  "tags": {
+    "name": "Bft/4619/1.10.16.",
+    "name:en": "Bft/4619/1.10.16.",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4441177206,
+  "lat": 25.3572608,
+  "lon": 55.5728390,
+  "tags": {
+    "name": "Rehmaniah dr/vld",
+    "name:en": "Rehmaniah dr/vld",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4441189490,
+  "lat": 25.1763438,
+  "lon": 55.2190844,
+  "tags": {
+    "name": "Jumerah hamood",
+    "name:en": "Jumerah hamood",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4441190093,
+  "lat": 25.2806582,
+  "lon": 55.4575705,
+  "tags": {
+    "name": "Malia signal",
+    "name:en": "Malia signal",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4441190291,
+  "lat": 25.3572229,
+  "lon": 55.5728533,
+  "tags": {
+    "name": "4.10.16",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4441190292,
+  "lat": 25.3234502,
+  "lon": 55.6490752,
+  "tags": {
+    "name": "Murad aluminium casting",
+    "name:en": "Murad aluminium casting",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4441190390,
+  "lat": 25.3416756,
+  "lon": 55.4396343,
+  "tags": {
+    "name": "Khazamia v6(veel change)",
+    "name:en": "Khazamia v6(veel change)",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4441216890,
+  "lat": 25.2631367,
+  "lon": 55.4610422,
+  "tags": {
+    "name": "Oud metha2 r1. 6",
+    "name:en": "Oud metha2 r1. 6",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4441221589,
+  "lat": 25.4115014,
+  "lon": 55.4781226,
+  "tags": {
+    "name": "Hamood",
+    "name:en": "Hamood",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4441221689,
+  "lat": 25.3241288,
+  "lon": 55.6470478,
+  "tags": {
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4441221690,
+  "lat": 25.4198076,
+  "lon": 55.5060008,
+  "tags": {
+    "name": "Jerf v/100",
+    "name:en": "Jerf v/100",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4443420891,
+  "lat": 25.1839864,
+  "lon": 55.2542314,
+  "tags": {
+    "addr:city": "دبي",
+    "addr:city:ar": "دبي",
+    "addr:city:en": "Dubai",
+    "addr:city:ur": "دبئی",
+    "addr:street": "Al Habtoor City",
+    "air_conditioning": "yes",
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "name": "The Rose and Crown Dubai",
+    "name:en": "The Rose and Crown Dubai",
+    "opening_hours": "11:00-02:00",
+    "outdoor_seating": "no",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "smoking": "no",
+    "website": "https://roseandcrowndubai.com/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4449217089,
+  "lat": 25.7860051,
+  "lon": 55.9395963,
+  "tags": {
+    "amenity": "pub"
+  }
+},
+{
+  "type": "node",
+  "id": 4450006473,
+  "lat": 25.3756160,
+  "lon": 51.5418428,
+  "tags": {
+    "addr:city": "Doha",
+    "leisure": "fitness_centre",
+    "name": "Gymmito Fitness Club"
+  }
+},
+{
+  "type": "node",
+  "id": 4452125548,
+  "lat": 25.2624419,
+  "lon": 55.2973321,
+  "tags": {
+    "amenity": "nightclub",
+    "name": "Dhamaal",
+    "name:en": "Dhamaal"
+  }
+},
+{
+  "type": "node",
+  "id": 4454741193,
+  "lat": 24.5002950,
+  "lon": 54.3764228,
+  "tags": {
+    "addr:street": "Hamed Bin Butti Al Qubaisi Street",
+    "name": "Gray Mackenzie & Partners",
+    "name:en": "Gray Mackenzie & Partners",
+    "phone": "+97126765954",
+    "shop": "alcohol",
+    "website": "https://www.admmi.com/gmp"
+  }
+},
+{
+  "type": "node",
+  "id": 4473440309,
+  "lat": 25.2951351,
+  "lon": 55.4274724,
+  "tags": {
+    "name": "Al arbi",
+    "name:en": "Al arbi",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4473509793,
+  "lat": 25.3997089,
+  "lon": 55.5449263,
+  "tags": {
+    "name": "24",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4473512994,
+  "lat": 25.3793654,
+  "lon": 55.6327672,
+  "tags": {
+    "name": "Zobair",
+    "name:en": "Zobair",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4473512995,
+  "lat": 25.5335327,
+  "lon": 55.5357761,
+  "tags": {
+    "name": "Uaq 📱 complain",
+    "name:en": "Uaq 📱 complain",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4473512997,
+  "lat": 25.2963126,
+  "lon": 55.5884361,
+  "tags": {
+    "name": "456 brashi",
+    "name:en": "456 brashi",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4473513591,
+  "lat": 25.3862886,
+  "lon": 55.4806494,
+  "tags": {
+    "name": "Costing ajman sanaih",
+    "name:en": "Costing ajman sanaih",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4473514104,
+  "lat": 25.0893706,
+  "lon": 55.3567313,
+  "tags": {
+    "name": "Rc 61 D, 5",
+    "name:en": "Rc 61 D, 5",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4473521696,
+  "lat": 25.2492167,
+  "lon": 55.4478109,
+  "tags": {
+    "name": "Ft",
+    "name:en": "Ft",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4473521697,
+  "lat": 25.7148903,
+  "lon": 55.9059620,
+  "tags": {
+    "name": "Awafi shed",
+    "name:en": "Awafi shed",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4473527392,
+  "lat": 25.3242953,
+  "lon": 55.9878335,
+  "tags": {
+    "name": "المنامة",
+    "name:ar": "المنامة",
+    "name:en": "Manama",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4473611989,
+  "lat": 25.8682240,
+  "lon": 56.0145686,
+  "tags": {
+    "name": "الرمس",
+    "name:ar": "الرمس",
+    "name:en": "Al Rams",
+    "name:fa": "الرمس",
+    "name:ur": "الرمس",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4473611991,
+  "lat": 25.3192397,
+  "lon": 55.4332146,
+  "tags": {
+    "name": "I-Grafic",
+    "name:en": "I-Grafic",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4475731189,
+  "lat": 25.2793405,
+  "lon": 55.3214058,
+  "tags": {
+    "name": "Hamriah v/4",
+    "name:en": "Hamriah v/4",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4481946398,
+  "lat": 25.4153039,
+  "lon": 55.5442577,
+  "tags": {
+    "name": "Bft v/1735",
+    "name:en": "Bft v/1735",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4481946992,
+  "lat": 25.4925125,
+  "lon": 55.5884411,
+  "tags": {
+    "name": "بب50",
+    "name:ar": "بب50",
+    "name:en": "Bob50",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4481970991,
+  "lat": 25.4178857,
+  "lon": 55.4928820,
+  "tags": {
+    "name": "Rib v/ 103",
+    "name:en": "Rib v/ 103",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4489368594,
+  "lat": 25.3487350,
+  "lon": 55.4469060,
+  "tags": {
+    "name": "Veel chng v/5",
+    "name:en": "Veel chng v/5",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4489391890,
+  "lat": 25.2534618,
+  "lon": 55.4884409,
+  "tags": {
+    "name": "Khawanij 2door v/8",
+    "name:en": "Khawanij 2door v/8",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4489391891,
+  "lat": 25.3396746,
+  "lon": 55.4271075,
+  "tags": {
+    "name": "40 v store. Samnan",
+    "name:en": "40 v store. Samnan",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4489395091,
+  "lat": 25.2533565,
+  "lon": 55.4920229,
+  "tags": {
+    "name": "Masjid",
+    "name:en": "Masjid",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4489404889,
+  "lat": 25.2883769,
+  "lon": 55.5238765,
+  "tags": {
+    "name": "Somfy reinstall 2458",
+    "name:en": "Somfy reinstall 2458",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4489404890,
+  "lat": 25.4254690,
+  "lon": 55.5039875,
+  "tags": {
+    "name": "V/40 madam. Jerf",
+    "name:en": "V/40 madam. Jerf",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4489404891,
+  "lat": 25.2234639,
+  "lon": 55.2960531,
+  "tags": {
+    "name": "V/39",
+    "name:en": "V/39",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4489404892,
+  "lat": 25.1379669,
+  "lon": 55.1960940,
+  "tags": {
+    "name": "Bilal. V/40 bft",
+    "name:en": "Bilal. V/40 bft",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4489404893,
+  "lat": 25.2528003,
+  "lon": 55.5076175,
+  "tags": {
+    "name": "V/1 Al Khawanij bft",
+    "name:en": "V/1 Al Khawanij bft",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4493078790,
+  "lat": 25.1880467,
+  "lon": 55.4352896,
+  "tags": {
+    "name": "Warqa gate",
+    "name:en": "Warqa gate",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4499493590,
+  "lat": 25.2603449,
+  "lon": 55.3243720,
+  "tags": {
+    "addr:housenumber": "58",
+    "amenity": "nightclub",
+    "name": "MAXIM Russian Lounge",
+    "name:ar": "ماكسيم - صالة روسية",
+    "name:en": "MAXIM Russian Lounge",
+    "name:ru": "Русский клуб N1 \"МАКСИМ\"",
+    "opening_hours": "Mo-Su 21:30-03:00"
+  }
+},
+{
+  "type": "node",
+  "id": 4509412389,
+  "lat": 25.2210487,
+  "lon": 55.2861021,
+  "tags": {
+    "amenity": "bar",
+    "name": "Cubano Lito Bar and Lounge",
+    "name:en": "Cubano Lito Bar and Lounge"
+  }
+},
+{
+  "type": "node",
+  "id": 4509949690,
+  "lat": 24.9766586,
+  "lon": 56.3657530,
+  "tags": {
+    "amenity": "police",
+    "name": "Oman Immigration Police Container (Entry/Exit Stamp)",
+    "name:en": "Oman Immigration Police Container (Entry/Exit Stamp)"
+  }
+},
+{
+  "type": "node",
+  "id": 4510693106,
+  "lat": 24.3471117,
+  "lon": 54.5127233,
+  "tags": {
+    "name": "African and Eastern (NE) L.L.C. A&E",
+    "name:en": "African and Eastern (NE) L.L.C. A&E",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4511261890,
+  "lat": 24.4888134,
+  "lon": 54.3816835,
+  "tags": {
+    "addr:street": "شارع الفلاح",
+    "name": "أورو استار",
+    "name:ar": "أورو استار",
+    "name:en": "Eurostar",
+    "name:fr": "Eurostar",
+    "opening_hours": "Sa-Th 09:00-22:00; Fr 09:00-12:00, 13:30-22:00",
+    "shop": "wine"
+  }
+},
+{
+  "type": "node",
+  "id": 4520685490,
+  "lat": 25.3103973,
+  "lon": 55.4061546,
+  "tags": {
+    "amenity": "bar"
+  }
+},
+{
+  "type": "node",
+  "id": 4523487595,
+  "lat": 24.4932696,
+  "lon": 54.3691640,
+  "tags": {
+    "contact:email": "spnhamdan@spinneysauh.com",
+    "contact:facebook": "https://facebook.com/Spinneysbev",
+    "contact:instagram": "https://instagram.com/spinneysbev",
+    "contact:phone": "+971 2 677 0577",
+    "contact:twitter": "https://twitter.com/spinneysbev",
+    "contact:website": "https://spinneysauh.com/",
+    "name": "Spinneys",
+    "name:en": "Spinneys",
+    "opening_hours": "Mo-Su 09:00-22:00",
+    "operator": "Spinneys Liquor",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 4534109090,
+  "lat": 24.4652754,
+  "lon": 54.3343437,
+  "tags": {
+    "amenity": "bar"
+  }
+},
+{
+  "type": "node",
+  "id": 4537336891,
+  "lat": 25.2557958,
+  "lon": 51.5070613,
+  "tags": {
+    "amenity": "nightclub",
+    "name": "QTRS",
+    "name:ar": "QTRS",
+    "name:en": "QTRS"
+  }
+},
+{
+  "type": "node",
+  "id": 4537800792,
+  "lat": 25.2597380,
+  "lon": 55.2992755,
+  "tags": {
+    "name": "Immigration Consultants dubai",
+    "name:en": "Immigration Consultants dubai",
+    "office": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 4542190794,
+  "lat": 24.4273204,
+  "lon": 54.3778491,
+  "tags": {
+    "name": "شاطئ البطين",
+    "name:ar": "شاطئ البطين",
+    "name:en": "Shati al bateen",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4542951690,
+  "lat": 24.4283442,
+  "lon": 54.6439558,
+  "tags": {
+    "name": "Tax Free",
+    "name:en": "Tax Free",
+    "shop": "wine"
+  }
+},
+{
+  "type": "node",
+  "id": 4583423790,
+  "lat": 25.1725769,
+  "lon": 55.2301356,
+  "tags": {
+    "amenity": "bar"
+  }
+},
+{
+  "type": "node",
+  "id": 4584886891,
+  "lat": 25.2626053,
+  "lon": 55.2973330,
+  "tags": {
+    "amenity": "bar",
+    "name": "Fishers Hub Family Bar",
+    "name:en": "Fishers Hub Family Bar"
+  }
+},
+{
+  "type": "node",
+  "id": 4594267373,
+  "lat": 24.4951462,
+  "lon": 54.4096659,
+  "tags": {
+    "name": "Peninsula",
+    "name:en": "Peninsula",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 4595953191,
+  "lat": 24.2765971,
+  "lon": 54.5802741,
+  "tags": {
+    "name": "African and esteem store mafraq",
+    "name:en": "African and esteem store mafraq",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 4614066889,
+  "lat": 24.4782865,
+  "lon": 54.3662876,
+  "tags": {
+    "name": "Summit",
+    "name:en": "Summit",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 4622087994,
+  "lat": 25.2569100,
+  "lon": 55.3006145,
+  "tags": {
+    "addr:street": "Khalid Bin Waleed Road",
+    "amenity": "bar",
+    "name": "African Eastern",
+    "name:en": "African Eastern",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4663165891,
+  "lat": 25.2771422,
+  "lon": 55.4543892,
+  "tags": {
+    "name": "ADMMI Store",
+    "name:en": "ADMMI Store",
+    "shop": "hardware"
+  }
+},
+{
+  "type": "node",
+  "id": 4683021991,
+  "lat": 25.2382840,
+  "lon": 55.3043894,
+  "tags": {
+    "amenity": "bar",
+    "name": "Asics",
+    "name:en": "Asics"
+  }
+},
+{
+  "type": "node",
+  "id": 4685654701,
+  "lat": 25.7744797,
+  "lon": 55.9636035,
+  "tags": {
+    "amenity": "bar",
+    "name": "Russian Pub",
+    "name:en": "Russian Pub"
+  }
+},
+{
+  "type": "node",
+  "id": 4693222690,
+  "lat": 24.2040384,
+  "lon": 55.7627158,
+  "tags": {
+    "email": "m.shakeel@monalisacoffee.net",
+    "name": "Monalisa Cafe",
+    "name:en": "Monalisa Cafe",
+    "opening_hours": "Mo-Su 08:00-23:00",
+    "phone": "0565050621",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4695304920,
+  "lat": 25.0856904,
+  "lon": 55.1411983,
+  "tags": {
+    "amenity": "bar",
+    "name": "The Underground",
+    "name:en": "The Underground"
+  }
+},
+{
+  "type": "node",
+  "id": 4697407997,
+  "lat": 25.2140242,
+  "lon": 55.2761168,
+  "tags": {
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "name": "Level 43 Sky Lounge Bar & Resto",
+    "name:en": "Level 43 Sky Lounge Bar & Resto",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4715709002,
+  "lat": 24.5002918,
+  "lon": 54.3675433,
+  "tags": {
+    "addr:street": "Sheikh Zayed Bin Sultan Street",
+    "amenity": "nightclub",
+    "name": "Legends Club",
+    "name:en": "Legends Club",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4725334620,
+  "lat": 25.2145035,
+  "lon": 55.2762028,
+  "tags": {
+    "name": "mmi",
+    "name:en": "mmi",
+    "opening_hours": "Sa-Th 10:00-21:00",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 4741776528,
+  "lat": 24.4303382,
+  "lon": 54.6417244,
+  "tags": {
+    "check_date": "2023-10-13",
+    "level": "0",
+    "name": "Abu Dhabi Duty Free",
+    "name:en": "Abu Dhabi Duty Free",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 4747907244,
+  "lat": 24.5026113,
+  "lon": 54.3737988,
+  "tags": {
+    "addr:street": "Al Meena Street",
+    "amenity": "pub",
+    "name": "Mardi Gras Pub and Lounge",
+    "name:en": "Mardi Gras Pub and Lounge",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4748875924,
+  "lat": 25.2422570,
+  "lon": 55.2980545,
+  "tags": {
+    "amenity": "bar",
+    "name": "Ratsky",
+    "name:en": "Ratsky"
+  }
+},
+{
+  "type": "node",
+  "id": 4748885122,
+  "lat": 25.2707946,
+  "lon": 55.3197217,
+  "tags": {
+    "amenity": "bar",
+    "name": "Kitakits Kafe & Klubb",
+    "name:en": "Kitakits Kafe & Klubb"
+  }
+},
+{
+  "type": "node",
+  "id": 4748916426,
+  "lat": 25.3177671,
+  "lon": 55.4480644,
+  "tags": {
+    "addr:street": "University Road, Sharjah",
+    "amenity": "pub",
+    "cuisine": "german",
+    "internet_access": "wlan",
+    "name": "Doner Kebab;D🏺ner Kebab®",
+    "name:en": "Doner Kebab",
+    "opening_hours": "24/7",
+    "phone": "06 5550144"
+  }
+},
+{
+  "type": "node",
+  "id": 4749426522,
+  "lat": 25.3783178,
+  "lon": 55.4731154,
+  "tags": {
+    "name": "near al barj garage",
+    "name:en": "near al barj garage",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4753761620,
+  "lat": 24.4641557,
+  "lon": 54.3770911,
+  "tags": {
+    "addr:street": "Sheikh Rashid bin Saeed Street",
+    "amenity": "bar",
+    "name": "Gulf Bride Saloon",
+    "name:en": "Gulf Bride Saloon",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4758419278,
+  "lat": 24.3550834,
+  "lon": 54.5011447,
+  "tags": {
+    "addr:street": "14th Street",
+    "amenity": "bar",
+    "name": "Pak Style means Saloon",
+    "name:en": "Pak Style means Saloon",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4758776912,
+  "lat": 24.3545247,
+  "lon": 54.5010185,
+  "tags": {
+    "addr:street": "14th Street",
+    "amenity": "bar",
+    "name": "Rang Gents Saloon",
+    "name:en": "Rang Gents Saloon",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4780953522,
+  "lat": 25.2457039,
+  "lon": 55.3312024,
+  "tags": {
+    "amenity": "bar",
+    "name": "Cielo Sky Lounge",
+    "name:en": "Cielo Sky Lounge"
+  }
+},
+{
+  "type": "node",
+  "id": 4787136855,
+  "lat": 25.2337776,
+  "lon": 55.2633372,
+  "tags": {
+    "addr:street": "Jumeirah Beach Road",
+    "amenity": "nightclub",
+    "name": "Club Boudoir",
+    "name:en": "Club Boudoir",
+    "name:ru": "Клуб Будуар",
+    "opening_hours": "Mo-Su 22:00-03:00",
+    "phone": "+97143455995",
+    "website": "http://clubboudoirdubai.com"
+  }
+},
+{
+  "type": "node",
+  "id": 4787925427,
+  "lat": 24.9608308,
+  "lon": 55.0592838,
+  "tags": {
+    "amenity": "bar",
+    "name": "Brasa Middle East FZE",
+    "name:en": "Brasa Middle East FZE",
+    "phone": "048833680"
+  }
+},
+{
+  "type": "node",
+  "id": 4796103928,
+  "lat": 24.4213413,
+  "lon": 54.5841914,
+  "tags": {
+    "amenity": "bar",
+    "name": "Kalifacity mamai location",
+    "name:en": "Kalifacity mamai location"
+  }
+},
+{
+  "type": "node",
+  "id": 4805996575,
+  "lat": 25.2547177,
+  "lon": 51.5144520,
+  "tags": {
+    "addr:street": "D Ring Road",
+    "name": "Al Rayyan Swimming Pools",
+    "name:en": "Al Rayyan Swimming Pools",
+    "shop": "swimming_pool",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4806126908,
+  "lat": 25.2624128,
+  "lon": 51.5043906,
+  "tags": {
+    "addr:street": "Ali Bin Abi Talib Street",
+    "name": "Al Mamoon Swimming Pool & Spa",
+    "name:en": "Al Mamoon Swimming Pool & Spa",
+    "shop": "swimming_pool",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4813648185,
+  "lat": 25.2063971,
+  "lon": 55.2729243,
+  "tags": {
+    "name": "Nippon bottle company",
+    "name:en": "Nippon bottle company",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4818354294,
+  "lat": 25.2814188,
+  "lon": 51.5034307,
+  "tags": {
+    "amenity": "bar",
+    "name": "Hollywood Saloon",
+    "name:en": "Hollywood Saloon",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4820506722,
+  "lat": 25.2335980,
+  "lon": 55.3548441,
+  "tags": {
+    "name": "Sheikh Zayed housing Programme.",
+    "name:en": "Sheikh Zayed housing Programme.",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4834955173,
+  "lat": 25.1124006,
+  "lon": 55.1882958,
+  "tags": {
+    "amenity": "bar",
+    "name": "Bubbles Bar",
+    "name:en": "Bubbles Bar",
+    "operator": "Novotel",
+    "outdoor_seating": "no",
+    "smoking": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4847429523,
+  "lat": 25.2766901,
+  "lon": 55.3092516,
+  "tags": {
+    "amenity": "bar",
+    "name": "Unison office",
+    "name:en": "Unison office"
+  }
+},
+{
+  "type": "node",
+  "id": 4892917764,
+  "lat": 25.1153110,
+  "lon": 55.2263071,
+  "tags": {
+    "addr:city": "دبي",
+    "addr:street": "شارع 10",
+    "name": "Cummins Sales and Services",
+    "name:en": "Cummins Sales and Services",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 4895078522,
+  "lat": 25.2305994,
+  "lon": 55.3792072,
+  "tags": {
+    "addr:street": "parking",
+    "amenity": "pub",
+    "indoor_seating": "yes",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4898199700,
+  "lat": 25.2302189,
+  "lon": 55.2618849,
+  "tags": {
+    "addr:street": "Jumeira Street",
+    "amenity": "bar",
+    "name": "Flowers Ale",
+    "name:en": "Flowers Ale",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4899868397,
+  "lat": 25.2610631,
+  "lon": 55.3274150,
+  "tags": {
+    "addr:city": "دبي",
+    "addr:city:ar": "دبي",
+    "addr:city:en": "Dubai",
+    "addr:city:ur": "دبئی",
+    "addr:street": "Abu Baker Al Siddique Road",
+    "amenity": "nightclub",
+    "name": "Black Cave",
+    "name:en": "Black Cave",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4902136051,
+  "lat": 25.1154227,
+  "lon": 55.1939542,
+  "tags": {
+    "addr:street": "Street 19",
+    "amenity": "pub",
+    "name": "Red Hot Chili",
+    "name:en": "Red Hot Chili",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4902950491,
+  "lat": 25.1159966,
+  "lon": 55.2030548,
+  "tags": {
+    "addr:street": "Al Seedaf 1 Street",
+    "name": "Fit & Contoured Beauty & Slimming",
+    "name:en": "Fit & Contoured Beauty & Slimming",
+    "shop": "yes",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4911268497,
+  "lat": 24.9188880,
+  "lon": 55.0080426,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "pub",
+    "indoor_seating": "yes",
+    "name": "Irish Village",
+    "name:en": "Irish Village",
+    "opening_hours": "Mo-Su,PH 10:00-22:00",
+    "outdoor_seating": "no",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "smoking": "no",
+    "toilets": "yes",
+    "toilets:wheelchair": "limited",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 4914336421,
+  "lat": 24.4516389,
+  "lon": 54.6008582,
+  "tags": {
+    "amenity": "bar",
+    "name": "شاطئ البندر والمنيره",
+    "name:ar": "شاطئ البندر والمنيره"
+  }
+},
+{
+  "type": "node",
+  "id": 4914795623,
+  "lat": 24.4135043,
+  "lon": 54.5156825,
+  "tags": {
+    "name": "Special Olympics 2019 Local Committee Offices",
+    "name:en": "Special Olympics 2019 Local Committee Offices",
+    "office": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 4919771796,
+  "lat": 25.2652393,
+  "lon": 55.3098535,
+  "tags": {
+    "addr:street": "Baniyas Road",
+    "amenity": "pub",
+    "indoor_seating": "yes",
+    "name": "The Pub",
+    "name:en": "The Pub",
+    "outdoor_seating": "no",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4927353857,
+  "lat": 25.2881939,
+  "lon": 55.3917108,
+  "tags": {
+    "addr:street": "Damascus Street",
+    "name": "African+Eastern",
+    "name:en": "African+Eastern",
+    "shop": "alcohol",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4940827076,
+  "lat": 25.4055123,
+  "lon": 55.4350451,
+  "tags": {
+    "addr:street": "Omar Bin Al Khattab Street",
+    "name": "Al Sama Swimming Pools Contracting",
+    "name:en": "Al Sama Swimming Pools Contracting",
+    "office": "yes",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4942611623,
+  "lat": 25.3999961,
+  "lon": 55.4484298,
+  "tags": {
+    "addr:street": "19 Street",
+    "amenity": "bar",
+    "name": "Al Zaeem Billiardo & Games Hall",
+    "name:en": "Al Zaeem Billiardo & Games Hall",
+    "source": "Kaart Ground Survey 2017",
+    "sport": "billiards"
+  }
+},
+{
+  "type": "node",
+  "id": 4959998421,
+  "lat": 25.2630135,
+  "lon": 55.3240539,
+  "tags": {
+    "name": "juice world",
+    "name:en": "juice world",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4983904426,
+  "lat": 24.3933166,
+  "lon": 54.7256088,
+  "tags": {
+    "name": "بيت الشاهي",
+    "name:ar": "بيت الشاهي",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 4987245823,
+  "lat": 24.4999368,
+  "lon": 54.3707368,
+  "tags": {
+    "addr:city": "أبوظبي",
+    "amenity": "bar",
+    "name": "مينا",
+    "name:ar": "مينا"
+  }
+},
+{
+  "type": "node",
+  "id": 4987245825,
+  "lat": 25.3937997,
+  "lon": 55.4613279,
+  "tags": {
+    "amenity": "bar",
+    "name": "أستور عجمان ١",
+    "name:ar": "أستور عجمان ١"
+  }
+},
+{
+  "type": "node",
+  "id": 4987250224,
+  "lat": 25.4153433,
+  "lon": 55.4527496,
+  "tags": {
+    "amenity": "bar",
+    "name": "أستور عجمان المينه",
+    "name:ar": "أستور عجمان المينه"
+  }
+},
+{
+  "type": "node",
+  "id": 5027205080,
+  "lat": 24.4681646,
+  "lon": 54.3731299,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "bar",
+    "brewery": "yes",
+    "email": "fb.centroalmanhal@rotana.com",
+    "fax": "+97128115111",
+    "internet_access": "wlan",
+    "internet_access:ssid": "Rotana Hotels",
+    "min_age": "21",
+    "name": "c.mondo @ Centro Al Manhal",
+    "opening_hours": "Mo-Su 12:00-1:00",
+    "payment:cards": "yes",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:mastercard": "yes",
+    "payment:notes": "yes",
+    "payment:visa": "yes",
+    "payment:visa_debit": "yes",
+    "phone": "+97128115000",
+    "smoking": "isolated",
+    "website": "https://www.rotana.com/centrohotels/unitedarabemirates/abudhabi/centroalmanhal/dining",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5029006123,
+  "lat": 25.2600911,
+  "lon": 55.2992892,
+  "tags": {
+    "amenity": "community_centre",
+    "name": "Global Immigration services",
+    "name:en": "Global Immigration services"
+  }
+},
+{
+  "type": "node",
+  "id": 5037455521,
+  "lat": 24.4983348,
+  "lon": 54.3704993,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Christ's Commission Fellowship",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 5076498770,
+  "lat": 24.4672112,
+  "lon": 54.6053710,
+  "tags": {
+    "amenity": "bar",
+    "name": "W Lounge"
+  }
+},
+{
+  "type": "node",
+  "id": 5112028124,
+  "lat": 25.5032899,
+  "lon": 55.5547294,
+  "tags": {
+    "amenity": "bar"
+  }
+},
+{
+  "type": "node",
+  "id": 5158573024,
+  "lat": 25.7551638,
+  "lon": 55.9203826,
+  "tags": {
+    "amenity": "bar",
+    "name": "Beit khui Salami",
+    "name:en": "Beit khui Salami"
+  }
+},
+{
+  "type": "node",
+  "id": 5159087921,
+  "lat": 25.3936908,
+  "lon": 55.4614201,
+  "tags": {
+    "amenity": "pub"
+  }
+},
+{
+  "type": "node",
+  "id": 5159449921,
+  "lat": 24.2870593,
+  "lon": 55.8038807,
+  "tags": {
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 5183028421,
+  "lat": 25.2461756,
+  "lon": 55.3310965,
+  "tags": {
+    "amenity": "bar",
+    "name": "Q D’s"
+  }
+},
+{
+  "type": "node",
+  "id": 5210853224,
+  "lat": 25.4154234,
+  "lon": 55.4531910,
+  "tags": {
+    "name": "Alco Market",
+    "name:en": "Alco Market",
+    "name:ru": "ДютиФри",
+    "shop": "wine"
+  }
+},
+{
+  "type": "node",
+  "id": 5210853225,
+  "lat": 25.3938750,
+  "lon": 55.4615560,
+  "tags": {
+    "name": "Alco Market",
+    "name:en": "Alco Market",
+    "name:ru": "Алкомаркет",
+    "shop": "wine"
+  }
+},
+{
+  "type": "node",
+  "id": 5215775422,
+  "lat": 25.4160675,
+  "lon": 55.4534819,
+  "tags": {
+    "opening_hours": "Mo-Su 10:00-12:00, 16:00-19:00, 20:00-22:00",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 5225985523,
+  "lat": 24.4278131,
+  "lon": 54.3766015,
+  "tags": {
+    "name": "forty",
+    "name:en": "forty",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 5242299121,
+  "lat": 25.3474629,
+  "lon": 55.4791664,
+  "tags": {
+    "amenity": "bar"
+  }
+},
+{
+  "type": "node",
+  "id": 5257583123,
+  "lat": 24.3453447,
+  "lon": 54.4837800,
+  "tags": {
+    "amenity": "bar",
+    "name": "Eurostar cellar bar icad gate 3",
+    "name:en": "Eurostar cellar bar icad gate 3"
+  }
+},
+{
+  "type": "node",
+  "id": 5257594622,
+  "lat": 24.3599738,
+  "lon": 54.4877857,
+  "tags": {
+    "amenity": "bar",
+    "name": "African easten bar",
+    "name:en": "African easten bar"
+  }
+},
+{
+  "type": "node",
+  "id": 5285408025,
+  "lat": 24.3348355,
+  "lon": 54.4829103,
+  "tags": {
+    "amenity": "bar",
+    "name": "Icad gate 3 eurostar",
+    "name:en": "Icad gate 3 eurostar"
+  }
+},
+{
+  "type": "node",
+  "id": 5287703922,
+  "lat": 25.1787251,
+  "lon": 55.3490076,
+  "tags": {
+    "amenity": "bar",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 5289337416,
+  "lat": 25.0897371,
+  "lon": 55.1523306,
+  "tags": {
+    "amenity": "nightclub",
+    "name": "Q43",
+    "name:en": "Q43"
+  }
+},
+{
+  "type": "node",
+  "id": 5300594333,
+  "lat": 25.1234016,
+  "lon": 55.2269809,
+  "tags": {
+    "name": "al Quz shop",
+    "name:en": "al Quz shop",
+    "shop": "wine"
+  }
+},
+{
+  "type": "node",
+  "id": 5403739823,
+  "lat": 24.4090410,
+  "lon": 54.5605536,
+  "tags": {
+    "amenity": "bar",
+    "name": "Free jam"
+  }
+},
+{
+  "type": "node",
+  "id": 5432741524,
+  "lat": 25.3696419,
+  "lon": 55.3935609,
+  "tags": {
+    "name:ru": "лучший фреш",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 5461484830,
+  "lat": 24.4508850,
+  "lon": 54.3809581,
+  "tags": {
+    "name": "green for life",
+    "name:en": "green for life",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 5462555004,
+  "lat": 25.0368825,
+  "lon": 55.2226105,
+  "tags": {
+    "addr:housename": "Mediterranean building",
+    "amenity": "restaurant",
+    "cuisine": "greek",
+    "name": "Wooden cellar"
+  }
+},
+{
+  "type": "node",
+  "id": 5462791521,
+  "lat": 25.0677197,
+  "lon": 55.1418667,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "name": "Healey’s Bar and Terrace",
+    "outdoor_seating": "no",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "smoking": "no",
+    "toilets": "yes",
+    "toilets:wheelchair": "limited",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 5462791522,
+  "lat": 25.0771091,
+  "lon": 55.1405392,
+  "tags": {
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "name": "Shades",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5462796621,
+  "lat": 25.2342398,
+  "lon": 55.2618216,
+  "tags": {
+    "amenity": "bar",
+    "name": "Barefoot Lounge"
+  }
+},
+{
+  "type": "node",
+  "id": 5462796623,
+  "lat": 25.0779899,
+  "lon": 55.1346274,
+  "tags": {
+    "addr:city": "Dubai",
+    "addr:full": "Tower B, The Walk, Level 35, Dubai, United Arab Emirates",
+    "addr:housenumber": "Tower B",
+    "addr:street:en": "The Walk",
+    "amenity": "bar",
+    "amenity_1": "restaurant",
+    "contact:facebook": "https://www.facebook.com/PureSkyLounge",
+    "contact:instagram": "https://www.instagram.com/pureskylounge/",
+    "contact:twitter": "https://twitter.com/pureskylounge/",
+    "contact:website": "https://www.hilton.com/en/hotels/dxbjbhi-hilton-dubai-jumeirah/dining/pure-sky-lounge/",
+    "cuisine": "international",
+    "email": "Restaurant.jbr@hilton.com",
+    "level": "35",
+    "name": "Pure Sky Lounge & Dining",
+    "opening_hours": "Mo-Su 17:00-02:00",
+    "payment:american_express": "yes",
+    "payment:cash": "yes",
+    "payment:debit_cards": "yes",
+    "payment:diners_club": "yes",
+    "payment:mastercard": "yes",
+    "payment:nfc": "yes",
+    "payment:visa": "yes",
+    "pets_allowed": "no",
+    "phone": "+971 4 374 7888",
+    "wikidata": "Q135055467"
+  }
+},
+{
+  "type": "node",
+  "id": 5462796625,
+  "lat": 25.0865725,
+  "lon": 55.1434259,
+  "tags": {
+    "amenity": "bar",
+    "name": "Siddharta Lounge"
+  }
+},
+{
+  "type": "node",
+  "id": 5462836121,
+  "lat": 25.2275927,
+  "lon": 55.3203171,
+  "tags": {
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "name": "Tomo Restaurant",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5489703322,
+  "lat": 24.4732345,
+  "lon": 54.3771040,
+  "tags": {
+    "contact:email": "spnmuroor@spinneysauh.com",
+    "contact:facebook": "https://facebook.com/Spinneysbev",
+    "contact:instagram": "https://instagram.com/spinneysbev",
+    "contact:phone": "+971 2 641 9366",
+    "contact:twitter": "https://twitter.com/spinneysbev",
+    "contact:website": "https://spinneysauh.com/",
+    "name": "Spinneys",
+    "name:ru": "Алкогольный магазин",
+    "opening_hours": "Mo-Su 09:00-22:00",
+    "operator": "Spinneys Liquor",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 5501828022,
+  "lat": 24.9870851,
+  "lon": 55.0255652,
+  "tags": {
+    "amenity": "bar",
+    "name": "Club Joumana Sports Cafe",
+    "name:en": "Club Joumana Sports Cafe"
+  }
+},
+{
+  "type": "node",
+  "id": 5530240936,
+  "lat": 25.1833868,
+  "lon": 55.2260638,
+  "tags": {
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 5542466922,
+  "lat": 25.0998605,
+  "lon": 55.1355390,
+  "tags": {
+    "amenity": "bar",
+    "name": "101 Privé"
+  }
+},
+{
+  "type": "node",
+  "id": 5552603922,
+  "lat": 24.4704880,
+  "lon": 54.3461447,
+  "tags": {
+    "name": "Silver Nabras Refreshment",
+    "name:en": "Silver Nabras Refreshment",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 5592817524,
+  "lat": 24.0878269,
+  "lon": 55.6259157,
+  "tags": {
+    "amenity": "bar"
+  }
+},
+{
+  "type": "node",
+  "id": 5609361680,
+  "lat": 24.8560027,
+  "lon": 54.8958294,
+  "tags": {
+    "addr:city": "دبي",
+    "addr:city:ar": "دبي",
+    "addr:city:en": "Dubai",
+    "addr:city:ur": "دبئی",
+    "addr:street": "Exit 399 - Al Jazira Resort, Golden Tulip Hotel Junction - 399 Abu Dhabi - Dubai Motorway - Ghantout - Abu Dhabi",
+    "contact:facebook": "WindmillCellar",
+    "image": "https://www.uniglobeholding.com/media/skujj0jc/windmill-cellar-buy-drinks-ghantoot-dubai-17.jpg",
+    "min_age": "21",
+    "name": "Windmill Cellar Ghantoot",
+    "opening_hours": "Mo-Su 09:00-22:00",
+    "payment:cards": "yes",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "payment:visa_debit": "yes",
+    "phone": "+971565389582",
+    "shop": "alcohol",
+    "toilets": "yes",
+    "website": "https://www.windmillgt.com/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5640759722,
+  "lat": 24.4784861,
+  "lon": 54.3841785,
+  "tags": {
+    "name": "A&F",
+    "name:en": "A&F",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 5640759821,
+  "lat": 24.4810260,
+  "lon": 54.3776140,
+  "tags": {
+    "name": "GMP",
+    "name:en": "GMP",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 5713804839,
+  "lat": 24.4970437,
+  "lon": 54.3648218,
+  "tags": {
+    "amenity": "pub",
+    "name": "Das Brauhaus Abu Dhabi",
+    "name:en": "Ally Pally",
+    "opening_hours": "12:00-03:00",
+    "phone": "+971 2 678 0522",
+    "website": "https://www.dasbrauhaus.rocks/"
+  }
+},
+{
+  "type": "node",
+  "id": 5761599554,
+  "lat": 25.4072846,
+  "lon": 55.5070166,
+  "tags": {
+    "name": "Ajman Immigration, GDRFA",
+    "name:en": "Ajman Immigration, GDRFA",
+    "office": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 5761602058,
+  "lat": 25.1548515,
+  "lon": 55.5115315,
+  "tags": {
+    "name": "Al Awir Immigration",
+    "name:en": "Al Awir Immigration",
+    "office": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 5775039526,
+  "lat": 24.5419414,
+  "lon": 54.4306167,
+  "tags": {
+    "addr:city": "Saadiyat Island, Abu Dhabi",
+    "amenity": "pub",
+    "name": "Hamilton's Gastro Pub",
+    "outdoor_seating": "yes",
+    "smoking": "separated"
+  }
+},
+{
+  "type": "node",
+  "id": 5831038939,
+  "lat": 25.2490854,
+  "lon": 55.3601373,
+  "tags": {
+    "name": "Le Clos - Finest Wines & Luxury Spirits",
+    "shop": "wine"
+  }
+},
+{
+  "type": "node",
+  "id": 5831276720,
+  "lat": 25.2493214,
+  "lon": 55.3595395,
+  "tags": {
+    "amenity": "bar",
+    "name": "Heineken"
+  }
+},
+{
+  "type": "node",
+  "id": 5866043086,
+  "lat": 25.3280805,
+  "lon": 51.5329622,
+  "tags": {
+    "amenity": "nightclub",
+    "name:en": "Noir lounge & club"
+  }
+},
+{
+  "type": "node",
+  "id": 5866043288,
+  "lat": 25.2896117,
+  "lon": 51.5427798,
+  "tags": {
+    "amenity": "nightclub",
+    "name:en": "A1"
+  }
+},
+{
+  "type": "node",
+  "id": 5866047085,
+  "lat": 25.2799513,
+  "lon": 51.5073995,
+  "tags": {
+    "amenity": "nightclub",
+    "name:en": "Club7"
+  }
+},
+{
+  "type": "node",
+  "id": 5906360188,
+  "lat": 25.6817341,
+  "lon": 55.7800305,
+  "tags": {
+    "name": "Spinneys",
+    "name:en": "Spinneys",
+    "opening_hours": "Sa-Th 09:00-23:00; Fr 10:00-23:00",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 5954371585,
+  "lat": 25.1857841,
+  "lon": 55.2736164,
+  "tags": {
+    "amenity": "bar",
+    "name": "poppy, renaissance downtown hotel",
+    "name:en": "poppy, renaissance downtown hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5954371685,
+  "lat": 25.2083655,
+  "lon": 55.2607531,
+  "tags": {
+    "amenity": "bar",
+    "name": "look up, la ville hotel",
+    "name:en": "look up, la ville hotel",
+    "website": "https://livelaville.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 5954379785,
+  "lat": 25.2437511,
+  "lon": 55.3329383,
+  "tags": {
+    "amenity": "bar",
+    "name": "seventy seven",
+    "name:en": "seventy seven",
+    "website": "http://Hyatt.com"
+  }
+},
+{
+  "type": "node",
+  "id": 6002633588,
+  "lat": 25.1838039,
+  "lon": 55.2541617,
+  "tags": {
+    "addr:city": "دبي",
+    "addr:city:ar": "دبي",
+    "addr:city:en": "Dubai",
+    "addr:city:ur": "دبئی",
+    "addr:street": "Canal Walk",
+    "air_conditioning": "yes",
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "name": "V Deck",
+    "opening_hours": "Mo-Su 09:00-21:00",
+    "operator": "V Hotel Dubai, Curio Collection by Hilton",
+    "outdoor_seating": "no",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "smoking": "no",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6002660164,
+  "lat": 25.1843589,
+  "lon": 55.2546583,
+  "tags": {
+    "addr:city": "دبي",
+    "addr:city:ar": "دبي",
+    "addr:city:en": "Dubai",
+    "addr:city:ur": "دبئی",
+    "addr:street": "Canal Walk",
+    "air_conditioning": "yes",
+    "amenity": "bar",
+    "description": "Toast the town at V Lounge 30th floors above Sheikh Zayed Road. Groove to global rhythms and shake things up as the city's most buzzworthy scene plays out against its stunning skyline.",
+    "indoor_seating": "yes",
+    "name": "V Lounge",
+    "opening_hours": "Mo-Su 08:00-02:00",
+    "operator": "V Hotel Dubai, Curio Collection by Hilton",
+    "outdoor_seating": "no",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+971-4-4366666",
+    "smoking": "no",
+    "toilets": "yes",
+    "toilets:wheelchair": "limited",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 6074466776,
+  "lat": 25.2441277,
+  "lon": 55.3703141,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "name": "Heineken",
+    "opening_hours": "24/7",
+    "outdoor_seating": "no",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "smoking": "no",
+    "toilets": "no",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 6127534299,
+  "lat": 24.4895911,
+  "lon": 54.3816319,
+  "tags": {
+    "name": "Fruits MONESH JUICES",
+    "name:en": "Fruits MONESH JUICES",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 6219004845,
+  "lat": 24.8204587,
+  "lon": 56.1351210,
+  "tags": {
+    "amenity": "bar",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "level": "1",
+    "name": "Roumoul",
+    "name:de": "Roumoul",
+    "name:en": "Roumoul",
+    "outdoor_seating": "yes",
+    "smoking": "outside",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6371769485,
+  "lat": 24.4500867,
+  "lon": 54.3862376,
+  "tags": {
+    "amenity": "bar"
+  }
+},
+{
+  "type": "node",
+  "id": 6404126485,
+  "lat": 25.0802779,
+  "lon": 55.1360939,
+  "tags": {
+    "amenity": "bar",
+    "name": "Black Tap Craft Burgers & Shakes",
+    "name:en": "Black Tap Craft Burgers & Shakes"
+  }
+},
+{
+  "type": "node",
+  "id": 6433789770,
+  "lat": 24.4634449,
+  "lon": 54.3764574,
+  "tags": {
+    "name": "Eurostar Cellar",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 6512253588,
+  "lat": 25.2473152,
+  "lon": 55.3460832,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "name:en": "Jules Bar",
+    "outdoor_seating": "yes",
+    "smoking": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6512253790,
+  "lat": 25.1922368,
+  "lon": 55.2675289,
+  "tags": {
+    "amenity": "bar",
+    "name:en": "The Eloquent Elephant",
+    "toilets:wheelchair": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6512253791,
+  "lat": 25.1853485,
+  "lon": 55.2574705,
+  "tags": {
+    "amenity": "bar",
+    "name:en": "Café Artois"
+  }
+},
+{
+  "type": "node",
+  "id": 6512253792,
+  "lat": 25.2093276,
+  "lon": 55.2772504,
+  "tags": {
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "name:en": "Wings n Things",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6512253797,
+  "lat": 25.2237287,
+  "lon": 55.3491447,
+  "tags": {
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "name:en": "Belgian Beer Café",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6512253798,
+  "lat": 24.8171376,
+  "lon": 55.2309105,
+  "tags": {
+    "amenity": "bar",
+    "name": "Al-Sarab Rooftop Lounge",
+    "name:en": "Al-Sarab Rooftop Lounge"
+  }
+},
+{
+  "type": "node",
+  "id": 6512253799,
+  "lat": 25.2577097,
+  "lon": 55.3449860,
+  "tags": {
+    "amenity": "bar",
+    "name:en": "The Draft House Sports Bar and Canteen"
+  }
+},
+{
+  "type": "node",
+  "id": 6512253800,
+  "lat": 25.1340658,
+  "lon": 55.1860840,
+  "tags": {
+    "amenity": "bar",
+    "name:en": "Perry & Blackwelder’s"
+  }
+},
+{
+  "type": "node",
+  "id": 6512253801,
+  "lat": 25.1857714,
+  "lon": 55.2569375,
+  "tags": {
+    "amenity": "bar",
+    "name:en": "Bridgewater Tavern"
+  }
+},
+{
+  "type": "node",
+  "id": 6512253802,
+  "lat": 25.2250352,
+  "lon": 55.2548551,
+  "tags": {
+    "amenity": "bar",
+    "name:en": "Masti Cocktails and Cuisine"
+  }
+},
+{
+  "type": "node",
+  "id": 6512253804,
+  "lat": 25.2615765,
+  "lon": 55.2806165,
+  "tags": {
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "name:en": "Chart Room",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6512256296,
+  "lat": 25.1909774,
+  "lon": 55.2816319,
+  "tags": {
+    "name:en": "African & Eastern",
+    "shop": "wine"
+  }
+},
+{
+  "type": "node",
+  "id": 6512256300,
+  "lat": 25.1339698,
+  "lon": 55.1847300,
+  "tags": {
+    "addr:street": "Souk Madinat Jumeirah",
+    "amenity": "bar",
+    "brewery": "various",
+    "email": "info@belgianbeercafejumeirah.com",
+    "name:en": "Belgian Beer Café",
+    "opening_hours": "Su-Th 12:00-02:00; Fr-Sa 12:00-03:00",
+    "phone": "+971 44470227",
+    "website": "https://belgianbeercafejumeirah.com"
+  }
+},
+{
+  "type": "node",
+  "id": 6512256301,
+  "lat": 25.2336320,
+  "lon": 55.2604780,
+  "tags": {
+    "amenity": "bar",
+    "name:en": "Stars n Bars"
+  }
+},
+{
+  "type": "node",
+  "id": 6512256302,
+  "lat": 25.2785941,
+  "lon": 55.3048513,
+  "tags": {
+    "amenity": "bar",
+    "name": "Hibiki Karaoke Bar",
+    "name:en": "Hibiki Karaoke Bar"
+  }
+},
+{
+  "type": "node",
+  "id": 6512256304,
+  "lat": 25.1827207,
+  "lon": 55.2741959,
+  "tags": {
+    "alcohol": "yes",
+    "amenity": "bar",
+    "name": "Lock, Stock & Barrel",
+    "name:en": "Lock, Stock & Barrel",
+    "phone": "+97148733399",
+    "website": "https://solutions-leisure.com/venues/lock-stock-barrel-business-bay/"
+  }
+},
+{
+  "type": "node",
+  "id": 6512256589,
+  "lat": 25.1181166,
+  "lon": 55.1973767,
+  "tags": {
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "name:en": "Après",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6512256591,
+  "lat": 25.2618359,
+  "lon": 55.2807819,
+  "tags": {
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "name:en": "Golden Lion",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6512256785,
+  "lat": 25.1194565,
+  "lon": 55.2030286,
+  "tags": {
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "name:en": "Brunswick Sports Grill",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6513189486,
+  "lat": 25.2225491,
+  "lon": 55.2816725,
+  "tags": {
+    "amenity": "bar",
+    "name:en": "Fibber Magee’s"
+  }
+},
+{
+  "type": "node",
+  "id": 6513189487,
+  "lat": 25.2227922,
+  "lon": 55.2818109,
+  "tags": {
+    "amenity": "bar",
+    "name:en": "The Stables"
+  }
+},
+{
+  "type": "node",
+  "id": 6562292092,
+  "lat": 25.6543181,
+  "lon": 55.7966942,
+  "tags": {
+    "addr:street": "Al Aqeeq Street",
+    "amenity": "bar",
+    "name:en": "Premium Liqour"
+  }
+},
+{
+  "type": "node",
+  "id": 6785089661,
+  "lat": 25.3746787,
+  "lon": 51.5398136,
+  "tags": {
+    "addr:city": "The Pearl",
+    "addr:street": "Abraj Quartier, Pearl Boulevard Tower AQ-07, Doha, Qatar",
+    "amenity": "bar",
+    "contact:facebook": "https://www.facebook.com/mulberrytaverndoha/",
+    "contact:instagram": "https://www.instagram.com/mulberrytaverndoha/",
+    "contact:tiktok": "https://www.tiktok.com/@mulberrytaverndoha",
+    "email": "themulberrytavern.doha@hilton.com",
+    "name": "Mulberry Tavern Doha",
+    "opening_hours": "Mo-Th 15:00-02:00; Fr-Sa 13:00-02:00; Su 15:00-02:00",
+    "operator": "Hilton Doha The Pearl",
+    "phone": "+974 44924630",
+    "website": "https://www.mulberrytaverndoha.com/",
+    "wikidata": "Q82707520"
+  }
+},
+{
+  "type": "node",
+  "id": 6786803385,
+  "lat": 25.0800610,
+  "lon": 55.1352385,
+  "tags": {
+    "amenity": "bar",
+    "name": "Lock Stock & Barrel"
+  }
+},
+{
+  "type": "node",
+  "id": 6909264085,
+  "lat": 25.1340382,
+  "lon": 56.2961354,
+  "tags": {
+    "name": "The cellars",
+    "name:en": "The cellars",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 6928908691,
+  "lat": 24.1536162,
+  "lon": 54.3466566,
+  "tags": {
+    "name": "فندق",
+    "name:en": "hotel",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 6960646786,
+  "lat": 25.2604369,
+  "lon": 55.3227599,
+  "tags": {
+    "name:ru": "Магазин алкоголя",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 6986844041,
+  "lat": 25.1294545,
+  "lon": 56.3577243,
+  "tags": {
+    "amenity": "bar"
+  }
+},
+{
+  "type": "node",
+  "id": 7023917085,
+  "lat": 25.0743534,
+  "lon": 55.1281730,
+  "tags": {
+    "amenity": "bar",
+    "name:en": "Stella Bar",
+    "opening_hours": "Mo-Su 12:00-18:00",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7047374685,
+  "lat": 25.2640218,
+  "lon": 55.2934428,
+  "tags": {
+    "amenity": "bar",
+    "name": "Lassi Bar",
+    "name:en": "Lassi Bar"
+  }
+},
+{
+  "type": "node",
+  "id": 7057872217,
+  "lat": 25.0556419,
+  "lon": 55.2676340,
+  "tags": {
+    "addr:city": "دبي",
+    "addr:city:ar": "دبي",
+    "addr:city:en": "Dubai",
+    "addr:city:ur": "دبئی",
+    "addr:street": "Saheel 3",
+    "air_conditioning": "yes",
+    "amenity": "pub",
+    "indoor_seating": "yes",
+    "name": "Dino's",
+    "opening_hours": "Th-Sa 09:00-21:00",
+    "outdoor_seating": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "smoking": "no",
+    "toilets": "yes",
+    "toilets:wheelchair": "limited",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 7084017885,
+  "lat": 25.2025115,
+  "lon": 55.2607448,
+  "tags": {
+    "name": "MMI",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 7096422785,
+  "lat": 25.1997436,
+  "lon": 55.2773370,
+  "tags": {
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "internet_access": "wlan",
+    "name:en": "Cabana",
+    "name:fr": "Cabana",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7164302786,
+  "lat": 25.1154958,
+  "lon": 55.1937560,
+  "tags": {
+    "addr:street": "شارع الشيخ زايد",
+    "amenity": "bar",
+    "name:en": "The Hungry Monkey",
+    "phone": "+971 50 707 5307"
+  }
+},
+{
+  "type": "node",
+  "id": 7181767690,
+  "lat": 25.3625643,
+  "lon": 51.5530270,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "nightclub",
+    "min_age": "16",
+    "name": "AlHajri's Majlis",
+    "opening_hours": "24/7",
+    "operator": "AlHajri",
+    "smoking": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7200026468,
+  "lat": 25.2424157,
+  "lon": 55.2981150,
+  "tags": {
+    "amenity": "bar",
+    "contact:email": "jpajith9@gmail.com",
+    "contact:phone": "+971 4 334 8777",
+    "contact:website": "https://fortunegroupofhotels.com/",
+    "name": "Chandini South Indian",
+    "opening_hours": "Mo-Su 16:00-01:00",
+    "operator": "Chandini South Indian"
+  }
+},
+{
+  "type": "node",
+  "id": 7247059288,
+  "lat": 25.8139511,
+  "lon": 55.9594454,
+  "tags": {
+    "amenity": "pub",
+    "check_date": "2026-02-04",
+    "cuisine": "german;sandwich;polish",
+    "level": "0",
+    "name:en": "Czech Pub",
+    "opening_hours": "-00:00"
+  }
+},
+{
+  "type": "node",
+  "id": 7309250328,
+  "lat": 25.2300030,
+  "lon": 55.2870108,
+  "tags": {
+    "addr:city": "دبي",
+    "addr:city:ar": "دبي",
+    "addr:city:en": "Dubai",
+    "addr:city:ur": "دبئی",
+    "addr:housenumber": "40",
+    "amenity": "bar",
+    "contact:email": "shola.medupin@enishdubai.com",
+    "contact:facebook": "https://facebook.com/EnishRestaurantDubai",
+    "contact:instagram": "https://instagram.com/enish_dubai",
+    "contact:phone": "+971 54 998 5860",
+    "contact:website": "https://www.enishdubai.com/",
+    "cuisine": "african",
+    "name": "Enish Nigerian Restaurant & Lounge",
+    "opening_hours": "Mo-Su 07:30-03:00",
+    "operator": "Enish Nigerian Restaurant & Lounge"
+  }
+},
+{
+  "type": "node",
+  "id": 7309477754,
+  "lat": 25.1852790,
+  "lon": 55.4031540,
+  "tags": {
+    "contact:facebook": "https://facebook.com/CleopatraSwimmingAcademy",
+    "contact:phone": "+971 56 665 0111;+971 600 515156",
+    "contact:website": "https://cleopatrasport.com/",
+    "leisure": "sports_centre",
+    "name": "Cleopatra Swimming Academy",
+    "opening_hours": "Fr-Sa 10:00-22:00;Mo-Th,Su 16:00-22:00",
+    "operator": "Cleopatra Swimming Academy"
+  }
+},
+{
+  "type": "node",
+  "id": 7309477755,
+  "lat": 25.2907496,
+  "lon": 55.3515259,
+  "tags": {
+    "contact:email": "cleopatra.sport@gmail.com",
+    "contact:facebook": "https://facebook.com/CleopatraSwimmingAcademy",
+    "contact:phone": "+971 55 999 7276;+971 600 515156",
+    "contact:website": "https://cleopatrasport.com/",
+    "leisure": "swimming_pool",
+    "name": "Cleopatra Swimming Academy",
+    "opening_hours": "10:00-22:00",
+    "operator": "Cleopatra Swimming Academy"
+  }
+},
+{
+  "type": "node",
+  "id": 7309477758,
+  "lat": 25.1486890,
+  "lon": 55.2543710,
+  "tags": {
+    "contact:facebook": "https://facebook.com/CleopatraSwimmingAcademy",
+    "contact:phone": "+971 54 547 1711;+971 600 515156",
+    "contact:website": "https://cleopatrasport.com/",
+    "leisure": "sports_centre",
+    "name": "Cleopatra Swimming Academy",
+    "opening_hours": "Fr-Sa 10:00-22:00;Mo-Th,Su 16:00-22:00",
+    "operator": "Cleopatra Swimming Academy"
+  }
+},
+{
+  "type": "node",
+  "id": 7309477759,
+  "lat": 25.2447460,
+  "lon": 55.4170990,
+  "tags": {
+    "contact:facebook": "https://facebook.com/CleopatraSwimmingAcademy",
+    "contact:phone": "+971 50 892 1066;+971 600 515156",
+    "contact:website": "https://cleopatrasport.com/",
+    "leisure": "sports_centre",
+    "name": "Cleopatra Swimming Academy",
+    "opening_hours": "Fr-Sa 10:00-22:00;Mo-Th,Su 16:00-22:00",
+    "operator": "Cleopatra Swimming Academy"
+  }
+},
+{
+  "type": "node",
+  "id": 7309477762,
+  "lat": 24.3448044,
+  "lon": 54.5408133,
+  "tags": {
+    "contact:facebook": "https://facebook.com/CleopatraSwimmingAcademy",
+    "contact:phone": "+971 56 668 0555;+971 56 669 0555;+971 600 515156",
+    "contact:website": "https://cleopatrasport.com/",
+    "leisure": "sports_centre",
+    "name": "Cleopatra Swimming Academy",
+    "opening_hours": "Fr 10:00-22:00;Mo-Th,Sa-Su 16:00-22:00",
+    "operator": "Cleopatra Swimming Academy"
+  }
+},
+{
+  "type": "node",
+  "id": 7357942786,
+  "lat": 25.0990582,
+  "lon": 55.1779484,
+  "tags": {
+    "name": "African & Eastern",
+    "opening_hours": "Sa-Th 10:00-21:00; Fr 14:00-21:00",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 7362501181,
+  "lat": 25.3331393,
+  "lon": 55.4212672,
+  "tags": {
+    "contact:facebook": "https://facebook.com/CleopatraSwimmingAcademy",
+    "contact:phone": "+971 52 571 1175;+971 600 515156",
+    "contact:website": "https://cleopatrasport.com/",
+    "leisure": "sports_centre",
+    "name": "Cleopatra Swimming Academy",
+    "opening_hours": "10:00-22:00",
+    "operator": "Cleopatra Swimming Academy",
+    "sport": "swimming"
+  }
+},
+{
+  "type": "node",
+  "id": 7398029518,
+  "lat": 24.5106481,
+  "lon": 54.4054227,
+  "tags": {
+    "name": "High Spirits",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 7598031614,
+  "lat": 24.5382557,
+  "lon": 54.4249414,
+  "tags": {
+    "addr:city": "أبو ظبي",
+    "addr:city:ar": "أبو ظبي",
+    "addr:city:en": "Abu Dhabi",
+    "addr:city:ur": "ابوظہبی",
+    "addr:neighbourhood": "St. Regis Saadiyat Island",
+    "addr:street": "St. Regis Saadiyat",
+    "contact:email": "spnstregis@spinneysauh.com",
+    "contact:facebook": "https://facebook.com/Spinneysbev",
+    "contact:instagram": "https://instagram.com/spinneysbev",
+    "contact:phone": "+971 2 676 6778",
+    "contact:twitter": "https://twitter.com/spinneysbev",
+    "contact:website": "https://spinneysauh.com/",
+    "drive_through": "no",
+    "name": "Spinneys",
+    "opening_hours": "Mo-Su 09:00-22:00",
+    "operator": "Spinneys Liquor",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 7608953147,
+  "lat": 24.3491278,
+  "lon": 54.4918784,
+  "tags": {
+    "addr:housenumber": "358",
+    "addr:street": "شارع 11",
+    "contact:email": "icad@spinneysauh.com",
+    "contact:facebook": "https://facebook.com/Spinneysbev",
+    "contact:instagram": "https://instagram.com/spinneysbev",
+    "contact:phone": "+971 2 551 1340",
+    "contact:twitter": "https://twitter.com/spinneysbev",
+    "contact:website": "https://spinneysauh.com/",
+    "name": "Spinneys",
+    "opening_hours": "Mo-Su 09:00-22:00",
+    "operator": "Spinneys Liquor",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 7608975116,
+  "lat": 24.3803435,
+  "lon": 54.5071959,
+  "tags": {
+    "contact:email": "info@spinneysauh.com",
+    "contact:facebook": "https://facebook.com/Spinneysbev",
+    "contact:instagram": "https://instagram.com/spinneysbev",
+    "contact:phone": "+971 2 554 3731",
+    "contact:twitter": "https://twitter.com/spinneysbev",
+    "contact:website": "https://spinneysauh.com/",
+    "name": "Spinneys",
+    "opening_hours": "Mo-Su 09:00-22:00",
+    "operator": "Spinneys Liquor",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 7609021476,
+  "lat": 24.5029944,
+  "lon": 54.3903944,
+  "tags": {
+    "contact:email": "info@spinneysauh.com",
+    "contact:facebook": "https://facebook.com/Spinneysbev",
+    "contact:instagram": "https://instagram.com/spinneysbev",
+    "contact:phone": "+971 2 672 7845",
+    "contact:twitter": "https://twitter.com/spinneysbev",
+    "contact:website": "https://spinneysauh.com/",
+    "name": "Spinneys",
+    "opening_hours": "Fr 10:00-24:00; Mo-Th,Sa-Su 10:00-22:00",
+    "operator": "Spinneys Liquor",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 7614457985,
+  "lat": 24.3817264,
+  "lon": 54.5119306,
+  "tags": {
+    "amenity": "pub"
+  }
+},
+{
+  "type": "node",
+  "id": 7647179884,
+  "lat": 25.1328289,
+  "lon": 55.2527306,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Chimmini Rrstaurant"
+  }
+},
+{
+  "type": "node",
+  "id": 7746557781,
+  "lat": 25.1333258,
+  "lon": 55.1848109,
+  "tags": {
+    "addr:street": "Souk Madinat Jumeirah",
+    "amenity": "bar",
+    "contact:instagram": "tradervicsdubai",
+    "cuisine": "international",
+    "name": "Trader Vic's",
+    "opening_hours": "Mo-Th 16:00-02:00; Fr-Sa 12:00-03:00; Su 12:00-02:00",
+    "phone": "+97143686559",
+    "website": "https://tradervicsmadinat.com"
+  }
+},
+{
+  "type": "node",
+  "id": 7835230085,
+  "lat": 24.3552703,
+  "lon": 54.4875747,
+  "tags": {
+    "name": "Cheers Mussafah",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 7898925885,
+  "lat": 25.1205300,
+  "lon": 55.1540984,
+  "tags": {
+    "amenity": "bar",
+    "name:de": "Nomade Beach Club"
+  }
+},
+{
+  "type": "node",
+  "id": 7898925985,
+  "lat": 25.1067999,
+  "lon": 55.1510030,
+  "tags": {
+    "amenity": "bar",
+    "name:de": "Riva Beach Club"
+  }
+},
+{
+  "type": "node",
+  "id": 8006267393,
+  "lat": 25.2793588,
+  "lon": 51.5516370,
+  "tags": {
+    "addr:city": "Doha",
+    "addr:housenumber": "36",
+    "addr:postcode": "25422",
+    "addr:street": "230",
+    "consulting": "Immigration_Consultants;Australia_Immigration_Consultants;Canada_Immigration_Consutlants;New_Zealand_Immigration_Consultants;australia_permanent_residency_consultants;skilled_migration_consulting;permanent_residency_support;study_visa_assistance;tourist_v",
+    "name": "Dream Harbour Global – Immigration & Visa Consultancy",
+    "office": "consulting",
+    "opening_hours": "Tu-Su 10:30-19:30",
+    "phone": "+97477473808",
+    "service": "visa_assistance",
+    "website": "https://dreamharbourglobal.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 8108417122,
+  "lat": 24.9321290,
+  "lon": 55.0564260,
+  "tags": {
+    "contact:email": "admin@arabbeverages.com",
+    "contact:facebook": "https://facebook.com/arabbeverages",
+    "contact:phone": "+971 4 886 7288",
+    "contact:website": "https://www.arabbeverages.com/",
+    "name": "Arab Beverages",
+    "opening_hours": "Mo-Th,Su 07:30-17:00",
+    "operator": "Arab Beverages EST",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 8327606944,
+  "lat": 25.0375010,
+  "lon": 55.1841920,
+  "tags": {
+    "amenity": "bar",
+    "contact:facebook": "https://facebook.com/ChampsSportsDxb",
+    "contact:phone": "+971 4 246 4500",
+    "name": "Champs Sports Bar",
+    "opening_hours": "Mo-Su 14:00-00:00",
+    "operator": "Champs Sports Bar"
+  }
+},
+{
+  "type": "node",
+  "id": 8393346231,
+  "lat": 25.0374740,
+  "lon": 55.1846090,
+  "tags": {
+    "amenity": "bar",
+    "contact:email": "dubaiproductioncity.fbm@occidentalhotels.com",
+    "contact:phone": "+971 4 246 4500",
+    "name": "Stage Sky Lounge & Pool",
+    "opening_hours": "Fr 13:00-01:00;Mo-Th,Sa-Su 18:00-01:00",
+    "operator": "Stage Sky Lounge & Pool"
+  }
+},
+{
+  "type": "node",
+  "id": 8417327671,
+  "lat": 25.2141147,
+  "lon": 55.2760967,
+  "tags": {
+    "amenity": "pub",
+    "indoor_seating": "yes",
+    "name": "Charlie's Pub",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 8423934528,
+  "lat": 25.2371709,
+  "lon": 55.2746600,
+  "tags": {
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "name": "The Boston Bar",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 8456454317,
+  "lat": 24.3497596,
+  "lon": 54.4822658,
+  "tags": {
+    "name": "البارون اللوازم التدخين",
+    "name:en": "ALVARO ON Smoking",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 8564436097,
+  "lat": 25.2338553,
+  "lon": 55.3119185,
+  "tags": {
+    "amenity": "bar",
+    "brewery": "yes",
+    "internet_access": "wlan",
+    "name": "Somerset's"
+  }
+},
+{
+  "type": "node",
+  "id": 8564436098,
+  "lat": 25.2340960,
+  "lon": 55.3119351,
+  "tags": {
+    "amenity": "nightclub",
+    "name": "Opus Lounge Dubai"
+  }
+},
+{
+  "type": "node",
+  "id": 8564436102,
+  "lat": 25.2336895,
+  "lon": 55.3117274,
+  "tags": {
+    "amenity": "bar",
+    "name": "PoolHouse OUtdoor Pool Bar"
+  }
+},
+{
+  "type": "node",
+  "id": 8585102458,
+  "lat": 25.1155814,
+  "lon": 55.1938181,
+  "tags": {
+    "amenity": "bar",
+    "name": "Oro Lounge"
+  }
+},
+{
+  "type": "node",
+  "id": 8585102460,
+  "lat": 25.1159153,
+  "lon": 55.1944565,
+  "tags": {
+    "amenity": "bar",
+    "name": "Bodega Garage"
+  }
+},
+{
+  "type": "node",
+  "id": 8585102462,
+  "lat": 25.1164229,
+  "lon": 55.1940796,
+  "tags": {
+    "amenity": "bar",
+    "brewery": "yes",
+    "name": "The Q"
+  }
+},
+{
+  "type": "node",
+  "id": 8589946752,
+  "lat": 25.1142126,
+  "lon": 55.2021880,
+  "tags": {
+    "amenity": "pub",
+    "name": "The Stag"
+  }
+},
+{
+  "type": "node",
+  "id": 8593474380,
+  "lat": 25.1153863,
+  "lon": 55.2037334,
+  "tags": {
+    "amenity": "pub",
+    "name": "The Huddle Sports Bar & Grill"
+  }
+},
+{
+  "type": "node",
+  "id": 8593474381,
+  "lat": 25.1153401,
+  "lon": 55.2039560,
+  "tags": {
+    "amenity": "bar",
+    "name": "Maxx Music Bar"
+  }
+},
+{
+  "type": "node",
+  "id": 8598535392,
+  "lat": 25.0965648,
+  "lon": 55.1739002,
+  "tags": {
+    "amenity": "bar",
+    "name": "The Clavichord Music Lounge"
+  }
+},
+{
+  "type": "node",
+  "id": 8604522851,
+  "lat": 25.0966216,
+  "lon": 55.1723873,
+  "tags": {
+    "amenity": "bar",
+    "name": "Waves Pool Lounge"
+  }
+},
+{
+  "type": "node",
+  "id": 8626717372,
+  "lat": 25.1013365,
+  "lon": 55.1773920,
+  "tags": {
+    "amenity": "bar",
+    "brewery": "yes",
+    "level": "0",
+    "name": "Belgian Beer Cafe"
+  }
+},
+{
+  "type": "node",
+  "id": 8651762060,
+  "lat": 25.0998504,
+  "lon": 55.1797705,
+  "tags": {
+    "amenity": "bar",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8651762061,
+  "lat": 25.1000526,
+  "lon": 55.1795314,
+  "tags": {
+    "amenity": "bar",
+    "name": "Nelson's"
+  }
+},
+{
+  "type": "node",
+  "id": 8700208293,
+  "lat": 24.8558626,
+  "lon": 54.8960215,
+  "tags": {
+    "addr:city": "دبي",
+    "addr:city:ar": "دبي",
+    "addr:city:en": "Dubai",
+    "addr:city:ur": "دبئی",
+    "addr:street": "Al Jazira Resort, Golden Tulip Hotel Junction - 399 Abu Dhabi - Dubai Motorway - Ghantout - Abu Dhabi",
+    "air_conditioning": "yes",
+    "image": "https://www.facebook.com/WindmillCellar/photos/a.2901621719909113/5458059134265346",
+    "name": "Windmill Cellar Ghantoot",
+    "name:ar": "محل الخمور",
+    "name:en": "Windmill Liquor Shop",
+    "opening_hours": "Mo-Su 09:00-22:00",
+    "payment:american_express": "yes",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:visa": "yes",
+    "phone": "+97125620523",
+    "shop": "wine",
+    "website": "https://www.windmillgt.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 8700302867,
+  "lat": 24.8634127,
+  "lon": 54.9040939,
+  "tags": {
+    "addr:city": "دبي",
+    "addr:city:ar": "دبي",
+    "addr:city:en": "Dubai",
+    "addr:city:ur": "دبئی",
+    "addr:street": "399 Abu Dhabi - Dubai Motorway - Ghantout - Abu Dhabi",
+    "air_conditioning": "yes",
+    "currency:AED": "yes",
+    "currency:USD": "yes",
+    "min_age": "21",
+    "name": "High Spirits Liquor Store",
+    "opening_hours": "Mo-Su 09:00-22:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa_debit": "yes",
+    "phone": "+971547693480",
+    "shop": "wine",
+    "website": "https://www.highspiritsuae.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 8745756132,
+  "lat": 25.6546319,
+  "lon": 55.7966854,
+  "tags": {
+    "addr:street": "شارع العقيق",
+    "name:en": "Richmond Trading Co. LLC RAK",
+    "phone": "072438843",
+    "shop": "alcohol",
+    "website": "https://www.richmondcellar.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 8745758320,
+  "lat": 25.6673055,
+  "lon": 55.7790690,
+  "tags": {
+    "addr:street": "Al Jazirah Al Hamra",
+    "name:en": "Super Cellar",
+    "phone": "072289579",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 8745761418,
+  "lat": 25.6606246,
+  "lon": 55.7984244,
+  "tags": {
+    "addr:street": "شارع الأكاسيا",
+    "name:en": "The Cellars RAK",
+    "phone": "072432630",
+    "shop": "alcohol",
+    "website": "http://www.thecellars.ae"
+  }
+},
+{
+  "type": "node",
+  "id": 8745831017,
+  "lat": 25.6649002,
+  "lon": 55.7989357,
+  "tags": {
+    "addr:street": "شارع الجايد",
+    "name:en": "JMK Cellars",
+    "phone": "072432025",
+    "shop": "alcohol",
+    "website": "https://www.jmkcellars.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 8757968617,
+  "lat": 24.3239946,
+  "lon": 54.5360060,
+  "tags": {
+    "amenity": "bar",
+    "name:en": "Peninsula"
+  }
+},
+{
+  "type": "node",
+  "id": 8818168173,
+  "lat": 25.1771726,
+  "lon": 55.2732682,
+  "tags": {
+    "contact:email": "passport@cipechostar.com",
+    "contact:facebook": "https://facebook.com/cipechostar",
+    "contact:instagram": "https://instagram.com/echostarimmigration",
+    "contact:phone": "+971 4 589 7554;+971 52 721 1111;+971 52 735 5555;+971 56 661 5143",
+    "contact:twitter": "https://twitter.com/@cipechostar",
+    "contact:website": "https://www.cipechostar.com/",
+    "name": "Echo Star Immigration Services",
+    "office": "government",
+    "opening_hours": "Mo-Th,Sa-Su 09:00-17:00",
+    "operator": "Echo Star Immigration Services LLC"
+  }
+},
+{
+  "type": "node",
+  "id": 8856144289,
+  "lat": 25.2107308,
+  "lon": 55.2819798,
+  "tags": {
+    "addr:city": "دبي",
+    "addr:city:ar": "دبي",
+    "addr:city:en": "Dubai",
+    "addr:city:ur": "دبئی",
+    "addr:street": "Al Mustaqbal St",
+    "air_conditioning": "yes",
+    "amenity": "bar",
+    "contact:facebook": "https://www.facebook.com/StTrop.DIFC/",
+    "contact:instagram": "https://www.instagram.com/sttrop.difc/",
+    "contact:phone": "+971 4 515 9800",
+    "email": "sttrop.difc@waldorfastoria.com",
+    "indoor_seating": "yes",
+    "name": "St. Trop DIFC",
+    "opening_hours": "Sa-We 10:00-24:00; Th,Fr 11:00-24:00",
+    "outdoor_seating": "no",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "smoking": "no",
+    "website": "https://www.hilton.com/en/hotels/dxbwawa-waldorf-astoria-dubai-international-financial-centre/dining/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8856150266,
+  "lat": 25.2109945,
+  "lon": 55.2818325,
+  "tags": {
+    "addr:city": "دبي",
+    "addr:city:ar": "دبي",
+    "addr:city:en": "Dubai",
+    "addr:city:ur": "دبئی",
+    "addr:street": "Al Mustaqbal St",
+    "air_conditioning": "yes",
+    "amenity": "bar",
+    "contact:website": "https://peacockalleydifc.com",
+    "indoor_seating": "yes",
+    "name": "Peacock Alley DIFC",
+    "opening_hours": "Mo-Fr 08:00-00:00 Sa-Su 09:00-00:00",
+    "outdoor_seating": "no",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+971 58 600 6772",
+    "smoking": "separated",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 8883912937,
+  "lat": 25.1039904,
+  "lon": 55.1487890,
+  "tags": {
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "name": "Above 21",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 8883912939,
+  "lat": 25.1043507,
+  "lon": 55.1483739,
+  "tags": {
+    "amenity": "bar",
+    "name": "Roar"
+  }
+},
+{
+  "type": "node",
+  "id": 8883912948,
+  "lat": 25.1040974,
+  "lon": 55.1488216,
+  "tags": {
+    "amenity": "bar",
+    "name": "The Penthouse"
+  }
+},
+{
+  "type": "node",
+  "id": 9042427670,
+  "lat": 25.2317586,
+  "lon": 55.2596781,
+  "tags": {
+    "amenity": "bar",
+    "name": "Smoky Beach"
+  }
+},
+{
+  "type": "node",
+  "id": 9047304462,
+  "lat": 25.2180135,
+  "lon": 55.3227095,
+  "tags": {
+    "amenity": "bar",
+    "contact:phone": "+971 4 596 9999",
+    "name": "Stage Pool Lounge",
+    "opening_hours": "Mo-Su 10:30-01:00",
+    "operator": "Stage Pool Lounge"
+  }
+},
+{
+  "type": "node",
+  "id": 9055735837,
+  "lat": 25.0106410,
+  "lon": 51.5680298,
+  "tags": {
+    "access": "permissive",
+    "description": "Amwaj Mesaieed Global Village 2 Summing pool.",
+    "leisure": "swimming_pool",
+    "length": "500",
+    "lit": "yes",
+    "location": "indoor",
+    "name": "Amwaj MGV2 Summing Pool",
+    "swimming_pool": "inground"
+  }
+},
+{
+  "type": "node",
+  "id": 9077396989,
+  "lat": 25.2260638,
+  "lon": 55.2556651,
+  "tags": {
+    "amenity": "bar",
+    "name": "Kaftan"
+  }
+},
+{
+  "type": "node",
+  "id": 9211747103,
+  "lat": 24.4523932,
+  "lon": 54.3360854,
+  "tags": {
+    "amenity": "bar",
+    "name": "ANNEX Lounge & Nightclub",
+    "opening_hours": "We 19:00-01:00,Th-Fr 19:00-04:00"
+  }
+},
+{
+  "type": "node",
+  "id": 9452763842,
+  "lat": 25.1418018,
+  "lon": 55.3144872,
+  "tags": {
+    "leisure": "swimming_area",
+    "name": "Emirates swimming pool",
+    "opening_hours": "Mo-Su 06:00-22:00"
+  }
+},
+{
+  "type": "node",
+  "id": 9519241291,
+  "lat": 25.3765838,
+  "lon": 51.5492164,
+  "tags": {
+    "amenity": "pub",
+    "name": "Public House"
+  }
+},
+{
+  "type": "node",
+  "id": 9547825486,
+  "lat": 25.1915114,
+  "lon": 55.2671191,
+  "tags": {
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "min_age": "18",
+    "opening_hours": "24/7",
+    "outdoor_seating": "no",
+    "payment:cash": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9629567567,
+  "lat": 24.4191889,
+  "lon": 54.6453707,
+  "tags": {
+    "amenity": "bar",
+    "bar": "sportsbar",
+    "name": "Murphy's Sports Bar"
+  }
+},
+{
+  "type": "node",
+  "id": 9739426242,
+  "lat": 25.0259585,
+  "lon": 55.1531064,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "pub",
+    "indoor_seating": "yes",
+    "name": "McCafferty's",
+    "opening_hours": "Su-Th 10:00-00:00; Fr-Sa 10:00-02:00",
+    "outdoor_seating": "no",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+971 4 422 1491",
+    "smoking": "no",
+    "theme": "irish",
+    "toilets": "no",
+    "website": "https://mccaffertysalfurjan.com/",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 9739426243,
+  "lat": 25.0258217,
+  "lon": 55.1528444,
+  "tags": {
+    "check_date": "2026-01-02",
+    "drive_through": "no",
+    "name": "African + Eastern",
+    "opening_hours": "10:00-22:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "alcohol",
+    "website": "https://www.africaneastern.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 9812540530,
+  "lat": 25.0859585,
+  "lon": 55.1439819,
+  "tags": {
+    "addr:housename": "Grosvenor House",
+    "amenity": "bar",
+    "cuisine": "asian",
+    "internet_access": "wlan",
+    "name": "Buddha Bar",
+    "name:en": "Buddha Bar",
+    "opening_hours": "19:00+",
+    "phone": "+971 43176000",
+    "smoking": "no",
+    "website": "https://www.buddhabar-dubai.com"
+  }
+},
+{
+  "type": "node",
+  "id": 9835541049,
+  "lat": 25.0971053,
+  "lon": 55.1436111,
+  "tags": {
+    "amenity": "bar",
+    "name": "Bar Du Port Dubai",
+    "opening_hours": "Mo-We 17:00-02:00, Th,Fr 17:00-03:00, Sa 13:00-03:00, Su 16:00-02:00",
+    "outdoor_seating": "yes",
+    "phone": "+97143324868",
+    "short_name": "BDP",
+    "website": "https://www.barduportdubai.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 10127680157,
+  "lat": 25.2457911,
+  "lon": 55.2770528,
+  "tags": {
+    "amenity": "nightclub",
+    "contact:facebook": "https://www.facebook.com/dxbmixclub",
+    "name": "MixClub",
+    "name:en": "MixClub",
+    "opening_hours": "Mo-Su 20:00-26:00",
+    "phone": "+971 4 591 1400",
+    "smoking": "no",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 10201375100,
+  "lat": 25.1888077,
+  "lon": 55.3833209,
+  "tags": {
+    "addr:city": "دبي",
+    "addr:city:ar": "دبي",
+    "addr:city:en": "Dubai",
+    "addr:city:ur": "دبئی",
+    "addr:housenumber": "Nadd Al Hamar Avenues",
+    "addr:street": "09",
+    "name": "Infrafit Slimming Therapy Center",
+    "name:ar": "إنفرافيت للعلاج التنحيفي",
+    "website": "https://www.infrafit.ae/"
+  }
+},
+{
+  "type": "node",
+  "id": 10209051801,
+  "lat": 25.2410207,
+  "lon": 55.2723313,
+  "tags": {
+    "addr:city": "دبي",
+    "addr:city:ar": "دبي",
+    "addr:city:en": "Dubai",
+    "addr:city:ur": "دبئی",
+    "addr:housenumber": "1st Floor Office 117 Block B Al Hudaiba Awards Building",
+    "addr:postcode": "113388",
+    "addr:street": "2nd December Interchange Jumeirah St.",
+    "amenity": "clinic",
+    "description": "Our slimming center in Dubai offers a wide range of weight loss services including weight loss programs, fat freezing, body sculpting, dietary counseling, exercise therapy, physiotherapy, and more.",
+    "email": "contact@elitebodyhome.com",
+    "healthcare": "clinic",
+    "healthcare:speciality": "weight_loss;physiotherapy;slimming;fitness;fat_freezing;body_scuplting;cellulite_treatment",
+    "image": "https://elitebodyhome.com/wp-content/uploads/2022/08/Elite-body-home-white-lgo-1-2048x850.png",
+    "name": "ELITE BODY HOME SLIMMING ANG PHYSIOTHERAPY CENTER",
+    "opening_hours": "Mo-Su 10:00 - 20:00",
+    "operator": "ELITE BODY HOME",
+    "operator:type": "private",
+    "phone": "+971 4 547 9492",
+    "website": "https://elitebodyhome.com/",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 10264658310,
+  "lat": 25.0847075,
+  "lon": 55.1486685,
+  "tags": {
+    "name:en": "African Eastern",
+    "opening_hours": "Sa-Th 10:00-21:00; Fr 14:00-21:00",
+    "shop": "alcohol",
+    "website": "https://www.africaneastern.com"
+  }
+},
+{
+  "type": "node",
+  "id": 10312658105,
+  "lat": 24.3242911,
+  "lon": 54.5343282,
+  "tags": {
+    "name": "Eurostar Cellar",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 10620458875,
+  "lat": 25.6778106,
+  "lon": 55.7406633,
+  "tags": {
+    "amenity": "bar"
+  }
+},
+{
+  "type": "node",
+  "id": 10721274651,
+  "lat": 25.1058321,
+  "lon": 55.1467845,
+  "tags": {
+    "addr:city": "دبي",
+    "addr:city:ar": "دبي",
+    "addr:city:en": "Dubai",
+    "addr:city:ur": "دبئی",
+    "addr:street": "Palm Jumeirah Road",
+    "air_conditioning": "yes",
+    "amenity": "bar",
+    "contact:instagram": "https://www.instagram.com/mcgettigansfactorythepalm/",
+    "indoor_seating": "yes",
+    "name": "McGettigan's Factory - The Palm",
+    "opening_hours": "Mo-Su 16:00-03:00",
+    "outdoor_seating": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+971 4 230 0062",
+    "smoking": "no",
+    "website": "https://www.factorythepalm.com/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 10752366105,
+  "lat": 24.4398061,
+  "lon": 54.6069785,
+  "tags": {
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 10886119654,
+  "lat": 24.4881403,
+  "lon": 54.4019848,
+  "tags": {
+    "contact:email": "info@spinneysauh.com",
+    "contact:facebook": "https://facebook.com/Spinneysbev",
+    "contact:instagram": "https://instagram.com/spinneysbev",
+    "contact:phone": "+971 2 447 1934",
+    "contact:twitter": "https://twitter.com/spinneysbev",
+    "contact:website": "https://spinneysauh.com/",
+    "name": "Spinneys",
+    "opening_hours": "Mo-Su 10:00-22:00",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 10976411440,
+  "lat": 25.1855811,
+  "lon": 55.2641898,
+  "tags": {
+    "addr:city": "Dubai",
+    "addr:housenumber": "1703",
+    "addr:postcode": "00000",
+    "addr:street": "Anantara Downtown - 1703 - Business Bay",
+    "name": "Premier Consultancy | Tax and Immigration Consultants",
+    "office": "company",
+    "opening_hours": "Mo-Fr 10:00-18:00",
+    "phone": "+971506652430",
+    "website": "https://premierconsultancy.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 10979218263,
+  "lat": 25.2004006,
+  "lon": 55.2688293,
+  "tags": {
+    "addr:city": "دبي",
+    "addr:street": "Metro access : Burj Khalifa / Dubai Mall station",
+    "amenity": "nightclub",
+    "description": "Best Arabian Nights In Dubai",
+    "min_age": "21",
+    "mobile": "+971 54 711 1729",
+    "name": "Space Club Dubai",
+    "opening_hours": "Mo-Su 23:00-04:00",
+    "operator": "Space CLub",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "smoking": "yes",
+    "website": "https://spaceclubdubai.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 10979289004,
+  "lat": 25.2282664,
+  "lon": 55.3207045,
+  "tags": {
+    "addr:city": "دبي",
+    "addr:housenumber": "18 floor raffles hotel",
+    "addr:street": "شارع الشيخ راشد",
+    "amenity": "nightclub",
+    "min_age": "21",
+    "mobile": "+971 58 181 8180",
+    "name": "Eighteen Club DUbai",
+    "opening_hours": "23:00-04:00",
+    "operator": "24 KARAT",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:visa": "yes",
+    "smoking": "yes",
+    "website": "https://eighteenclubdxb.com/",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 10985369313,
+  "lat": 25.2119033,
+  "lon": 55.3153006,
+  "tags": {
+    "addr:city": "Dubai",
+    "addr:housenumber": "Marriott Hotel Al Jaddaf",
+    "addr:street": "Near Downtown",
+    "amenity": "nightclub",
+    "contact:instagram": "https://www.instagram.com/sotdubai",
+    "contact:phone": "+971563933366",
+    "name": "SOT Dubai - Nightclub & Lounge",
+    "website": "https://sotdubai.com"
+  }
+},
+{
+  "type": "node",
+  "id": 11031794410,
+  "lat": 25.0781587,
+  "lon": 55.1480170,
+  "tags": {
+    "level": "0",
+    "name": "African + Eastern (JLT 1)",
+    "opening_hours": "Mo-Su 14:00-22:00",
+    "operator": "African + Eastern",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "alcohol",
+    "website": "https://www.africaneastern.com/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11057698505,
+  "lat": 25.1855032,
+  "lon": 55.2577394,
+  "tags": {
+    "amenity": "bar",
+    "name": "The Vault Bar"
+  }
+},
+{
+  "type": "node",
+  "id": 11057698605,
+  "lat": 25.0897748,
+  "lon": 55.1523768,
+  "tags": {
+    "amenity": "bar",
+    "name": "Mr. Miyagi's"
+  }
+},
+{
+  "type": "node",
+  "id": 11057698705,
+  "lat": 25.0739302,
+  "lon": 55.1303549,
+  "tags": {
+    "amenity": "pub",
+    "name": "JB Gastropub",
+    "smoking": "separated"
+  }
+},
+{
+  "type": "node",
+  "id": 11058983705,
+  "lat": 25.1857952,
+  "lon": 55.2569093,
+  "tags": {
+    "amenity": "pub",
+    "name": "Bridgewater Tavern"
+  }
+},
+{
+  "type": "node",
+  "id": 11077275076,
+  "lat": 25.4011509,
+  "lon": 51.5124911,
+  "tags": {
+    "addr:city": "Lusail , Doha",
+    "addr:housenumber": "Second floor, Cielo Hotel",
+    "addr:postcode": "26202",
+    "addr:street": "شارع 148",
+    "air_conditioning": "yes",
+    "amenity": "nightclub",
+    "contact:facebook": "https://www.facebook.com/darkscoop.qtr",
+    "email": "darkscoopqtr@gmail.com",
+    "image": "https://www.instagram.com/reel/CvOE9iDgUXM/",
+    "min_age": "21",
+    "mobile": "+97455429070",
+    "name": "Dark Scoop Night Club",
+    "opening_hours": "Mo-Su 17:00-02:00",
+    "phone": "+974 3035 5999",
+    "smoking": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11093016905,
+  "lat": 25.7165552,
+  "lon": 55.8594480,
+  "tags": {
+    "addr:city": "Ras Al Khaimah",
+    "addr:housenumber": "Villa 6B",
+    "addr:street": "Al Ghafat Rd",
+    "description": "HYPOXI - design your body",
+    "leisure": "fitness_centre",
+    "name": "Hypoxi Slimming Studio Ras Al Khaimah",
+    "phone": "+9710 7 23 66 250",
+    "sport": "fitness;multi",
+    "website": "https://www.hypoxirak.com"
+  }
+},
+{
+  "type": "node",
+  "id": 11163348026,
+  "lat": 25.0797296,
+  "lon": 55.1502142,
+  "tags": {
+    "amenity": "pub",
+    "indoor_seating": "yes",
+    "level": "-1",
+    "name": "The Black Sheep",
+    "outdoor_seating": "no",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 11276786195,
+  "lat": 25.2554850,
+  "lon": 55.2853797,
+  "tags": {
+    "amenity": "nightclub",
+    "check_date": "2026-01-03",
+    "name": "Muscovites Night Club & Lounge",
+    "opening_hours": "Mo-Su 20:00-04:00"
+  }
+},
+{
+  "type": "node",
+  "id": 11341442817,
+  "lat": 25.2569070,
+  "lon": 55.2933628,
+  "tags": {
+    "amenity": "nightclub",
+    "name": "M:11 Indian Night Club"
+  }
+},
+{
+  "type": "node",
+  "id": 11341452054,
+  "lat": 25.2570961,
+  "lon": 55.2910752,
+  "tags": {
+    "name": "Lassi Palace",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 11342904195,
+  "lat": 25.2301804,
+  "lon": 55.2872314,
+  "tags": {
+    "amenity": "bar",
+    "description": "The H-Hotel Complex, B01",
+    "name": "Satoshi House",
+    "opening_hours": "Tu-Su 21:00-03:30",
+    "phone": "+971 50 8597796",
+    "website": "https://www.satoshihouse.com"
+  }
+},
+{
+  "type": "node",
+  "id": 11524890069,
+  "lat": 25.0589552,
+  "lon": 55.2438709,
+  "tags": {
+    "name": "Karak Tea",
+    "opening_hours": "Mo-Su 09:00-21:00",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "beverages",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11524958069,
+  "lat": 25.0604749,
+  "lon": 55.2434167,
+  "tags": {
+    "name": "Pomengranade Juice",
+    "opening_hours": "Mo-Su 09:00-21:00",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "beverages",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11672395059,
+  "lat": 24.5214767,
+  "lon": 54.4324750,
+  "tags": {
+    "name": "Grey Mackinzie & Partners",
+    "operator": "Grey Mackinzie & Partners",
+    "payment:app": "yes",
+    "payment:cash": "yes",
+    "payment:contactless": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "alcohol",
+    "website": "https://www.gmp.ae/"
+  }
+},
+{
+  "type": "node",
+  "id": 11756440432,
+  "lat": 25.2429665,
+  "lon": 55.3590820,
+  "tags": {
+    "amenity": "pub",
+    "name": "Mr Toads Pub & Kitchen"
+  }
+},
+{
+  "type": "node",
+  "id": 11756459226,
+  "lat": 25.2426409,
+  "lon": 55.3596671,
+  "tags": {
+    "amenity": "pub",
+    "name": "The Brick Wall Sports Bar"
+  }
+},
+{
+  "type": "node",
+  "id": 11769348769,
+  "lat": 25.0793659,
+  "lon": 55.1509149,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "name": "Buffalo Wings & Rings JLT",
+    "opening_hours": "Mo-Su,PH 00:00-01:00",
+    "outdoor_seating": "no",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "smoking": "no",
+    "toilets": "yes",
+    "toilets:wheelchair": "limited",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 11821250273,
+  "lat": 25.2302855,
+  "lon": 55.2871364,
+  "tags": {
+    "amenity": "bar",
+    "name:en": "Electric pawn shop"
+  }
+},
+{
+  "type": "node",
+  "id": 11854285198,
+  "lat": 24.4651020,
+  "lon": 54.3267871,
+  "tags": {
+    "amenity": "bar",
+    "name": "Vertigo"
+  }
+},
+{
+  "type": "node",
+  "id": 11868950482,
+  "lat": 24.3307743,
+  "lon": 54.6228568,
+  "tags": {
+    "contact:email": "spnmafraq@spinneysauh.com",
+    "contact:facebook": "https://facebook.com/Spinneysbev",
+    "contact:instagram": "https://instagram.com/spinneysbev",
+    "contact:phone": "+971 2 642 3937",
+    "contact:twitter": "https://twitter.com/spinneysbev",
+    "contact:website": "https://spinneysauh.com",
+    "name": "Spinneys Liquor",
+    "opening_hours": "Mo-Su 10:00-22:00",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 11868950483,
+  "lat": 24.4904707,
+  "lon": 54.3650882,
+  "tags": {
+    "contact:email": "info@spinneysauh.com",
+    "contact:facebook": "https://facebook.com/Spinneysbev",
+    "contact:instagram": "https://instagram.com/spinneysbev",
+    "contact:phone": "+971 2 617 2600",
+    "contact:twitter": "https://twitter.com/@spinneysbev",
+    "contact:website": "https://spinneysauh.com",
+    "name": "Spinneys Liquor",
+    "opening_hours": "Mo-Fr 08:00-18:00",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 11876183895,
+  "lat": 24.3674877,
+  "lon": 54.5211574,
+  "tags": {
+    "contact:email": "warehouse@spinneysauh.com",
+    "contact:facebook": "https://facebook.com/Spinneysbev",
+    "contact:instagram": "https://instagram.com/spinneysbev",
+    "contact:phone": "+971 2 550 8407",
+    "contact:twitter": "https://twitter.com/spinneysbev",
+    "contact:website": "https://spinneysauh.com",
+    "name": "Spinneys Liquor",
+    "opening_hours": "Mo-Sa 07:00-19:00",
+    "operator": "Spinneys Liquor",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 11901261021,
+  "lat": 24.4943216,
+  "lon": 54.3703585,
+  "tags": {
+    "addr:street": "Hamdan Bin Mohammed Street",
+    "name": "Richmond Cellar",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 11942119825,
+  "lat": 24.4582381,
+  "lon": 54.3222576,
+  "tags": {
+    "addr:city": "أبو ظبي",
+    "addr:postcode": "20001",
+    "addr:street": "شارع الملك عبدالله بن عبدالعزيز آل سعود",
+    "air_conditioning": "yes",
+    "alcohol": "yes",
+    "amenity": "bar",
+    "contact:instagram": "https://www.instagram.com/raysbarabudhabi/",
+    "indoor_seating": "yes",
+    "name": "Ray's Bar",
+    "opening_hours": "Su-We 18:00-01:00; Th-Fr 18:00-02:00; Sa 4:30-02:00",
+    "outdoor_seating": "no",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "smoking": "no",
+    "toilets": "no",
+    "website": "https://www.hilton.com/en/hotels/auhetci-conrad-abu-dhabi-etihad-towers/dining/rays-bar/",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 12043010518,
+  "lat": 25.6628129,
+  "lon": 55.8007068,
+  "tags": {
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 12076445769,
+  "lat": 25.2083289,
+  "lon": 55.2764411,
+  "tags": {
+    "amenity": "pub",
+    "name": "British Pub"
+  }
+},
+{
+  "type": "node",
+  "id": 12084955740,
+  "lat": 24.4972843,
+  "lon": 54.4086438,
+  "tags": {
+    "contact:email": "spnmangrove@spinneysauh.com",
+    "contact:facebook": "https://facebook.com/Spinneysbev",
+    "contact:instagram": "https://instagram.com/spinneysbev",
+    "contact:phone": "+971 2 658 9653",
+    "contact:twitter": "https://twitter.com/spinneysbev",
+    "contact:website": "https://spinneysauh.com",
+    "name": "Spinneys Liquor",
+    "opening_hours": "Mo-Su 10:00-22:00",
+    "operator": "Spinneys Liquor",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 12222262001,
+  "lat": 25.6003499,
+  "lon": 56.3402228,
+  "tags": {
+    "addr:housenumber": "125590",
+    "addr:street": "P.O. Box",
+    "opening_hours": "Mo-Su 10:00-02:00",
+    "phone": "+97192043100",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 12228188873,
+  "lat": 24.4947195,
+  "lon": 54.3773103,
+  "tags": {
+    "addr:housenumber": "7",
+    "addr:street": "شارع البَيارِق",
+    "name": "درينكس اند ديليتس",
+    "name:en": "Drinks & Delights",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 12245768901,
+  "lat": 24.5674042,
+  "lon": 54.4581507,
+  "tags": {
+    "addr:postcode": "00000",
+    "addr:street": "شارع الضباء",
+    "amenity": "bar",
+    "name": "Sunset Residences SS1"
+  }
+},
+{
+  "type": "node",
+  "id": 12246782601,
+  "lat": 25.3953080,
+  "lon": 51.5242026,
+  "tags": {
+    "amenity": "bar",
+    "internet_access": "wlan",
+    "name": "Beefbar"
+  }
+},
+{
+  "type": "node",
+  "id": 12247103601,
+  "lat": 25.3886846,
+  "lon": 51.5303337,
+  "tags": {
+    "amenity": "bar",
+    "level": "33"
+  }
+},
+{
+  "type": "node",
+  "id": 12247748001,
+  "lat": 25.3287335,
+  "lon": 51.5361962,
+  "tags": {
+    "amenity": "bar",
+    "internet_access": "wlan",
+    "level": "32",
+    "name": "IrishBar (паб со спортивной тематикой)"
+  }
+},
+{
+  "type": "node",
+  "id": 12247753501,
+  "lat": 25.3259072,
+  "lon": 51.5409724,
+  "tags": {
+    "amenity": "nightclub"
+  }
+},
+{
+  "type": "node",
+  "id": 12277039160,
+  "lat": 24.6242781,
+  "lon": 56.1594346,
+  "tags": {
+    "ele": "1306",
+    "name": "Unnamed Summit",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12311152181,
+  "lat": 25.0863475,
+  "lon": 55.1436004,
+  "tags": {
+    "addr:housename": "Grosvenor House",
+    "amenity": "bar",
+    "name": "City Social"
+  }
+},
+{
+  "type": "node",
+  "id": 12313200777,
+  "lat": 25.0974363,
+  "lon": 55.1735428,
+  "tags": {
+    "addr:housename": "Social Hotel",
+    "addr:street": "Social Hotel",
+    "amenity": "pub",
+    "brewery": "various",
+    "contact:facebook": "fibbersdubai",
+    "contact:instagram": "fibbermageesdxb",
+    "email": "info@fibbersdubai.com",
+    "name": "Fibber Magee’s",
+    "opening_hours": "Su-Th 09:00-02:00; Fr-Sa 09:00-03:00",
+    "phone": "04 3322400",
+    "theme": "irish",
+    "website": "https://fibbersdubai.com/fibber-magees-barsha-heights/"
+  }
+},
+{
+  "type": "node",
+  "id": 12318154295,
+  "lat": 25.0907191,
+  "lon": 55.1276752,
+  "tags": {
+    "amenity": "bar",
+    "name": "Be Beach DXB",
+    "website": "https://www.bebeachdxb.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 12334230346,
+  "lat": 24.4891048,
+  "lon": 54.3681994,
+  "tags": {
+    "amenity": "bar",
+    "name": "Emjay Bar"
+  }
+},
+{
+  "type": "node",
+  "id": 12488404985,
+  "lat": 24.4175548,
+  "lon": 54.4378352,
+  "tags": {
+    "contact:email": "spnalain@spinneysauh.com",
+    "contact:facebook": "https://facebook.com/Spinneysbev",
+    "contact:instagram": "https://instagram.com/spinneysbev",
+    "contact:phone": "+971 3 763 6367",
+    "contact:twitter": "https://twitter.com/spinneysbev",
+    "contact:website": "https://spinneysauh.com",
+    "name": "Spinneys Liquor",
+    "opening_hours": "Mo-Su 09:00-22:00",
+    "operator": "Spinneys Liquor",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 12598872801,
+  "lat": 25.5474253,
+  "lon": 55.5375218,
+  "tags": {
+    "addr:street": "شارع الشيخ سعود بن راشد المعلا",
+    "level": "0",
+    "name": "Lighthouse Liquor Store",
+    "opening_hours": "Mo-Su 10:00-00:00",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 12676286001,
+  "lat": 25.1840325,
+  "lon": 55.2558857,
+  "tags": {
+    "addr:street": "Meera Tower, Business Bay",
+    "amenity": "bar",
+    "name:en": "TIMELESS Luxury Lounge",
+    "name:ru": "TIMELESS Luxury Lounge",
+    "website": "https://timeless.club/"
+  }
+},
+{
+  "type": "node",
+  "id": 12690224698,
+  "lat": 25.2271975,
+  "lon": 55.2572230,
+  "tags": {
+    "amenity": "bar",
+    "name": "Ninive Beach Dubai"
+  }
+},
+{
+  "type": "node",
+  "id": 12789460855,
+  "lat": 25.0424802,
+  "lon": 55.1593907,
+  "tags": {
+    "addr:city": "دبي",
+    "addr:street": "Jumeirah Park Pavilion",
+    "drive_through": "no",
+    "name": "African + Eastern Express – Jumeirah Park Pavilion",
+    "opening_hours": "Mo-Su 10:00-22:00",
+    "operator": "African + Eastern",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 12948934990,
+  "lat": 25.0786474,
+  "lon": 55.1344751,
+  "tags": {
+    "addr:city": "Dubai",
+    "addr:street": "The Walk at Jumeirah Beach Residence",
+    "amenity": "pub",
+    "brewery": "various;guiness;kilkenny;magners;peroni;moretti_birra;hoegaarden;asahi;artois_stella;tiger;amstel;corona;weissbrau_erdinger;budweiser;heineken",
+    "contact:facebook": "https://www.facebook.com/McGettigansJBR",
+    "contact:instagram": "https://www.instagram.com/mcgettigansjbr/",
+    "contact:twitter": "https://x.com/mcgettigansjbr",
+    "name": "McGettigan's JBR",
+    "opening_hours": "Mo-Th 12:30-02:00; Fr 12:30-03:00; Sa 10:00-03:00; Su 10:00-02:00",
+    "phone": "+971 4 318 2319",
+    "theme": "irish",
+    "website": "https://www.jbr-restaurants.com/mcgettigans-jbr",
+    "wikidata": "Q135047247"
+  }
+},
+{
+  "type": "node",
+  "id": 13028001533,
+  "lat": 25.0742041,
+  "lon": 55.1280390,
+  "tags": {
+    "amenity": "bar",
+    "name": "Bliss Lounge",
+    "opening_hours": "Mo-Su 18:00-03:00",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13070218121,
+  "lat": 25.0730537,
+  "lon": 55.1306200,
+  "tags": {
+    "amenity": "pub",
+    "name": "Offside",
+    "opening_hours": "Mo-Su 16:00-02:00",
+    "smoking": "outside"
+  }
+},
+{
+  "type": "node",
+  "id": 13086174400,
+  "lat": 25.0754030,
+  "lon": 55.1454513,
+  "tags": {
+    "name": "MMI",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 13227155502,
+  "lat": 25.1036823,
+  "lon": 55.1474466,
+  "tags": {
+    "amenity": "nightclub",
+    "name": "Bohemian"
+  }
+},
+{
+  "type": "node",
+  "id": 13267291801,
+  "lat": 24.4981924,
+  "lon": 54.3772249,
+  "tags": {
+    "addr:housenumber": "1",
+    "addr:street": "شارع نَعضَل",
+    "level": "0",
+    "name": "مرطبات النموذج",
+    "name:en": "Idea Refreshments",
+    "shop": "beverages"
+  }
+},
+{
+  "type": "node",
+  "id": 13284809715,
+  "lat": 24.4898365,
+  "lon": 54.5987090,
+  "tags": {
+    "addr:city": "أبو ظبي",
+    "addr:place": "جزيرة ياس",
+    "amenity": "bar",
+    "name": "The Overlook",
+    "opening_hours": "Mo-SU 12:00-02:00",
+    "outdoor_seating": "yes",
+    "phone": "+971 2 815 0000",
+    "reservation:website": "https://www.sevenrooms.com/reservations/theoverlook",
+    "swimming_pool": "yes",
+    "website": "https://www.thewbabudhabi.ae/dining/the-overlook/"
+  }
+},
+{
+  "type": "node",
+  "id": 13371076043,
+  "lat": 25.2688521,
+  "lon": 51.6095352,
+  "tags": {
+    "amenity": "bar",
+    "check_date": "2026-10-16",
+    "level": "0",
+    "name": "Orchard View",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13426960689,
+  "lat": 25.2555381,
+  "lon": 55.2849467,
+  "tags": {
+    "amenity": "bar",
+    "name": "Fisherman's hub"
+  }
+},
+{
+  "type": "node",
+  "id": 13465515101,
+  "lat": 25.4942791,
+  "lon": 56.3603013,
+  "tags": {
+    "addr:street": "Sandy Beach Hotel and Resort",
+    "name": "The Sandy Cellar",
+    "opening_hours": "Mo-Su 10:00-02:00",
+    "phone": "+971 54 306 5016",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 13534319025,
+  "lat": 25.7269527,
+  "lon": 55.8459230,
+  "tags": {
+    "amenity": "bar",
+    "name": "Sahar Beach Bar"
+  }
+},
+{
+  "type": "node",
+  "id": 13540667787,
+  "lat": 25.0471113,
+  "lon": 55.2427737,
+  "tags": {
+    "addr:street": "Detroit Rd",
+    "air_conditioning": "yes",
+    "amenity": "pub",
+    "brewery": "various",
+    "cuisine": "belgian;burger;salad;western;italian",
+    "email": "motorcity@lepetitbelge.com",
+    "name": "Le Petit Belge",
+    "opening_hours": "Su-Th 12:00-01:00; Fr-Sa 12:00-02:00",
+    "outdoor_seating": "yes",
+    "phone": "+971 47 700146",
+    "website": "https://lepetitbelge.com/motor-city/"
+  }
+},
+{
+  "type": "node",
+  "id": 13564241381,
+  "lat": 25.1946992,
+  "lon": 55.2771356,
+  "tags": {
+    "amenity": "pub",
+    "name": "The Irish Vicker's",
+    "website": "https://linktr.ee/theirishvickersdxb"
+  }
+},
+{
+  "type": "node",
+  "id": 13686512102,
+  "lat": 25.0440765,
+  "lon": 55.2508259,
+  "tags": {
+    "addr:street": "1st Floor, Studio One Hotel",
+    "amenity": "pub",
+    "brewery": "various",
+    "email": "info@theirishvillage.ae",
+    "name": "The Irish Village",
+    "opening_hours": "Su-Th 11:00-01:00; Fr-Sa 11:00-02:00",
+    "phone": "+971 42418444",
+    "website": "https://theirishvillage.com"
+  }
+},
+{
+  "type": "node",
+  "id": 13807376123,
+  "lat": 25.3465068,
+  "lon": 55.4196659,
+  "tags": {
+    "name": "UAE Futsal Executive Committee",
+    "name:ar": "اللجنة التنفيذية لكرة قدم الصالات",
+    "name:en": "UAE Futsal Executive Committee",
+    "office": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 13882750305,
+  "lat": 25.1204344,
+  "lon": 56.3250841,
+  "tags": {
+    "addr:city": "Fujairah",
+    "addr:street": "Double Tree by Hilton, Al Maktoum Road",
+    "amenity": "bar",
+    "live_music": "no",
+    "min_age": "21",
+    "name": "StrEAT Culture",
+    "opening_hours": "Mo-Su 12:30-01:00"
+  }
+},
+{
+  "type": "node",
+  "id": 13891180158,
+  "lat": 25.1226004,
+  "lon": 56.3248007,
+  "tags": {
+    "addr:city": "Fujairah",
+    "addr:street": "First Floor, City Tower Hotel, Hamad Bin Abdullah Road, Town Centre",
+    "amenity": "bar",
+    "live_music": "yes",
+    "min_age": "21",
+    "name": "Manila Beats",
+    "opening_hours": "Mo-Su 21:00-03:00"
+  }
+},
+{
+  "type": "node",
+  "id": 13891317332,
+  "lat": 25.1605743,
+  "lon": 56.3515618,
+  "tags": {
+    "addr:city": "Fujairah",
+    "addr:street": "Fujairah Hotel & Resort - Al Sodah",
+    "amenity": "nightclub",
+    "live_music": "yes",
+    "min_age": "21",
+    "name": "Octagon",
+    "opening_hours": "Mo-Su 22:00-04:00"
+  }
+},
+{
+  "type": "node",
+  "id": 13891354858,
+  "lat": 25.1225051,
+  "lon": 56.3271024,
+  "tags": {
+    "addr:city": "Fujairah",
+    "addr:street": "Hamad Bin Abdulla Rd - Fujairah City Center",
+    "amenity": "bar",
+    "live_music": "yes",
+    "min_age": "21",
+    "name": "The Bar",
+    "opening_hours": "Mo-Su 17:00-03:00"
+  }
+},
+{
+  "type": "node",
+  "id": 13995452729,
+  "lat": 25.2576166,
+  "lon": 55.3449163,
+  "tags": {
+    "check_date": "2026-07-07",
+    "name": "Le Clos",
+    "shop": "wine"
+  }
+},
+{
+  "type": "node",
+  "id": 14001877201,
+  "lat": 25.2192315,
+  "lon": 55.2848262,
+  "tags": {
+    "amenity": "bar",
+    "check_date": "2026-07-09",
+    "cuisine": "german",
+    "name": "Ernst Biergarten",
+    "website": "https://www.ernstbiergarten.com/food-and-drinks-menu/"
+  }
+},
+{
+  "type": "node",
+  "id": 14067498126,
+  "lat": 25.0538984,
+  "lon": 55.1709046,
+  "tags": {
+    "check_date": "2026-08-02",
+    "contact:instagram": "https://www.instagram.com/mmidubai",
+    "drive_through": "no",
+    "email": "mmihomedelivery@mmi.ae",
+    "name": "MMI - Meadows Souk",
+    "opening_hours": "10:00-22:00",
+    "phone": "+971 430 4 0111; +971 438 0 7655",
+    "shop": "alcohol",
+    "website": "https://www.mmihomedelivery.ae/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 14161562489,
+  "lat": 25.2494400,
+  "lon": 55.3600457,
+  "tags": {
+    "check_date": "2026-09-08",
+    "level": "2",
+    "name": "Dubai Duty Free",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "node",
+  "id": 14189043862,
+  "lat": 25.1138209,
+  "lon": 55.2003906,
+  "tags": {
+    "addr:city": "Dubai",
+    "addr:housenumber": "Ground floor, Elite Byblos Hotel",
+    "addr:postcode": "390531",
+    "addr:street": "Al Barsha 2 Street",
+    "air_conditioning": "yes",
+    "amenity": "pub",
+    "brewery": "guiness;tiger;carlsberg;amstel;heineken;corona;budweiser;strongbow;brewdog_punk_ipa;stella;kirin_ichiban;birra_moretti",
+    "contact:facebook": "https://www.facebook.com/BrooklynDubai/",
+    "contact:instagram": "https://www.instagram.com/brooklyndubai/",
+    "cuisine": "pizza;burger;wings;sandwich;british",
+    "email": "brooklyn@elitebybloshotel.com",
+    "food": "yes",
+    "image": "https://elitebybloshotel.com/brooklyn-bar-dubai/wp-content/themes/brooklyn/assets/images/gallery/Brooklyn-March18-25.webp",
+    "internet_access": "wlan",
+    "mobile": "+971 50 141 6955",
+    "name": "Brooklyn Bar",
+    "opening_hours": "Mon-Sun 12:00-03:00",
+    "phone": "+971 4 455 4885",
+    "smoking": "yes",
+    "toilets": "yes",
+    "website": "https://elitebybloshotel.com/brooklyn-bar-dubai/",
+    "website:menu": "https://elitebybloshotel.com/brooklyn-bar-dubai/menu/"
+  }
+},
+{
+  "type": "node",
+  "id": 14244687472,
+  "lat": 25.1856236,
+  "lon": 55.2674839,
+  "tags": {
+    "addr:city": "Dubai",
+    "addr:street": "Marasi Drive",
+    "amenity": "nightclub",
+    "email": "hello@zoyaloungedubai.ae",
+    "name": "ZOYA Lounge Dubai",
+    "phone": "+971 58 500 0348",
+    "website": "https://zoyaloungedubai.ae/"
+  }
+},
+{
+  "type": "node",
+  "id": 14279411061,
+  "lat": 25.1212316,
+  "lon": 55.2645307,
+  "tags": {
+    "amenity": "bar",
+    "name": "The Duck Hook"
+  }
+},
+{
+  "type": "node",
+  "id": 14280526780,
+  "lat": 25.0725435,
+  "lon": 55.1266389,
+  "tags": {
+    "name": "ProFit Swimming",
+    "phone": "+971 52 669 4225",
+    "sport": "swimming",
+    "website": "https://www.profitswimming.ae"
+  }
+},
+{
+  "type": "node",
+  "id": 14370108227,
+  "lat": 25.0600524,
+  "lon": 55.2166744,
+  "tags": {
+    "addr:city": "Dubai",
+    "addr:district": "Jumeirah Village Circle",
+    "addr:floor": "1",
+    "addr:housename": "HE Hotel Apartments",
+    "air_conditioning": "yes",
+    "alcohol": "yes",
+    "amenity": "pub",
+    "drink:beer": "yes",
+    "level": "5",
+    "level:ref": "1",
+    "name": "Adam's Beer Kitchen",
+    "opening_hours": "Mo-Su 11:00-03:00",
+    "phone": "+971543068854",
+    "smoking": "separated",
+    "website": "https://adamsbeerkitchen.com/jvc/"
+  }
+},
+{
+  "type": "node",
+  "id": 14453782796,
+  "lat": 25.2466130,
+  "lon": 55.3652492,
+  "tags": {
+    "amenity": "bar",
+    "name": "Budweiser"
+  }
+},
+{
+  "type": "node",
+  "id": 14494796609,
+  "lat": 24.0570990,
+  "lon": 55.7779640,
+  "tags": {
+    "description": "Summit viewing area on Abu Dhabi's highest mountain, offering wide panoramas over Al Ain, the desert and the Oman border landscape.",
+    "name": "Jebel Hafit Summit Viewpoint",
+    "tourism": "viewpoint",
+    "website": "https://visitalain.ae/en/experiences/nature/jebel-hafit"
+  }
+},
+{
+  "type": "node",
+  "id": 14495536439,
+  "lat": 24.0586044,
+  "lon": 55.7775246,
+  "tags": {
+    "addr:city": "Al Ain",
+    "addr:street": "Jebel Hafeet",
+    "description": "Mountain summit area with panoramic views over Al Ain.",
+    "name": "Jebel Hafeet Summit Viewpoint",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "way",
+  "id": 136713761,
+  "center": {
+    "lat": 25.7397526,
+    "lon": 55.8864291
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "yes",
+    "internet_access": "wlan",
+    "internet_access:fee": "yes",
+    "level": "0",
+    "name": "Beach Bar Breakers",
+    "name:en": "Beach Bar Breakers",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 136729385,
+  "center": {
+    "lat": 25.7379686,
+    "lon": 55.8877478
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "yes",
+    "level": "0",
+    "name": "Pool Bar Sunset Bar",
+    "name:en": "Pool Bar Sunset Bar",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 136729386,
+  "center": {
+    "lat": 25.7380189,
+    "lon": 55.8877079
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "yes",
+    "level": "0",
+    "name": "Pool Bar Sunset Bar",
+    "name:en": "Pool Bar Sunset Bar",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 149701442,
+  "center": {
+    "lat": 24.5456774,
+    "lon": 54.7958169
+  },
+  "tags": {
+    "leisure": "swimming_pool",
+    "name": "Army 50m Swimming Pool",
+    "name:en": "Army 50m Swimming Pool"
+  }
+},
+{
+  "type": "way",
+  "id": 159859395,
+  "center": {
+    "lat": 24.0546570,
+    "lon": 52.4469333
+  },
+  "tags": {
+    "building": "yes",
+    "leisure": "stadium",
+    "name": "swimming pool"
+  }
+},
+{
+  "type": "way",
+  "id": 172393962,
+  "center": {
+    "lat": 24.4462770,
+    "lon": 54.3894329
+  },
+  "tags": {
+    "building": "public",
+    "building:levels": "5",
+    "name": "Immigration and Citizenship Office",
+    "name:en": "Immigration and Citizenship Office"
+  }
+},
+{
+  "type": "way",
+  "id": 176735166,
+  "center": {
+    "lat": 25.1603525,
+    "lon": 56.3539083
+  },
+  "tags": {
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "way",
+  "id": 195822492,
+  "center": {
+    "lat": 25.4000022,
+    "lon": 55.4748606
+  },
+  "tags": {
+    "building": "yes",
+    "government": "immigration",
+    "name": "Ajman Immigration",
+    "name:en": "Ajman Immigration",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 211617215,
+  "center": {
+    "lat": 25.3019251,
+    "lon": 55.4801662
+  },
+  "tags": {
+    "leisure": "swimming_pool",
+    "name": "Swimming Pool",
+    "name:en": "Swimming Pool",
+    "sport": "swimming"
+  }
+},
+{
+  "type": "way",
+  "id": 239709336,
+  "center": {
+    "lat": 24.5510144,
+    "lon": 54.4526356
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "swimming_pool",
+    "name": "Swimming Pool for Children",
+    "name:en": "Swimming Pool for Children"
+  }
+},
+{
+  "type": "way",
+  "id": 250311480,
+  "center": {
+    "lat": 24.4559501,
+    "lon": 54.6716329
+  },
+  "tags": {
+    "addr:city": "أبو ظبي",
+    "addr:city:ar": "أبو ظبي",
+    "addr:city:en": "Abu Dhabi",
+    "addr:city:ur": "ابوظہبی",
+    "leisure": "swimming_pool",
+    "name": "Al Reef Downtown Swimming Pool",
+    "name:en": "Al Reef Downtown Swimming Pool"
+  }
+},
+{
+  "type": "way",
+  "id": 250315342,
+  "center": {
+    "lat": 24.4551548,
+    "lon": 54.6735373
+  },
+  "tags": {
+    "addr:city": "أبو ظبي",
+    "addr:city:ar": "أبو ظبي",
+    "addr:city:en": "Abu Dhabi",
+    "addr:city:ur": "ابوظہبی",
+    "leisure": "swimming_pool",
+    "name": "Al Reef Downtown Swimming Pool",
+    "name:en": "Al Reef Downtown Swimming Pool"
+  }
+},
+{
+  "type": "way",
+  "id": 250874754,
+  "center": {
+    "lat": 25.1851635,
+    "lon": 51.5984040
+  },
+  "tags": {
+    "building": "office",
+    "designation": "MOI",
+    "name": "Wakra Immigration Office"
+  }
+},
+{
+  "type": "way",
+  "id": 260988229,
+  "center": {
+    "lat": 25.2320500,
+    "lon": 51.5179158
+  },
+  "tags": {
+    "addr:street": "Rawdat Al Khail",
+    "amenity": "hospital",
+    "emergency": "no",
+    "name": "Qatar Medical Commission",
+    "name:ar": "Medical Commission Qatar",
+    "name:en": "Qatar Medical Commission"
+  }
+},
+{
+  "type": "way",
+  "id": 279536862,
+  "center": {
+    "lat": 25.0788381,
+    "lon": 55.1328220
+  },
+  "tags": {
+    "amenity": "bar",
+    "image": "https://photos.app.goo.gl/cN7ff2pQpkYgFUiH9",
+    "level": "0",
+    "name": "The Empire",
+    "outdoor_seating": "yes",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 320985045,
+  "center": {
+    "lat": 25.0356579,
+    "lon": 55.1508058
+  },
+  "tags": {
+    "leisure": "swimming_pool",
+    "name": "Swimming Pool 9, Street 9, Discovery Gardens, Dubai, UAE",
+    "name:en": "Swimming Pool 9, Street 9, Discovery Gardens, Dubai, UAE"
+  }
+},
+{
+  "type": "way",
+  "id": 335711837,
+  "center": {
+    "lat": 25.7213651,
+    "lon": 55.8737311
+  },
+  "tags": {
+    "amenity": "police",
+    "building": "yes",
+    "name": "RAK Immigration Office",
+    "name:en": "RAK Immigration Office"
+  }
+},
+{
+  "type": "way",
+  "id": 336512114,
+  "center": {
+    "lat": 24.0858189,
+    "lon": 52.7512835
+  },
+  "tags": {
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "way",
+  "id": 337133197,
+  "center": {
+    "lat": 25.7694696,
+    "lon": 55.9377066
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 338586178,
+  "center": {
+    "lat": 25.7953006,
+    "lon": 55.9668925
+  },
+  "tags": {
+    "amenity": "nightclub",
+    "building": "yes",
+    "name": "الفحل",
+    "name:ar": "الفحل",
+    "name:en": "Stallion"
+  }
+},
+{
+  "type": "way",
+  "id": 338587365,
+  "center": {
+    "lat": 25.7964864,
+    "lon": 55.9631928
+  },
+  "tags": {
+    "amenity": "nightclub",
+    "building": "yes",
+    "name": "Little Manila",
+    "name:en": "Little Manila"
+  }
+},
+{
+  "type": "way",
+  "id": 338591863,
+  "center": {
+    "lat": 25.7974766,
+    "lon": 55.9529907
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Centurion International",
+    "name:en": "Centurion International",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "way",
+  "id": 338592095,
+  "center": {
+    "lat": 25.7956838,
+    "lon": 55.9599598
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "yes",
+    "cuisine": "arab",
+    "internet_access": "wlan",
+    "name": "Traditional Cafe",
+    "name:en": "Traditional Cafe"
+  }
+},
+{
+  "type": "way",
+  "id": 349977386,
+  "center": {
+    "lat": 25.2473624,
+    "lon": 55.3467357
+  },
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "bar",
+    "building": "yes",
+    "designation": "Beverage Dispensing Unit",
+    "indoor_seating": "yes",
+    "name": "Warehouse",
+    "name:en": "Warehouse",
+    "outdoor_seating": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "smoking": "no",
+    "toilets": "no",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 378638178,
+  "center": {
+    "lat": 24.4500482,
+    "lon": 54.6754281
+  },
+  "tags": {
+    "access": "customers",
+    "leisure": "swimming_pool",
+    "name": "Mediterranean Village Swimming Pool",
+    "name:en": "Mediterranean Village Swimming Pool"
+  }
+},
+{
+  "type": "way",
+  "id": 380185848,
+  "center": {
+    "lat": 24.4536655,
+    "lon": 54.6715643
+  },
+  "tags": {
+    "access": "customers",
+    "leisure": "swimming_pool",
+    "name": "Desert Village Swimming Pool",
+    "name:en": "Desert Village Swimming Pool"
+  }
+},
+{
+  "type": "way",
+  "id": 380186797,
+  "center": {
+    "lat": 24.4588126,
+    "lon": 54.6709945
+  },
+  "tags": {
+    "access": "customers",
+    "leisure": "swimming_pool",
+    "name": "Arabian Village Swimming Pool",
+    "name:en": "Arabian Village Swimming Pool"
+  }
+},
+{
+  "type": "way",
+  "id": 385005514,
+  "center": {
+    "lat": 24.4199249,
+    "lon": 54.4487240
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Executive Committee Office",
+    "name:en": "Executive Committee Office",
+    "office": "government",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 386190757,
+  "center": {
+    "lat": 25.2393857,
+    "lon": 55.3141739
+  },
+  "tags": {
+    "building": "yes",
+    "clothes": "sports",
+    "contact:facebook": "https://facebook.com/CleopatraSwimmingAcademy",
+    "contact:phone": "+971 4 337 1004;+971 50 270 5533;+971 600 515156",
+    "contact:website": "https://cleopatrasport.com/",
+    "name": "Cleopatra Swimming Academy",
+    "opening_hours": "10:00-22:00",
+    "operator": "Cleopatra Swimming Academy"
+  }
+},
+{
+  "type": "way",
+  "id": 444307402,
+  "center": {
+    "lat": 25.4205684,
+    "lon": 55.4408909
+  },
+  "tags": {
+    "amenity": "pub",
+    "building": "yes",
+    "name": "Marina",
+    "name:en": "Marina",
+    "smoking": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 455026571,
+  "center": {
+    "lat": 24.0738219,
+    "lon": 52.6487154
+  },
+  "tags": {
+    "leisure": "swimming_pool",
+    "name": "KG Swimming Pool",
+    "name:en": "KG Swimming Pool",
+    "sport": "swimming"
+  }
+},
+{
+  "type": "way",
+  "id": 455026572,
+  "center": {
+    "lat": 24.0743026,
+    "lon": 52.6458408
+  },
+  "tags": {
+    "leisure": "swimming_pool",
+    "name": "SABIS Indoor swimming pool",
+    "name:en": "SABIS Indoor swimming pool",
+    "sport": "swimming"
+  }
+},
+{
+  "type": "way",
+  "id": 456735799,
+  "center": {
+    "lat": 25.3707893,
+    "lon": 55.4691515
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Unisat",
+    "name:en": "Unisat",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "way",
+  "id": 485724450,
+  "center": {
+    "lat": 25.1403565,
+    "lon": 55.1346754
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "roof"
+  }
+},
+{
+  "type": "way",
+  "id": 497506877,
+  "center": {
+    "lat": 24.5242255,
+    "lon": 54.4352229
+  },
+  "tags": {
+    "access": "private",
+    "addr:city": "Abu Dhabi",
+    "addr:postcode": "22602",
+    "layer": "5",
+    "leisure": "swimming_pool",
+    "level": "2.3",
+    "location": "roof",
+    "name": "NYUAD Faculty Swimming Pool",
+    "operator": "NYUAD",
+    "swimming_pool": "outdoor"
+  }
+},
+{
+  "type": "way",
+  "id": 497506879,
+  "center": {
+    "lat": 24.5242137,
+    "lon": 54.4353151
+  },
+  "tags": {
+    "access": "private",
+    "addr:city": "Saadiyat Island, Abu Dhabi",
+    "covered": "yes",
+    "depth": "0.5m",
+    "layer": "4",
+    "leisure": "swimming_pool",
+    "level": "2",
+    "location": "roof",
+    "name": "NYUAD Faculty Swimming Pool",
+    "operator": "NYUAD",
+    "swimming_pool": "kids"
+  }
+},
+{
+  "type": "way",
+  "id": 500755954,
+  "center": {
+    "lat": 25.1843711,
+    "lon": 55.2400938
+  },
+  "tags": {
+    "addr:city": "دبي",
+    "addr:city:ar": "دبي",
+    "addr:city:en": "Dubai",
+    "addr:city:ur": "دبئی",
+    "addr:street": "Street 3",
+    "amenity": "bar",
+    "building": "yes",
+    "name": "The Club",
+    "name:en": "The Club",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 509563618,
+  "center": {
+    "lat": 25.2948572,
+    "lon": 55.3261396
+  },
+  "tags": {
+    "landuse": "commercial",
+    "name": "Immigration Office",
+    "name:en": "Immigration Office"
+  }
+},
+{
+  "type": "way",
+  "id": 538768934,
+  "center": {
+    "lat": 25.0773653,
+    "lon": 55.3521974
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Aysha Um Almommineen",
+    "religion": "muslim",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 539639264,
+  "center": {
+    "lat": 25.1290015,
+    "lon": 55.4029544
+  },
+  "tags": {
+    "access": "customers",
+    "leisure": "swimming_pool",
+    "name": "community swimming pool",
+    "swimming_pool": "wading"
+  }
+},
+{
+  "type": "way",
+  "id": 539723223,
+  "center": {
+    "lat": 24.8015725,
+    "lon": 56.1303597
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Swimming Baths",
+    "name:en": "Swimming Baths"
+  }
+},
+{
+  "type": "way",
+  "id": 585358302,
+  "center": {
+    "lat": 25.2623330,
+    "lon": 55.2811535
+  },
+  "tags": {
+    "amenity": "bar",
+    "indoor": "room",
+    "indoor_seating": "yes",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "level": "7",
+    "name": "Gin Bar",
+    "operator": "QE2",
+    "outdoor_seating": "no",
+    "room": "bar",
+    "smoking": "no",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 585358305,
+  "center": {
+    "lat": 25.2615264,
+    "lon": 55.2804182
+  },
+  "tags": {
+    "amenity": "bar",
+    "indoor": "room",
+    "indoor_seating": "yes",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "level": "8",
+    "name": "Yacht Club",
+    "operator": "QE2",
+    "outdoor_seating": "no",
+    "room": "bar",
+    "smoking": "no",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 599704240,
+  "center": {
+    "lat": 25.3391431,
+    "lon": 55.4190588
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "yes",
+    "name": "Joe's Bar",
+    "operator": "Sharjah Wanderers"
+  }
+},
+{
+  "type": "way",
+  "id": 599704245,
+  "center": {
+    "lat": 25.3392263,
+    "lon": 55.4193427
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "yes",
+    "name": "Dive Bar",
+    "operator": "Sharjah Wanderers"
+  }
+},
+{
+  "type": "way",
+  "id": 628864491,
+  "center": {
+    "lat": 25.0851248,
+    "lon": 55.1400137
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "yes",
+    "building:levels": "1",
+    "internet_access": "wlan",
+    "internet_access:fee": "yes",
+    "name": "Le Deck",
+    "operator": "Hotel Le Royal Méridien Beach Resort & Spa",
+    "outdoor_seating": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 628864498,
+  "center": {
+    "lat": 25.0850146,
+    "lon": 55.1384776
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "yes",
+    "building:levels": "1",
+    "name": "Pool Bar",
+    "operator": "Hotel Le Royal Méridien Beach Resort & Spa",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 711583312,
+  "center": {
+    "lat": 25.0892915,
+    "lon": 55.1377027
+  },
+  "tags": {
+    "amenity": "nightclub",
+    "building": "yes",
+    "contact:instagram": "zerogravitydubai",
+    "contact:twitter": "@Zerogravitydxb",
+    "email": "info@0-gravity.ae",
+    "facebook": "https://www.facebook.com/Zero.Gravity.Dubai",
+    "name": "Zero Gravity",
+    "name:en": "Zero Gravity",
+    "opening_hours": "Su-Mo, We 10:00-21:00; Tu 10:00-00:00; Th-Fr 10:00-03:00; Sa 10:00-01:00",
+    "phone": "+97143990009",
+    "website": "https://0-gravity.ae/"
+  }
+},
+{
+  "type": "way",
+  "id": 730778377,
+  "center": {
+    "lat": 24.5408849,
+    "lon": 54.4248822
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "yes",
+    "internet_access": "wlan",
+    "name": "Buddha-Bar Beach",
+    "opening_hours": "Su-Th 12:00-00:00; Fr-Sa 12:00-01:00",
+    "website": "https://www.buddhabarbeachabudhabi.com"
+  }
+},
+{
+  "type": "way",
+  "id": 759818913,
+  "center": {
+    "lat": 25.6798060,
+    "lon": 55.7461350
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 770899980,
+  "center": {
+    "lat": 25.3240828,
+    "lon": 51.5402952
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "yes",
+    "image": "https://images.mapillary.com/Xlabg_Fh2bRhwhg2Q4twqw/thumb-2048.jpg",
+    "mapillary": "767481673965931"
+  }
+},
+{
+  "type": "way",
+  "id": 789346001,
+  "center": {
+    "lat": 25.1603441,
+    "lon": 55.3026287
+  },
+  "tags": {
+    "amenity": "nightclub",
+    "name": "Iris Meydan"
+  }
+},
+{
+  "type": "way",
+  "id": 803289556,
+  "center": {
+    "lat": 24.5426098,
+    "lon": 54.4388520
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "roof",
+    "min_age": "21"
+  }
+},
+{
+  "type": "way",
+  "id": 845234854,
+  "center": {
+    "lat": 25.4275740,
+    "lon": 55.5293494
+  },
+  "tags": {
+    "building": "yes",
+    "name:en": "Unisat Ajman",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "way",
+  "id": 906991306,
+  "center": {
+    "lat": 25.1874015,
+    "lon": 55.3022997
+  },
+  "tags": {
+    "amenity": "nightclub",
+    "building": "yes",
+    "name": "SKY 2.0 Dubai"
+  }
+},
+{
+  "type": "way",
+  "id": 1015846049,
+  "center": {
+    "lat": 25.0108715,
+    "lon": 55.3000246
+  },
+  "tags": {
+    "name": "Swimming pool",
+    "natural": "water"
+  }
+},
+{
+  "type": "way",
+  "id": 1059273186,
+  "center": {
+    "lat": 24.5121154,
+    "lon": 54.4056962
+  },
+  "tags": {
+    "leisure": "swimming_pool",
+    "name": "Sea View swimming pool"
+  }
+},
+{
+  "type": "way",
+  "id": 1084469215,
+  "center": {
+    "lat": 25.5448244,
+    "lon": 55.5591921
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Pearl hotel liquor store",
+    "operator": "Pearl Hotel",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "way",
+  "id": 1107048297,
+  "center": {
+    "lat": 24.1926753,
+    "lon": 55.7105078
+  },
+  "tags": {
+    "addr:city": "العين",
+    "addr:city:en": "Al Ain",
+    "addr:country": "AE",
+    "addr:district": "فلج هزاع",
+    "addr:district:en": "Falaj Hazza'",
+    "addr:housenumber": "14",
+    "addr:postcode": "30065",
+    "addr:street": "شارع إبن سِينا",
+    "addr:street:en": "Ibn Sina Street",
+    "addr:subdistrict": "مقر الظبي",
+    "addr:subdistrict:en": "Magr Al Dhabi",
+    "building": "yes",
+    "contact:facebook": "https://facebook.com/CleopatraSwimmingAcademy",
+    "contact:phone": "+971 600 515156",
+    "contact:website": "https://cleopatrasport.com/",
+    "leisure": "sports_centre",
+    "name": "Cleopatra Swimming Academy",
+    "opening_hours": "10:00-22:00",
+    "operator": "Cleopatra Swimming Academy"
+  }
+},
+{
+  "type": "way",
+  "id": 1124389610,
+  "center": {
+    "lat": 25.1781495,
+    "lon": 55.2698311
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "swimming_pool",
+    "name": "Residence 110 swimming pool",
+    "swimming_pool": "outdoor"
+  }
+},
+{
+  "type": "way",
+  "id": 1126015425,
+  "center": {
+    "lat": 25.1581550,
+    "lon": 55.3002096
+  },
+  "tags": {
+    "amenity": "nightclub",
+    "name": "سوهو جاردن",
+    "name:ar": "سوهو جاردن",
+    "name:en": "Soho Garden"
+  }
+},
+{
+  "type": "way",
+  "id": 1126241370,
+  "center": {
+    "lat": 24.4604306,
+    "lon": 54.6743718
+  },
+  "tags": {
+    "access": "customers",
+    "leisure": "swimming_pool",
+    "name": "Contemporary Village Swimming Pool",
+    "name:en": "Contemporary Village Swimming Pool"
+  }
+},
+{
+  "type": "way",
+  "id": 1128074467,
+  "center": {
+    "lat": 25.0746980,
+    "lon": 55.1291399
+  },
+  "tags": {
+    "amenity": "nightclub",
+    "building": "yes",
+    "building:colour": "#F5F5F0",
+    "contact:facebook": "https://www.facebook.com/blabladubai",
+    "image": "https://photos.app.goo.gl/ACAJ6V74K8hMsGrw7",
+    "name": "Bla Bla",
+    "phone": "+971 58 606 3535",
+    "roof:colour": "grey",
+    "smoking": "separated",
+    "website": "https://blabladubai.ae/nightlife/"
+  }
+},
+{
+  "type": "way",
+  "id": 1128092726,
+  "center": {
+    "lat": 25.0760621,
+    "lon": 55.1302766
+  },
+  "tags": {
+    "amenity": "bar",
+    "leisure": "outdoor_seating",
+    "name": "Yalseah Lounge",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1128092727,
+  "center": {
+    "lat": 25.0768119,
+    "lon": 55.1309096
+  },
+  "tags": {
+    "amenity": "bar",
+    "image": "https://photos.app.goo.gl/HtMHHDwEmytsTTKaA",
+    "leisure": "outdoor_seating",
+    "name": "Smoky Beach",
+    "name:en": "Smoky Beach",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1136914951,
+  "center": {
+    "lat": 25.1146936,
+    "lon": 55.2130257
+  },
+  "tags": {
+    "addr:city": "دبی",
+    "addr:street": "شارع أم سقيم",
+    "building": "yes",
+    "building:levels": "2",
+    "name": "IMMIGLOW"
+  }
+},
+{
+  "type": "way",
+  "id": 1139588158,
+  "center": {
+    "lat": 25.6782902,
+    "lon": 55.7412235
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1148163194,
+  "center": {
+    "lat": 25.1831961,
+    "lon": 55.2558318
+  },
+  "tags": {
+    "addr:city": "Dubai",
+    "addr:street": "طريق ماراسي",
+    "air_conditioning": "yes",
+    "amenity": "nightclub",
+    "building": "yes",
+    "contact:facebook": "https://www.facebook.com/Thedxbnights/",
+    "contact:instagram": "https://www.instagram.com/thedxbnights/",
+    "description": "The DXB Night Club is a premier destination in Downtown Dubai on Marasi Dr, offering luxurious Arabic and Gulf-style evenings. As a sophisticated nightclub, lounge bar, and dance club, it features live music and dynamic DJ sets within an electric ambiance",
+    "email": "admin@dxbnights.ae",
+    "height": "20",
+    "image": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAEd0eshSYstpzBpJUk4F1xcNKo6R2IOChsg57g4jVOI_jh6HauXEdh6WeCOHYNMYLieVIiz1iwkxHBW4PHUbnK-NYKFyFeCIaFSazEVS_RQRdevsMqI_0yWVqFOal8DuG2_KrNUjN_Utpvt=w426-h240-k-no",
+    "min_age": "21",
+    "mobile": "+971 50 770 5048",
+    "name": "The DXB Night Club",
+    "name:ar": "سهرات عربية خليجية دبي",
+    "opening_hours": "24/7",
+    "phone": "+971 50 770 5048",
+    "smoking": "yes",
+    "start_date": "2021",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1162384940,
+  "center": {
+    "lat": 24.4584687,
+    "lon": 54.6008675
+  },
+  "tags": {
+    "access": "customers",
+    "addr:city": "Abu Dhabi",
+    "addr:street": "Yas Bay, Yas Island, Abu Dhabi, United Arab Emirates",
+    "amenity": "bar",
+    "building": "no",
+    "contact:facebook": "https://www.facebook.com/osmolounge",
+    "contact:instagram": "https://www.instagram.com/osmolounge/",
+    "name": "Osmo Lounge and Bar",
+    "opening_date": "18.02.2021",
+    "opening_hours": "Mo-Fr 07:00-1:00",
+    "phone": "+971 2 208 6900",
+    "website": "https://www.hilton.com/en/hotels/auhyihi-hilton-abu-dhabi-yas-island/dining/"
+  }
+},
+{
+  "type": "way",
+  "id": 1173799867,
+  "center": {
+    "lat": 25.1414347,
+    "lon": 55.1851498
+  },
+  "tags": {
+    "addr:housename": "Burj Al Arab",
+    "addr:street": "Jumeira Street",
+    "amenity": "bar",
+    "building": "yes",
+    "layer": "-1",
+    "name": "Skyview Bar",
+    "opening_hours": "18:30-23:00",
+    "source": "+971 4 301 7600",
+    "website": "https://www.jumeirah.com/en/dine/dubai/burj-al-arab-skyview-bar-and-restaurant"
+  }
+},
+{
+  "type": "way",
+  "id": 1182295711,
+  "center": {
+    "lat": 25.1998789,
+    "lon": 55.2687483
+  },
+  "tags": {
+    "addr:city": "وسط مدينة دبي",
+    "addr:housenumber": "roof top floor, sofitel downtown",
+    "addr:postcode": "000000",
+    "addr:street": "Sheikh Zayed Rd - Downtown",
+    "amenity": "nightclub",
+    "building": "yes",
+    "description": "Best Arabian Nights In Dubai",
+    "min_age": "21",
+    "mobile": "+971 54 711 1729",
+    "name": "Space Club Dubai",
+    "opening_hours": "23:00-04:00",
+    "operator": "Space Club",
+    "payment:american_express": "yes",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "smoking": "yes",
+    "website": "https://spaceclubdubai.com/",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 1182302195,
+  "center": {
+    "lat": 25.2001519,
+    "lon": 55.2695470
+  },
+  "tags": {
+    "addr:city": "وسط مدينة دبي",
+    "addr:housenumber": "roof top sofitel downtown",
+    "addr:postcode": "000000",
+    "addr:street": "شارع الشيخ زايد",
+    "amenity": "nightclub",
+    "building": "yes",
+    "description": "Most Luxurious club In dubai",
+    "min_age": "21",
+    "name": "SPACE CLUB DUBAI",
+    "opening_hours": "23:00-04:00",
+    "operator": "SPACE CLUB",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+971 54 711 1729",
+    "smoking": "yes",
+    "website": "https://spaceclubdubai.com/",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 1211940956,
+  "center": {
+    "lat": 25.2415765,
+    "lon": 55.3075100
+  },
+  "tags": {
+    "leisure": "swimming_pool",
+    "name": "Zomorrodah Swimming Pool",
+    "natural": "water"
+  }
+},
+{
+  "type": "way",
+  "id": 1233566786,
+  "center": {
+    "lat": 24.4589141,
+    "lon": 54.6711054
+  },
+  "tags": {
+    "access": "customers",
+    "leisure": "swimming_pool",
+    "name": "Arabian Village Kids Swimming Pool",
+    "name:en": "Arabian Village Kids Swimming Pool"
+  }
+},
+{
+  "type": "way",
+  "id": 1265736705,
+  "center": {
+    "lat": 24.5455108,
+    "lon": 54.6752228
+  },
+  "tags": {
+    "amenity": "bar",
+    "name": "المحيط الازرق للوجبات الخفيفة",
+    "name:ar": "المحيط الازرق للوجبات الخفيفة",
+    "name:en": "Blue Ocean Snack Bar"
+  }
+},
+{
+  "type": "way",
+  "id": 1284825779,
+  "center": {
+    "lat": 25.1067090,
+    "lon": 55.1122987
+  },
+  "tags": {
+    "amenity": "bar"
+  }
+},
+{
+  "type": "way",
+  "id": 1300169150,
+  "center": {
+    "lat": 25.6628885,
+    "lon": 55.8007576
+  },
+  "tags": {
+    "building": "yes",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "way",
+  "id": 1304051587,
+  "center": {
+    "lat": 25.4226521,
+    "lon": 55.4415150
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "yes",
+    "name": "Zanzibar",
+    "opening_hours": "Mo-Su 11:00-23:30"
+  }
+},
+{
+  "type": "way",
+  "id": 1377417538,
+  "center": {
+    "lat": 24.3988396,
+    "lon": 54.4750499
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1473588774,
+  "center": {
+    "lat": 25.8144863,
+    "lon": 55.9569300
+  },
+  "tags": {
+    "amenity": "bar",
+    "brewery": "yes",
+    "building": "yes",
+    "name": "Highlights",
+    "opening_hours": "09:00-18:00",
+    "website": "https://linktr.ee/highlightsrak"
+  }
+},
+{
+  "type": "way",
+  "id": 1473750052,
+  "center": {
+    "lat": 24.4578131,
+    "lon": 54.6018284
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "roof",
+    "image": "https://photos.app.goo.gl/2BTH3WmkF2qpqZHY9",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1502406225,
+  "center": {
+    "lat": 25.0750901,
+    "lon": 55.3629459
+  },
+  "tags": {
+    "access": "customers",
+    "leisure": "swimming_pool",
+    "length": "25",
+    "lit": "yes",
+    "location": "roof",
+    "name": "La rosa 1 swimming pool",
+    "swimming_pool": "wading"
+  }
+},
+{
+  "type": "way",
+  "id": 1533998211,
+  "center": {
+    "lat": 25.4193371,
+    "lon": 55.4406087
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Oscars Grand Cellar",
+    "name:ru": "Алкоголь",
+    "shop": "alcohol"
+  }
+},
+{
+  "type": "way",
+  "id": 1585448358,
+  "center": {
+    "lat": 24.9920993,
+    "lon": 55.1792042
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "swimming_pool",
+    "location": "outdoor",
+    "name": "Verdana 1 Swimming Pool"
+  }
+},
+{
+  "type": "relation",
+  "id": 3336312,
+  "center": {
+    "lat": 25.2645316,
+    "lon": 55.3196994
+  },
+  "tags": {
+    "addr:city": "دبي",
+    "addr:city:ar": "دبي",
+    "addr:city:en": "Dubai",
+    "addr:city:ur": "دبئی",
+    "building": "yes",
+    "name": "Summit Hotel",
+    "name:en": "Summit Hotel",
+    "tourism": "hotel",
+    "type": "multipolygon",
+    "website": "http://summit-hotel.dubaihoteluae.com/"
+  }
+}
+
+  ]
+}

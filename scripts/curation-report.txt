@@ -1,0 +1,568 @@
+BAR     n1032767176    Abu Dhabi       Pearls Bar — amenity=bar
+BAR     n10721274651   Dubai           McGettigan's Factory - The Palm — amenity=bar
+BAR     n11057698505   Dubai           The Vault Bar — amenity=bar
+BAR     n11057698605   Dubai           Mr. Miyagi's — amenity=bar
+BAR     n11057698705   Dubai           JB Gastropub — amenity=pub
+BAR     n11163348026   Dubai           The Black Sheep — amenity=pub
+BAR     n11342904195   Dubai           Satoshi House — amenity=bar
+BAR     n11756440432   Dubai           Mr Toads Pub & Kitchen — amenity=pub
+BAR     n11756459226   Dubai           The Brick Wall Sports Bar — amenity=pub
+BAR     n11821250273   Dubai           Electric pawn shop — amenity=bar
+BAR     n11854285198   Abu Dhabi       Vertigo — amenity=bar
+BAR     n11942119825   Abu Dhabi       Ray's Bar — amenity=bar
+BAR     n12076445769   Dubai           British Pub — amenity=pub
+BAR     n12311152181   Dubai           City Social — amenity=bar
+BAR     n12313200777   Dubai           Fibber Magee’s — amenity=pub
+BAR     n12318154295   Dubai           Be Beach DXB — amenity=bar
+BAR     n12334230346   Abu Dhabi       Emjay Bar — amenity=bar
+BAR     n12676286001   Dubai           TIMELESS Luxury Lounge — amenity=bar
+BAR     n12690224698   Dubai           Ninive Beach Dubai — amenity=bar
+BAR     n12948934990   Dubai           McGettigan's JBR — amenity=pub
+BAR     n13028001533   Dubai           Bliss Lounge — amenity=bar
+BAR     n13070218121   Dubai           Offside — amenity=pub
+BAR     n13284809715   Abu Dhabi       The Overlook — amenity=bar
+BAR     n13319005589   Abu Dhabi       The Director's Club — restaurant with a bar
+BAR     n13503343648   Dubai           AMARU — restaurant with a bar
+BAR     n13534319025   Ras Al Khaimah  Sahar Beach Bar — amenity=bar
+BAR     n13540667787   Dubai           Le Petit Belge — amenity=pub
+BAR     n13564241381   Dubai           The Irish Vicker's — amenity=pub
+BAR     n13686512102   Dubai           The Irish Village — amenity=pub
+BAR     n13736973657   Dubai           Hunter & Barrel Emirates Hills — restaurant with a bar
+BAR     n13891180158   Fujairah        Manila Beats — amenity=bar
+BAR     n13891354858   Fujairah        The Bar — amenity=bar
+BAR     n14001877201   Dubai           Ernst Biergarten — amenity=bar
+BAR     n14189043862   Dubai           Brooklyn Bar — amenity=pub
+BAR     n14279411061   Dubai           The Duck Hook — amenity=bar
+BAR     n14370108227   Dubai           Adam's Beer Kitchen — amenity=pub
+BAR     n1457602181    Abu Dhabi       Relax @ 12 — amenity=bar
+BAR     n1494329690    Ras Al Khaimah  Al Hamra Yacht Club — amenity=pub
+BAR     n1604504261    Dubai           M:ZONE — amenity=bar
+BAR     n1660186978    Dubai           Infini Pool Lounge — amenity=bar
+BAR     n1660189746    Dubai           The Hub — amenity=pub
+BAR     n1810143951    Abu Dhabi       Cooper's Bar & Restaurant — amenity=pub
+BAR     n1881748186    Ras Al Khaimah  The Village English Pub — amenity=pub
+BAR     n1904289158    Ras Al Khaimah  Lobby Lounge Café and Bar Breeze — amenity=bar
+BAR     n2039466893    Abu Dhabi       Stills — amenity=bar
+BAR     n2045397422    Dubai           Aquara Restaurant & Lounge — amenity=bar
+BAR     n2045397423    Dubai           Yots Sports Lounge — amenity=pub
+BAR     n2071125634    Dubai           Rock Bottom — amenity=bar
+BAR     n2147566731    Abu Dhabi       Y bar — amenity=bar
+BAR     n2246442670    Dubai           The Irish Village — amenity=bar
+BAR     n2246494395    Dubai           Chill Out Lounge — amenity=bar
+BAR     n2649709920    Dubai           Mai Bar — amenity=bar
+BAR     n2698213716    Ras Al Khaimah  Irish Pub — amenity=bar
+BAR     n3053763371    Dubai           Fox & Hounds — hand-checked: Fox & Hounds is a pub, mis-tagged as a wine shop
+BAR     n3177849061    Abu Dhabi       McGettigan's Irish Pub — amenity=pub
+BAR     n3431793864    Dubai           NEOS — amenity=bar
+BAR     n3451600204    Ras Al Khaimah  Bunker Bar — amenity=bar
+BAR     n3712490461    Dubai           The Edge Pool & Bar — amenity=bar
+BAR     n3715823195    Abu Dhabi       Wakataua Terrace & Lounge — amenity=bar
+BAR     n3715831100    Abu Dhabi       Captains Arms — amenity=pub
+BAR     n3715845809    Abu Dhabi       Havana Club — amenity=bar
+BAR     n3715948824    Abu Dhabi       Sax — amenity=bar
+BAR     n3715955109    Abu Dhabi       PJ O'Reilly's (Irish pub) — amenity=pub
+BAR     n3716075125    Abu Dhabi       Mardi Gras — amenity=bar
+BAR     n3716087248    Abu Dhabi       Left Bank — amenity=bar
+BAR     n3716147562    Abu Dhabi       Harvesters Pub — amenity=pub
+BAR     n3716152894    Abu Dhabi       Rabbit Hutch — amenity=pub
+BAR     n3717466080    Dubai           Jockey's Pub — amenity=pub
+BAR     n3717477831    Dubai           Barrels — amenity=pub
+BAR     n3717485710    Dubai           Bollywood Café — amenity=bar
+BAR     n3717499789    Dubai           Chill Rooftop Lounge — amenity=bar
+BAR     n3717502309    Dubai           Marines Club — amenity=bar
+BAR     n3717618561    Dubai           Bar 44 — amenity=bar
+BAR     n3722031824    Dubai           Harverters — amenity=bar
+BAR     n3722057054    Dubai           Cigar Bar Room — amenity=bar
+BAR     n3722661363    Abu Dhabi       Hunter B&R — amenity=bar
+BAR     n3722680645    Abu Dhabi       Rimal — amenity=bar
+BAR     n3722712635    Abu Dhabi       Cheers — amenity=bar
+BAR     n3722712641    Abu Dhabi       Ally Pally — amenity=pub
+BAR     n3722712642    Abu Dhabi       Tambayan — amenity=bar
+BAR     n3724061295    Dubai           Mushref Bar — amenity=bar
+BAR     n3724467709    Dubai           Sunset Lounge — amenity=bar
+BAR     n3724467710    Dubai           Captain's — amenity=bar
+BAR     n3724467711    Dubai           The Anchor — amenity=bar
+BAR     n3724467713    Dubai           Divaz — amenity=bar
+BAR     n3724494289    Dubai           Shooters — amenity=bar
+BAR     n3724551162    Dubai           The Bar — amenity=bar
+BAR     n3725053798    Dubai           Warehouse — amenity=bar
+BAR     n3725053799    Dubai           The Dubliner's — amenity=bar
+BAR     n3830169080    Abu Dhabi       Hytes — amenity=bar
+BAR     n3837354556    Dubai           The Croft — amenity=pub
+BAR     n3837360862    Dubai           Nasimi Beach — hand-checked: Beach club, tagged as restaurant
+BAR     n3838862282    Abu Dhabi       Bounty Bar — amenity=bar
+BAR     n3838862551    Abu Dhabi       Café De Baileys — amenity=bar
+BAR     n3843377782    Dubai           Moroc Bar — amenity=bar
+BAR     n3843658125    Dubai           Palm Court — amenity=bar
+BAR     n3848390645    Abu Dhabi       Sportsman's Arms — amenity=pub
+BAR     n3875117441    Dubai           Wavebreaker Beachside Restaurant — amenity=bar
+BAR     n3890684310    Dubai           Double Decker Pub — amenity=bar
+BAR     n3903685263    Abu Dhabi       Thirty 1st Bar & Lounge — amenity=bar
+BAR     n3949785309    Abu Dhabi       Eight — amenity=bar
+BAR     n3988506413    Abu Dhabi       Drinks O'Clock — amenity=bar
+BAR     n3988823374    Abu Dhabi       c. mondo — amenity=bar
+BAR     n4002009389    Abu Dhabi       Amber Bar — amenity=bar
+BAR     n4003582013    Abu Dhabi       Blue Line Bar — amenity=bar
+BAR     n4008939525    Dubai           Kickers Sports Bar — amenity=pub
+BAR     n4009195200    Dubai           Mr Toad's Pub & Kitchen — amenity=pub
+BAR     n4027307544    Abu Dhabi       The Bar At The Terrace — amenity=bar
+BAR     n4069707928    Dubai           Good fellas sport bar — amenity=bar
+BAR     n4088071108    Abu Dhabi       Impressions Rooftop Lounge — amenity=bar
+BAR     n4223255689    Dubai           The Huddle Sports Bar & Grill at Citymax Hotel — amenity=bar
+BAR     n4291196390    Abu Dhabi       Rugby Club Restaurant — amenity=pub
+BAR     n4386186092    Dubai           Long's Bar — amenity=bar
+BAR     n4404170091    Dubai           Lock, Stock & Barrel — amenity=bar
+BAR     n4405534290    Dubai           Jetty Lounge - One & Only — amenity=bar
+BAR     n4443420891    Dubai           The Rose and Crown Dubai — amenity=bar
+BAR     n4509412389    Dubai           Cubano Lito Bar and Lounge — amenity=bar
+BAR     n4685654701    Ras Al Khaimah  Russian Pub — amenity=bar
+BAR     n4695304920    Dubai           The Underground — amenity=bar
+BAR     n4697407997    Dubai           Level 43 Sky Lounge Bar & Resto — amenity=bar
+BAR     n4748875924    Dubai           Ratsky — amenity=bar
+BAR     n4748885122    Dubai           Kitakits Kafe & Klubb — amenity=bar
+BAR     n4780953522    Dubai           Cielo Sky Lounge — amenity=bar
+BAR     n4834955173    Dubai           Bubbles Bar — amenity=bar
+BAR     n4898199700    Dubai           Flowers Ale — amenity=bar
+BAR     n4902136051    Dubai           Red Hot Chili — amenity=pub
+BAR     n4911268497    Dubai           Irish Village — amenity=pub
+BAR     n4919771796    Dubai           The Pub — amenity=pub
+BAR     n5027205080    Abu Dhabi       c.mondo @ Centro Al Manhal — amenity=bar
+BAR     n5076498770    Abu Dhabi       W Lounge — amenity=bar
+BAR     n5183028421    Dubai           Q D’s — amenity=bar
+BAR     n5462791521    Dubai           Healey’s Bar and Terrace — amenity=bar
+BAR     n5462791522    Dubai           Shades — amenity=bar
+BAR     n5462796621    Dubai           Barefoot Lounge — amenity=bar
+BAR     n5462796623    Dubai           Pure Sky Lounge & Dining — amenity=bar
+BAR     n5462796625    Dubai           Siddharta Lounge — amenity=bar
+BAR     n5501828022    Dubai           Club Joumana Sports Cafe — amenity=bar
+BAR     n5542466922    Dubai           101 Privé — amenity=bar
+BAR     n5713804839    Abu Dhabi       Das Brauhaus — hand-checked: Wrong English name ('Ally Pally')
+BAR     n5775039526    Abu Dhabi       Hamilton's Gastro Pub — amenity=pub
+BAR     n5954371585    Dubai           poppy, renaissance downtown hotel — amenity=bar
+BAR     n5954371685    Dubai           look up, la ville hotel — amenity=bar
+BAR     n5954379785    Dubai           seventy seven — amenity=bar
+BAR     n6002633588    Dubai           V Deck — amenity=bar
+BAR     n6002660164    Dubai           V Lounge — amenity=bar
+BAR     n622542589     Dubai           Jebel Ali Club — amenity=bar
+BAR     n6512253588    Dubai           Jules Bar — amenity=bar
+BAR     n6512253790    Dubai           The Eloquent Elephant — amenity=bar
+BAR     n6512253791    Dubai           Café Artois — amenity=bar
+BAR     n6512253792    Dubai           Wings n Things — amenity=bar
+BAR     n6512253797    Dubai           Belgian Beer Café — amenity=bar
+BAR     n6512253798    Dubai           Al-Sarab Rooftop Lounge — amenity=bar
+BAR     n6512253799    Dubai           The Draft House Sports Bar and Canteen — amenity=bar
+BAR     n6512253800    Dubai           Perry & Blackwelder’s — amenity=bar
+BAR     n6512253801    Dubai           Bridgewater Tavern — amenity=bar
+BAR     n6512253802    Dubai           Masti Cocktails and Cuisine — amenity=bar
+BAR     n6512253804    Dubai           Chart Room — amenity=bar
+BAR     n6512256300    Dubai           Belgian Beer Café — amenity=bar
+BAR     n6512256301    Dubai           Stars n Bars — amenity=bar
+BAR     n6512256302    Dubai           Hibiki Karaoke Bar — amenity=bar
+BAR     n6512256304    Dubai           Lock, Stock & Barrel — amenity=bar
+BAR     n6512256589    Dubai           Après — amenity=bar
+BAR     n6512256591    Dubai           Golden Lion — amenity=bar
+BAR     n6512256785    Dubai           Brunswick Sports Grill — amenity=bar
+BAR     n6513189486    Dubai           Fibber Magee’s — amenity=bar
+BAR     n6513189487    Dubai           The Stables — amenity=bar
+BAR     n6624684704    Dubai           Nola Eatery & Social House — restaurant with a bar
+BAR     n6786803385    Dubai           Lock Stock & Barrel — amenity=bar
+BAR     n7023917085    Dubai           Stella Bar — amenity=bar
+BAR     n7057872217    Dubai           Dino's — amenity=pub
+BAR     n7096422785    Dubai           Cabana — amenity=bar
+BAR     n7164302786    Dubai           The Hungry Monkey — amenity=bar
+BAR     n7247059288    Ras Al Khaimah  Czech Pub — amenity=pub
+BAR     n7746557781    Dubai           Trader Vic's — amenity=bar
+BAR     n8327606944    Dubai           Champs Sports Bar — amenity=bar
+BAR     n8393346231    Dubai           Stage Sky Lounge & Pool — amenity=bar
+BAR     n8417327671    Dubai           Charlie's Pub — amenity=pub
+BAR     n8423934528    Dubai           The Boston Bar — amenity=bar
+BAR     n8564436097    Dubai           Somerset's — amenity=bar
+BAR     n8564614050    Dubai           The Daily — restaurant with a bar
+BAR     n8585102458    Dubai           Oro Lounge — amenity=bar
+BAR     n8585102460    Dubai           Bodega Garage — amenity=bar
+BAR     n8585102462    Dubai           The Q — amenity=bar
+BAR     n8589946752    Dubai           The Stag — amenity=pub
+BAR     n8593474380    Dubai           The Huddle Sports Bar & Grill — amenity=pub
+BAR     n8593474381    Dubai           Maxx Music Bar — amenity=bar
+BAR     n8598535392    Dubai           The Clavichord Music Lounge — amenity=bar
+BAR     n8604522851    Dubai           Waves Pool Lounge — amenity=bar
+BAR     n8616672532    Dubai           Soluna Restaurant and Lounge — restaurant with a bar
+BAR     n8616672533    Dubai           Lola Taberna Española — restaurant with a bar
+BAR     n8626717372    Dubai           Belgian Beer Cafe — amenity=bar
+BAR     n8651762061    Dubai           Nelson's — amenity=bar
+BAR     n8757968617    Abu Dhabi       Peninsula — amenity=bar
+BAR     n8856144289    Dubai           St. Trop DIFC — amenity=bar
+BAR     n8856150266    Dubai           Peacock Alley DIFC — amenity=bar
+BAR     n8883912937    Dubai           Above 21 — amenity=bar
+BAR     n8883912939    Dubai           Roar — amenity=bar
+BAR     n8883912948    Dubai           The Penthouse — amenity=bar
+BAR     n900308732     Abu Dhabi       Brauhaus — amenity=pub
+BAR     n9042427670    Dubai           Smoky Beach — amenity=bar
+BAR     n9047304462    Dubai           Stage Pool Lounge — amenity=bar
+BAR     n9077396989    Dubai           Kaftan — amenity=bar
+BAR     n913249507     Abu Dhabi       Hemingways — amenity=bar
+BAR     n913249631     Abu Dhabi       The Jazz Club — amenity=bar
+BAR     n9629567567    Abu Dhabi       Murphy's Sports Bar — amenity=bar
+BAR     n9739426242    Dubai           McCafferty's — amenity=pub
+BAR     n9812540530    Dubai           Buddha Bar — amenity=bar
+BAR     n9835541049    Dubai           Bar Du Port Dubai — amenity=bar
+BAR     w1128092727    Dubai           Smoky Beach — amenity=bar
+BAR     w1162384940    Abu Dhabi       Osmo Lounge and Bar — amenity=bar
+BAR     w1173799867    Dubai           Skyview Bar — amenity=bar
+BAR     w1304051587    Ajman           Zanzibar — amenity=bar
+BAR     w136713761     Ras Al Khaimah  Beach Bar Breakers — amenity=bar
+BAR     w279536862     Dubai           The Empire — amenity=bar
+BAR     w500755954     Dubai           The Club — amenity=bar
+BAR     w585358302     Dubai           Gin Bar — amenity=bar
+BAR     w585358305     Dubai           Yacht Club — amenity=bar
+BAR     w628864491     Dubai           Le Deck — amenity=bar
+BAR     w730778377     Abu Dhabi       Buddha-Bar Beach — amenity=bar
+CLUB    n10127680157   Dubai           MixClub — amenity=nightclub
+CLUB    n10979218263   Dubai           Space Club Dubai — amenity=nightclub
+CLUB    n10979289004   Dubai           Eighteen Club DUbai — amenity=nightclub
+CLUB    n10985369313   Dubai           SOT Dubai - Nightclub & Lounge — amenity=nightclub
+CLUB    n11276786195   Dubai           Muscovites Night Club & Lounge — amenity=nightclub
+CLUB    n11341442817   Dubai           M:11 Indian Night Club — amenity=nightclub
+CLUB    n13227155502   Dubai           Bohemian — amenity=nightclub
+CLUB    n13891317332   Fujairah        Octagon — amenity=nightclub
+CLUB    n14244687472   Dubai           ZOYA Lounge Dubai — amenity=nightclub
+CLUB    n2059550879    Dubai           Barasti — amenity=nightclub
+CLUB    n2246454437    Dubai           Cavalli Club — hand-checked: Nightclub tagged as bar
+CLUB    n2246487478    Dubai           Cirque du Soir — hand-checked: Nightclub tagged as bar
+CLUB    n2374654288    Abu Dhabi       Indian Night Club — amenity=nightclub
+CLUB    n2778451858    Dubai           Embassy — hand-checked: Nightclub tagged as bar
+CLUB    n2827595520    Dubai           Society — amenity=nightclub
+CLUB    n3179613572    Abu Dhabi       O1NE Nightclub — amenity=nightclub
+CLUB    n3437662049    Abu Dhabi       49ers — amenity=nightclub
+CLUB    n3716072757    Abu Dhabi       Heroes — amenity=nightclub
+CLUB    n384770032     Dubai           Chi — amenity=nightclub
+CLUB    n4005100648    Dubai           Chameleon — amenity=nightclub
+CLUB    n4452125548    Dubai           Dhamaal — amenity=nightclub
+CLUB    n4499493590    Dubai           MAXIM Russian Lounge — amenity=nightclub
+CLUB    n4715709002    Abu Dhabi       Legends Club — amenity=nightclub
+CLUB    n4787136855    Dubai           Club Boudoir — amenity=nightclub
+CLUB    n4899868397    Dubai           Black Cave — amenity=nightclub
+CLUB    n5289337416    Dubai           Q43 — amenity=nightclub
+CLUB    n8564436098    Dubai           Opus Lounge Dubai — amenity=nightclub
+CLUB    n9211747103    Abu Dhabi       ANNEX Lounge & Nightclub — hand-checked: Nightclub tagged as bar
+CLUB    w1126015425    Dubai           Soho Garden — amenity=nightclub
+CLUB    w1128074467    Dubai           Bla Bla — amenity=nightclub
+CLUB    w1148163194    Dubai           The DXB Night Club — amenity=nightclub
+CLUB    w338586178     Ras Al Khaimah  Stallion — amenity=nightclub
+CLUB    w338587365     Ras Al Khaimah  Little Manila — amenity=nightclub
+CLUB    w711583312     Dubai           Zero Gravity — amenity=nightclub
+CLUB    w789346001     Dubai           Iris Meydan — amenity=nightclub
+CLUB    w906991306     Dubai           SKY 2.0 Dubai — amenity=nightclub
+DROP    n10620458875   Ras Al Khaimah  (no name) — no name — can't tell what it is
+DROP    n11341452054   Dubai           Lassi Palace — name says it isn't an alcohol venue: Lassi
+DROP    n11524890069   Dubai           Karak Tea — name says it isn't an alcohol venue: Karak
+DROP    n11524958069   Dubai           Pomengranade Juice — name says it isn't an alcohol venue: Juice
+DROP    n11769348769   Dubai           Buffalo Wings & Rings JLT — hand-checked: Wings restaurant
+DROP    n12228188873   Abu Dhabi       Drinks & Delights — shop=beverages with no liquor brand
+DROP    n12245768901   Abu Dhabi       Sunset Residences SS1 — hand-checked: Residential building
+DROP    n12736386140   Dubai           Trader’s House — hand-checked: Coffee shop
+DROP    n1285758214    Dubai           (no name) — no name — can't tell what it is
+DROP    n13267291801   Abu Dhabi       Idea Refreshments — shop=beverages with no liquor brand
+DROP    n13426960689   Dubai           Fisherman's hub — hand-checked: Fish restaurant
+DROP    n13882750305   Fujairah        StrEAT Culture — hand-checked: Street-food place
+DROP    n14161562489   Dubai           Dubai Duty Free — hand-checked: Dubai airport duty free — airside, passengers only
+DROP    n14453782796   Dubai           Budweiser — hand-checked: Beer advert, not a venue
+DROP    n1935628202    Dubai           (no name) — shop=beverages with no liquor brand
+DROP    n2043297365    Dubai           (no name) — no name — can't tell what it is
+DROP    n2043297381    Dubai           (no name) — no name — can't tell what it is
+DROP    n2096035516    Abu Dhabi       (no name) — no name — can't tell what it is
+DROP    n2119044847    Umm Al Quwain   (no name) — no name — can't tell what it is
+DROP    n2157179059    Abu Dhabi       Sands Pool Bar — hotel pool bar — daytime, hotel guests only
+DROP    n2157201452    Abu Dhabi       Aquarius Pool Bar — hotel pool bar — daytime, hotel guests only
+DROP    n2157201453    Abu Dhabi       Sundowner Pool Bar — hotel pool bar — daytime, hotel guests only
+DROP    n2478773700    Ajman           (no name) — no name — can't tell what it is
+DROP    n2478773757    Ajman           (no name) — no name — can't tell what it is
+DROP    n3053763359    Dubai           Borocay — hand-checked: 'Borocay' — unverifiable, tagged as wine shop
+DROP    n3129065959    Dubai           Smokers Point — hand-checked: Smokers Point — smoke shop mis-tagged as alcohol
+DROP    n3688770722    Dubai           Pool Bar & Lounge — hotel pool bar — daytime, hotel guests only
+DROP    n3708435225    Abu Dhabi       Fruits — shop=beverages with no liquor brand
+DROP    n3724066537    Dubai           Palmito Pool Bar — hotel pool bar — daytime, hotel guests only
+DROP    n3724467712    Dubai           La Fontana Pool Bar — hotel pool bar — daytime, hotel guests only
+DROP    n3815261186    Dubai           Al Areesh — hand-checked: Arabic restaurant
+DROP    n3834065157    Dubai           D&A — hand-checked: Restaurant
+DROP    n3843778085    Abu Dhabi       Pool Bar — hotel pool bar — daytime, hotel guests only
+DROP    n3884918658    Abu Dhabi       Lateer Recipe — hand-checked: Restaurant
+DROP    n3949779215    Abu Dhabi       Poolbar — hotel pool bar — daytime, hotel guests only
+DROP    n3949789138    Abu Dhabi       The Pool Bar & Restaurant — hotel pool bar — daytime, hotel guests only
+DROP    n3961065064    Abu Dhabi       Aquarius Pool Bar — hotel pool bar — daytime, hotel guests only
+DROP    n3982087531    Abu Dhabi       5th Street Cafe — hand-checked: Café
+DROP    n4002007812    Abu Dhabi       Waves Pool Bar — hotel pool bar — daytime, hotel guests only
+DROP    n4012690245    Abu Dhabi       Pool Bar — hotel pool bar — daytime, hotel guests only
+DROP    n4088064985    Abu Dhabi       The Pool Deck — hotel pool bar — daytime, hotel guests only
+DROP    n4100335163    Dubai           spice & ice — hand-checked: Restaurant
+DROP    n4103036789    Abu Dhabi       Squiz Fresh Juice — name says it isn't an alcohol venue: Juice
+DROP    n4149172091    Abu Dhabi       Abeer Optician Centre — shop=optician with no liquor brand
+DROP    n4158704995    Abu Dhabi       Fruits — shop=beverages with no liquor brand
+DROP    n4182390390    Dubai           FUKUR office — name says it isn't an alcohol venue: office
+DROP    n4212497390    Dubai           (no name) — no name — can't tell what it is
+DROP    n4246014791    Abu Dhabi       (no name) — no name — can't tell what it is
+DROP    n4284970989    Dubai           алкалааа — hand-checked: Joke pin
+DROP    n4292791153    Abu Dhabi       Baqala — shop=beverages with no liquor brand
+DROP    n4308888212    Abu Dhabi       GNC — shop=beverages with no liquor brand
+DROP    n4309026289    Abu Dhabi       GNC — shop=beverages with no liquor brand
+DROP    n4319967090    Abu Dhabi       براعم العين — hand-checked: Nursery
+DROP    n4321765890    Abu Dhabi       تصليح سيارة — shop=beverages with no liquor brand
+DROP    n4327412590    Sharjah         (no name) — no name — can't tell what it is
+DROP    n4338255295    Abu Dhabi       ايس باك — shop=beverages with no liquor brand
+DROP    n4344951998    Abu Dhabi       غاز — hand-checked: Gas
+DROP    n4353037091    Abu Dhabi       مدرسة بيت المقدس الدولية — hand-checked: School
+DROP    n4400713490    Abu Dhabi       جشت فريش — shop=beverages with no liquor brand
+DROP    n4405611295    Ras Al Khaimah  مثلجات طماشه — shop=beverages with no liquor brand
+DROP    n4418833589    Dubai           Al Tabeer Market — shop=supermarket with no liquor brand
+DROP    n4424224094    Sharjah         Right — shop=beverages with no liquor brand
+DROP    n4424224095    Sharjah         Left — shop=beverages with no liquor brand
+DROP    n4424265491    Sharjah         Al Qarain — shop=beverages with no liquor brand
+DROP    n4424407689    Ajman           Ajman Beach — hand-checked: Ajman Beach — a beach, not a bar
+DROP    n4428007591    Ajman           Tt — shop=beverages with no liquor brand
+DROP    n4428034189    Ajman           Bft/4619/1.10.16. — shop=beverages with no liquor brand
+DROP    n4441177206    Sharjah         Rehmaniah dr/vld — shop=beverages with no liquor brand
+DROP    n4441189490    Dubai           Jumerah hamood — shop=beverages with no liquor brand
+DROP    n4441190093    Sharjah         Malia signal — shop=beverages with no liquor brand
+DROP    n4441190291    Sharjah         4.10.16 — shop=beverages with no liquor brand
+DROP    n4441190292    Sharjah         Murad aluminium casting — shop=beverages with no liquor brand
+DROP    n4441190390    Sharjah         Khazamia v6(veel change) — shop=beverages with no liquor brand
+DROP    n4441216890    Dubai           Oud metha2 r1. 6 — shop=beverages with no liquor brand
+DROP    n4441221589    Ajman           Hamood — shop=beverages with no liquor brand
+DROP    n4441221689    Sharjah         (no name) — shop=beverages with no liquor brand
+DROP    n4441221690    Ajman           Jerf v/100 — shop=beverages with no liquor brand
+DROP    n4449217089    Ras Al Khaimah  (no name) — no name — can't tell what it is
+DROP    n4473440309    Sharjah         Al arbi — shop=beverages with no liquor brand
+DROP    n4473509793    Ajman           24 — shop=beverages with no liquor brand
+DROP    n4473512994    Sharjah         Zobair — shop=beverages with no liquor brand
+DROP    n4473512995    Umm Al Quwain   Uaq 📱 complain — shop=beverages with no liquor brand
+DROP    n4473512997    Sharjah         456 brashi — shop=beverages with no liquor brand
+DROP    n4473513591    Ajman           Costing ajman sanaih — shop=beverages with no liquor brand
+DROP    n4473514104    Dubai           Rc 61 D, 5 — shop=beverages with no liquor brand
+DROP    n4473521696    Dubai           Ft — shop=beverages with no liquor brand
+DROP    n4473521697    Ras Al Khaimah  Awafi shed — shop=beverages with no liquor brand
+DROP    n4473527392    Ajman           Manama — shop=beverages with no liquor brand
+DROP    n4473611989    Ras Al Khaimah  Al Rams — shop=beverages with no liquor brand
+DROP    n4473611991    Sharjah         I-Grafic — shop=beverages with no liquor brand
+DROP    n4475731189    Dubai           Hamriah v/4 — shop=beverages with no liquor brand
+DROP    n4481946398    Ajman           Bft v/1735 — shop=beverages with no liquor brand
+DROP    n4481946992    Umm Al Quwain   Bob50 — shop=beverages with no liquor brand
+DROP    n4481970991    Ajman           Rib v/ 103 — shop=beverages with no liquor brand
+DROP    n4489368594    Sharjah         Veel chng v/5 — shop=beverages with no liquor brand
+DROP    n4489391890    Dubai           Khawanij 2door v/8 — shop=beverages with no liquor brand
+DROP    n4489391891    Sharjah         40 v store. Samnan — shop=beverages with no liquor brand
+DROP    n4489395091    Dubai           Masjid — name says it isn't an alcohol venue: Masjid
+DROP    n4489404889    Sharjah         Somfy reinstall 2458 — shop=beverages with no liquor brand
+DROP    n4489404890    Ajman           V/40 madam. Jerf — shop=beverages with no liquor brand
+DROP    n4489404891    Dubai           V/39 — shop=beverages with no liquor brand
+DROP    n4489404892    Dubai           Bilal. V/40 bft — shop=beverages with no liquor brand
+DROP    n4489404893    Dubai           V/1 Al Khawanij bft — shop=beverages with no liquor brand
+DROP    n4493078790    Dubai           Warqa gate — shop=beverages with no liquor brand
+DROP    n4520685490    Sharjah         (no name) — no name — can't tell what it is
+DROP    n4534109090    Abu Dhabi       (no name) — no name — can't tell what it is
+DROP    n4542190794    Abu Dhabi       Shati al bateen — shop=beverages with no liquor brand
+DROP    n4542951690    Abu Dhabi       Tax Free — hand-checked: 'Tax Free' — unverifiable pin
+DROP    n4583423790    Dubai           (no name) — no name — can't tell what it is
+DROP    n4584886891    Dubai           Fishers Hub Family Bar — hand-checked: Fish restaurant
+DROP    n4663165891    Sharjah         ADMMI Store — shop=hardware with no liquor brand
+DROP    n4683021991    Dubai           Asics — hand-checked: Asics shoe shop
+DROP    n4693222690    Abu Dhabi       Monalisa Cafe — shop=beverages with no liquor brand
+DROP    n4741776528    Abu Dhabi       Abu Dhabi Duty Free — hand-checked: Abu Dhabi airport duty free — airside, passengers only
+DROP    n4748916426    Sharjah         Doner Kebab — Sharjah is a dry emirate — alcohol venues there don't exist
+DROP    n4749426522    Ajman           near al barj garage — shop=beverages with no liquor brand
+DROP    n4753761620    Abu Dhabi       Gulf Bride Saloon — hand-checked: Barber 'saloon'
+DROP    n4758419278    Abu Dhabi       Pak Style means Saloon — hand-checked: Barber 'saloon'
+DROP    n4758776912    Abu Dhabi       Rang Gents Saloon — hand-checked: Barber 'saloon'
+DROP    n4787925427    Dubai           Brasa Middle East FZE — hand-checked: Company office
+DROP    n4796103928    Abu Dhabi       Kalifacity mamai location — hand-checked: Location note, not a venue
+DROP    n4813648185    Dubai           Nippon bottle company — shop=beverages with no liquor brand
+DROP    n4820506722    Dubai           Sheikh Zayed housing Programme. — shop=beverages with no liquor brand
+DROP    n4847429523    Dubai           Unison office — hand-checked: Office
+DROP    n4892917764    Dubai           Cummins Sales and Services — shop=car with no liquor brand
+DROP    n4895078522    Dubai           (no name) — no name — can't tell what it is
+DROP    n4902950491    Dubai           Fit & Contoured Beauty & Slimming — shop=yes with no liquor brand
+DROP    n4914336421    Abu Dhabi       شاطئ البندر والمنيره — hand-checked: Beach
+DROP    n4919816723    Sharjah         Abeer Crystal — shop=yes with no liquor brand
+DROP    n4926900976    Sharjah         Al Tadbeer Bakery — name says it isn't an alcohol venue: Bakery
+DROP    n4929592681    Sharjah         Al Shiraa Al Kabeer Hardware — shop=hardware with no liquor brand
+DROP    n4931539786    Dubai           Beeran Kutty — shop=yes with no liquor brand
+DROP    n4931572210    Dubai           Abeer Al Sharq Trading — shop=yes with no liquor brand
+DROP    n4932499798    Dubai           African Beauty Palace Cosmetics — shop=cosmetics with no liquor brand
+DROP    n4933237603    Dubai           African & Caribbean General Trading — shop=yes with no liquor brand
+DROP    n4933337101    Ajman           Winer — shop=food with no liquor brand
+DROP    n4937036486    Sharjah         Abeer Al Ward Ready Made — shop=yes with no liquor brand
+DROP    n4938731355    Sharjah         Al Maha Al Kabeera Roaster — shop=food with no liquor brand
+DROP    n4940867428    Ajman           Abeer — shop=tailor with no liquor brand
+DROP    n4940961216    Ajman           Al Abeer Opticals — shop=optician with no liquor brand
+DROP    n4941014580    Ajman           Al Abeer Cargo Services — shop=yes with no liquor brand
+DROP    n4941448589    Ajman           Casa Cafe — hand-checked: Coffee shop
+DROP    n4942611623    Ajman           Al Zaeem Billiardo & Games Hall — hand-checked: Billiards & games hall
+DROP    n4942924571    Dubai           Farida Beer Electronics — shop=yes with no liquor brand
+DROP    n4942989158    Sharjah         Qashabeer Gems Trading — shop=jewelry with no liquor brand
+DROP    n4944405514    Ajman           Abeer — shop=mobile_phone with no liquor brand
+DROP    n4952701150    Ajman           Al Abeer Cutting Saloon — name says it isn't an alcohol venue: Saloon
+DROP    n4959998421    Dubai           juice world — name says it isn't an alcohol venue: juice
+DROP    n4983904426    Abu Dhabi       بيت الشاهي — shop=beverages with no liquor brand
+DROP    n4987245823    Abu Dhabi       مينا — hand-checked: Port
+DROP    n4987245825    Ajman           أستور عجمان ١ — hand-checked: Arabic 'store' pin, not a bar
+DROP    n4987250224    Ajman           أستور عجمان المينه — hand-checked: Arabic 'store' pin, not a bar
+DROP    n5112028124    Umm Al Quwain   (no name) — no name — can't tell what it is
+DROP    n5158573024    Ras Al Khaimah  Beit khui Salami — hand-checked: House, not a bar
+DROP    n5159087921    Ajman           (no name) — no name — can't tell what it is
+DROP    n5225985523    Abu Dhabi       forty — shop=beverages with no liquor brand
+DROP    n5242299121    Sharjah         (no name) — no name — can't tell what it is
+DROP    n5285408025    Abu Dhabi       Icad gate 3 eurostar — hand-checked: Second pin for Eurostar Cellar ICAD Gate 3, 1.2 km from the first
+DROP    n5287703922    Dubai           (no name) — no name — can't tell what it is
+DROP    n5403739823    Abu Dhabi       Free jam — hand-checked: 'Free jam' — unverifiable
+DROP    n5432741524    Sharjah         (no name) — shop=beverages with no liquor brand
+DROP    n5435526312    Fujairah        Abeer building materials — shop=interior_decoration with no liquor brand
+DROP    n5461484830    Abu Dhabi       green for life — shop=beverages with no liquor brand
+DROP    n5462836121    Dubai           Tomo Restaurant — hand-checked: Restaurant
+DROP    n5530240936    Dubai           (no name) — shop=beverages with no liquor brand
+DROP    n5552603922    Abu Dhabi       Silver Nabras Refreshment — shop=beverages with no liquor brand
+DROP    n5592817524    Abu Dhabi       (no name) — no name — can't tell what it is
+DROP    n5831276720    Dubai           Heineken — hand-checked: Beer advert, not a venue
+DROP    n5919365242    Sharjah         al balloon al kabeer — shop=yes with no liquor brand
+DROP    n6074466776    Dubai           Heineken — hand-checked: Beer advert, not a venue
+DROP    n6127534299    Abu Dhabi       Fruits MONESH JUICES — name says it isn't an alcohol venue: JUICE
+DROP    n6219004845    Dubai           Roumoul — hand-checked: Shisha café
+DROP    n6371769485    Abu Dhabi       (no name) — no name — can't tell what it is
+DROP    n6404126485    Dubai           Black Tap Craft Burgers & Shakes — hand-checked: Black Tap — burger restaurant
+DROP    n6928908691    Abu Dhabi       hotel — shop=beverages with no liquor brand
+DROP    n6986844041    Fujairah        (no name) — no name — can't tell what it is
+DROP    n7047374685    Dubai           Lassi Bar — hand-checked: Lassi (yoghurt drink) bar
+DROP    n7200026468    Dubai           Chandini South Indian — hand-checked: South Indian restaurant
+DROP    n7309250328    Dubai           Enish Nigerian Restaurant & Lounge — hand-checked: Nigerian restaurant
+DROP    n7614457985    Abu Dhabi       (no name) — no name — can't tell what it is
+DROP    n7719767621    Sharjah         Al Kabeer Jewellers — shop=jewelry with no liquor brand
+DROP    n7719767622    Sharjah         Al Kabeer Jewellers — shop=jewelry with no liquor brand
+DROP    n7898925885    Dubai           (no name) — no name — can't tell what it is
+DROP    n7898925985    Dubai           (no name) — no name — can't tell what it is
+DROP    n8108417122    Dubai           Arab Beverages — shop=beverages with no liquor brand
+DROP    n8456454317    Abu Dhabi       ALVARO ON Smoking — hand-checked: Al Baron smoking supplies — smoke shop mis-tagged as alcohol
+DROP    n8564436102    Dubai           PoolHouse OUtdoor Pool Bar — hotel pool bar — daytime, hotel guests only
+DROP    n8651762060    Dubai           (no name) — no name — can't tell what it is
+DROP    n8686446331    Abu Dhabi       مطبخ الغند للمأكولات الشعبية — hand-checked: Emirati food kitchen (no alcohol)
+DROP    n8943814575    Dubai           Tabeer Homes — shop=furniture with no liquor brand
+DROP    n9047304489    Dubai           Cubana Africans Foodstuff Trading — shop=spices with no liquor brand
+DROP    n9547825486    Dubai           (no name) — no name — can't tell what it is
+DROP    w1128092726    Dubai           Yalseah Lounge — hand-checked: Shisha lounge
+DROP    w1139588158    Ras Al Khaimah  (no name) — no name — can't tell what it is
+DROP    w1265736705    Abu Dhabi       Blue Ocean Snack Bar — hand-checked: Snack bar (food)
+DROP    w1284825779    Dubai           (no name) — no name — can't tell what it is
+DROP    w136729385     Ras Al Khaimah  Pool Bar Sunset Bar — hotel pool bar — daytime, hotel guests only
+DROP    w136729386     Ras Al Khaimah  Pool Bar Sunset Bar — hotel pool bar — daytime, hotel guests only
+DROP    w1377417538    Abu Dhabi       (no name) — no name — can't tell what it is
+DROP    w1473588774    Ras Al Khaimah  Highlights — hand-checked: 'Highlights' 9–6 — not a bar
+DROP    w1473750052    Abu Dhabi       (no name) — no name — can't tell what it is
+DROP    w182900207     Dubai           Ocean Blue — hand-checked: Restaurant
+DROP    w337133197     Ras Al Khaimah  (no name) — no name — can't tell what it is
+DROP    w338592095     Ras Al Khaimah  Traditional Cafe — hand-checked: Traditional (Arabic) café
+DROP    w444307402     Ajman           Marina — hand-checked: 'Marina' Ajman — unverifiable pub pin
+DROP    w485724450     Dubai           (no name) — no name — can't tell what it is
+DROP    w599704240     Sharjah         Joe's Bar — Sharjah is a dry emirate — alcohol venues there don't exist
+DROP    w599704245     Sharjah         Dive Bar — Sharjah is a dry emirate — alcohol venues there don't exist
+DROP    w628864498     Dubai           Pool Bar — hotel pool bar — daytime, hotel guests only
+DROP    w759818913     Ras Al Khaimah  (no name) — no name — can't tell what it is
+DROP    w803289556     Abu Dhabi       (no name) — no name — can't tell what it is
+DUP     n11058983705   Dubai           Bridgewater Tavern — same place as n6512253801 (Bridgewater Tavern)
+DUP     n4747907244    Abu Dhabi       Mardi Gras Pub and Lounge — same place as n3716075125 (Mardi Gras)
+DUP     w1182295711    Dubai           Space Club Dubai — same place as n10979218263 (Space Club Dubai)
+DUP     w1182302195    Dubai           SPACE CLUB DUBAI — same place as n10979218263 (Space Club Dubai)
+DUP     w1300169150    Ras Al Khaimah  (no name) — same place as n12043010518 (Liquor store)
+DUP     w336512114     Abu Dhabi       (no name) — same place as n3435510499 (Liquor store)
+DUP     w349977386     Dubai           Warehouse — same place as n3725053798 (Warehouse)
+LIQUOR  n10264658310   Dubai           African Eastern — shop=alcohol
+LIQUOR  n10312658105   Abu Dhabi       Eurostar Cellar — shop=alcohol
+LIQUOR  n10752366105   Abu Dhabi       (no name) — shop=alcohol
+LIQUOR  n10886119654   Abu Dhabi       Spinneys — shop=alcohol
+LIQUOR  n11031794410   Dubai           African + Eastern (JLT 1) — shop=alcohol
+LIQUOR  n1139081536    Dubai           African & Eastern — shop=alcohol
+LIQUOR  n1139081543    Dubai           MMI — shop=alcohol
+LIQUOR  n11672395059   Abu Dhabi       Grey Mackinzie & Partners — shop=alcohol
+LIQUOR  n11868950482   Abu Dhabi       Spinneys Liquor — shop=alcohol
+LIQUOR  n11868950483   Abu Dhabi       Spinneys Liquor — shop=alcohol
+LIQUOR  n11876183895   Abu Dhabi       Spinneys Liquor — shop=alcohol
+LIQUOR  n11901261021   Abu Dhabi       Richmond Cellar — known liquor chain
+LIQUOR  n12043010518   Ras Al Khaimah  (no name) — shop=alcohol
+LIQUOR  n12084955740   Abu Dhabi       Spinneys Liquor — shop=alcohol
+LIQUOR  n12222262001   Fujairah        (no name) — shop=alcohol
+LIQUOR  n12488404985   Abu Dhabi       Spinneys Liquor — shop=alcohol
+LIQUOR  n12598872801   Umm Al Quwain   Lighthouse Liquor Store — shop=alcohol
+LIQUOR  n12789460855   Dubai           African + Eastern Express – Jumeirah Park Pavilion — shop=alcohol
+LIQUOR  n13086174400   Dubai           MMI — shop=alcohol
+LIQUOR  n13465515101   Fujairah        The Sandy Cellar — shop=alcohol
+LIQUOR  n1394625306    Abu Dhabi       Spinneys — shop=alcohol
+LIQUOR  n13995452729   Dubai           Le Clos — shop=wine
+LIQUOR  n14067498126   Dubai           MMI - Meadows Souk — shop=alcohol
+LIQUOR  n1550041200    Abu Dhabi       High Spirits — shop=alcohol
+LIQUOR  n1600848309    Abu Dhabi       High Spirits — shop=alcohol
+LIQUOR  n1814901876    Abu Dhabi       Gray McKenziie — shop=alcohol
+LIQUOR  n2043412850    Dubai           MMI — shop=alcohol
+LIQUOR  n2119044903    Umm Al Quwain   Barracuda — shop=alcohol
+LIQUOR  n2325603635    Ras Al Khaimah  Al Hamra Cellar — shop=alcohol
+LIQUOR  n2363804298    Abu Dhabi       High Spirits — shop=alcohol
+LIQUOR  n2381989050    Abu Dhabi       African & Eastern — shop=alcohol
+LIQUOR  n2381996222    Abu Dhabi       High Spirit — shop=alcohol
+LIQUOR  n2631006552    Dubai           MMI — shop=alcohol
+LIQUOR  n2631016717    Dubai           MMI — shop=alcohol
+LIQUOR  n2935339422    Fujairah        (no name) — shop=alcohol
+LIQUOR  n3177646838    Abu Dhabi       Spinneys — shop=alcohol
+LIQUOR  n3178343265    Dubai           MMI Festival City — hand-checked: Tagged as a mall
+LIQUOR  n3215795611    Abu Dhabi       Liquor Store — shop=alcohol
+LIQUOR  n3281993153    Ras Al Khaimah  Alcoholic Beverages — shop=alcohol
+LIQUOR  n3435510499    Abu Dhabi       (no name) — shop=alcohol
+LIQUOR  n3988578322    Abu Dhabi       Cheers — shop=alcohol
+LIQUOR  n4003649290    Abu Dhabi       High Spirits — shop=alcohol
+LIQUOR  n4144840490    Dubai           African +Eastern — shop=alcohol
+LIQUOR  n4168509625    Abu Dhabi       Cheers Intercontinental Shop — shop=alcohol
+LIQUOR  n4233011589    Dubai           Barracuda Wine Shop — shop=alcohol
+LIQUOR  n4269921596    Abu Dhabi       Spinneys — shop=alcohol
+LIQUOR  n4415850489    Abu Dhabi       (no name) — shop=alcohol
+LIQUOR  n4420914189    Ras Al Khaimah  (no name) — shop=wine
+LIQUOR  n4454741193    Abu Dhabi       Gray Mackenzie & Partners — shop=alcohol
+LIQUOR  n4510693106    Abu Dhabi       African + Eastern — hand-checked: Liquor store tagged as 'beverages'
+LIQUOR  n4511261890    Abu Dhabi       Eurostar — shop=wine
+LIQUOR  n4523487595    Abu Dhabi       Spinneys — shop=alcohol
+LIQUOR  n4594267373    Abu Dhabi       Peninsula — shop=alcohol
+LIQUOR  n4595953191    Abu Dhabi       African and esteem store mafraq — shop=alcohol
+LIQUOR  n4622087994    Dubai           African + Eastern — hand-checked: Liquor store mis-tagged as a bar
+LIQUOR  n4725334620    Dubai           mmi — shop=alcohol
+LIQUOR  n4927353857    Dubai           African+Eastern — shop=alcohol
+LIQUOR  n5210853224    Ajman           Alco Market — shop=wine
+LIQUOR  n5210853225    Ajman           Alco Market — shop=wine
+LIQUOR  n5215775422    Ajman           (no name) — shop=alcohol
+LIQUOR  n5257583123    Abu Dhabi       Eurostar Cellar (ICAD Gate 3) — hand-checked: Liquor store mis-tagged as a bar
+LIQUOR  n5257594622    Abu Dhabi       African + Eastern — hand-checked: Liquor store mis-tagged as a bar
+LIQUOR  n5300594333    Dubai           al Quz shop — shop=wine
+LIQUOR  n5489703322    Abu Dhabi       Spinneys — shop=alcohol
+LIQUOR  n5609361680    Abu Dhabi       Windmill Cellar Ghantoot — shop=alcohol
+LIQUOR  n5640759722    Abu Dhabi       A&F — shop=alcohol
+LIQUOR  n5640759821    Abu Dhabi       GMP — shop=alcohol
+LIQUOR  n5831038939    Dubai           Le Clos - Finest Wines & Luxury Spirits — shop=wine
+LIQUOR  n5906360188    Ras Al Khaimah  Spinneys — shop=alcohol
+LIQUOR  n6433789770    Abu Dhabi       Eurostar Cellar — shop=alcohol
+LIQUOR  n6512256296    Dubai           African & Eastern — shop=wine
+LIQUOR  n6562292092    Ras Al Khaimah  Premium Liquor — hand-checked: Liquor store mis-tagged as a bar
+LIQUOR  n6909264085    Fujairah        The cellars — shop=alcohol
+LIQUOR  n6960646786    Dubai           (no name) — shop=alcohol
+LIQUOR  n7084017885    Dubai           MMI — shop=alcohol
+LIQUOR  n7357942786    Dubai           African & Eastern — shop=alcohol
+LIQUOR  n7398029518    Abu Dhabi       High Spirits — shop=alcohol
+LIQUOR  n7598031614    Abu Dhabi       Spinneys — shop=alcohol
+LIQUOR  n7608953147    Abu Dhabi       Spinneys — shop=alcohol
+LIQUOR  n7608975116    Abu Dhabi       Spinneys — shop=alcohol
+LIQUOR  n7609021476    Abu Dhabi       Spinneys — shop=alcohol
+LIQUOR  n7835230085    Abu Dhabi       Cheers Mussafah — shop=alcohol
+LIQUOR  n8700208293    Abu Dhabi       Windmill Liquor Shop — shop=wine
+LIQUOR  n8700302867    Abu Dhabi       High Spirits Liquor Store — shop=wine
+LIQUOR  n8745756132    Ras Al Khaimah  Richmond Trading Co. LLC RAK — shop=alcohol
+LIQUOR  n8745758320    Ras Al Khaimah  Super Cellar — shop=alcohol
+LIQUOR  n8745761418    Ras Al Khaimah  The Cellars RAK — shop=alcohol
+LIQUOR  n8745831017    Ras Al Khaimah  JMK Cellars — shop=alcohol
+LIQUOR  n9739426243    Dubai           African + Eastern — shop=alcohol
+LIQUOR  w1084469215    Umm Al Quwain   Pearl hotel liquor store — shop=alcohol
+LIQUOR  w1533998211    Ajman           Oscars Grand Cellar — shop=alcohol
+LIQUOR  w176735166     Fujairah        (no name) — shop=alcohol
+LIQUOR  w338591863     Ras Al Khaimah  Centurion International — shop=alcohol
+LIQUOR  w456735799     Ajman           Unisat — shop=alcohol
+LIQUOR  w845234854     Ajman           Unisat Ajman — shop=alcohol
