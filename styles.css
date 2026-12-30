@@ -619,3 +619,12 @@ body.mini .mm-speed.over { color: #ff4a4a; }
 /* landscape: the bottom-right stack (re-center, speed, limit) slides when something appears */
 body.mini .g-recenter, body.mini .mm-speed, body.mini .mm-limit { transition: bottom .25s cubic-bezier(.32, .72, 0, 1); }
 body.mini .g-recenter { right: calc(max(8px, env(safe-area-inset-right)) + 16px); }
+
+/* ================= Sheets fit the visible screen ================= */
+/* dvh = the screen you can actually see (Safari's toolbar excluded); vh stays as the fallback */
+.sheet { height: 94vh; height: calc(100dvh - env(safe-area-inset-top) - 16px); }
+#settingsSheet { height: 92vh; height: calc(100dvh - env(safe-area-inset-top) - 24px); }
+.sheet.small { height: auto; max-height: 94vh; max-height: calc(100dvh - env(safe-area-inset-top) - 16px); }
+/* at half height the lower part of the sheet is off-screen: --off pads the list so its end is reachable */
+.sheet-scroll { padding-bottom: calc(var(--off, 0px) + env(safe-area-inset-bottom) + 24px); }
+.group li.more { display: flex; justify-content: center; align-items: center; min-height: 50px; color: var(--blue); font-weight: 600; }

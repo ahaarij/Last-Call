@@ -300,7 +300,7 @@
     const p = S.pos;
     if (!p) { render.all(); return; }
     const places = [...S.places[S.mode].values()];
-    const pre = places.map((pl) => [approx(p, pl), pl]).sort((a, b) => a[0] - b[0]).slice(0, 15);
+    const pre = places.map((pl) => [approx(p, pl), pl]).sort((a, b) => a[0] - b[0]).slice(0, Math.max(15, S.listMax || 0));   // the list can ask for more
     S.ranked = pre.map(([, pl]) => ({ place: pl, ...vincenty(p.lat, p.lon, pl.lat, pl.lon) }))
                   .sort((a, b) => a.dist - b.dist);
     let t = null;
@@ -613,7 +613,8 @@
     },
     list() {
       const h = trueHeading();
-      const items = S.ranked.slice(0, 12);
+      const shown = S.listMax || 25;
+      const items = S.ranked.slice(0, shown);
       if (S.target && !items.some((r) => r.place.id === S.target.place.id)) items.unshift(S.target);
       if (!items.length) { setHTML(el.list, '<li class="empty">Nothing found yet.</li>'); return; }
       el.list.innerHTML = '';
@@ -639,6 +640,14 @@
           S.pinned = (S.ranked[0] && S.ranked[0].place.id === r.place.id) ? null : r.place.id;
           nearby.set(null); recompute();
         };
+        el.list.appendChild(li);
+      }
+      const left = S.places[S.mode].size - shown;
+      if (left > 0) {
+        const li = document.createElement('li');
+        li.className = 'more'; li.setAttribute('role', 'button'); li.tabIndex = 0;
+        li.textContent = `Show ${Math.min(25, left)} More  ·  ${left} left`;
+        li.onclick = () => { S.listMax = shown + 25; recompute(); render.list(); };
         el.list.appendChild(li);
       }
     },
@@ -680,6 +689,8 @@
       root.setAttribute('aria-hidden', 'false');
       scrim.hidden = false;
       root.style.transform = `translateY(${detentY(state)}px)`;
+      // at half height the sheet's lower part is below the screen: pad the list by that much so its end can be scrolled to
+      root.style.setProperty('--off', `${Math.round(detentY(state))}px`);
     }
     let y0 = 0, base = 0, last = 0, lastT = 0, vel = 0, active = false;
     const begin = (y) => { active = true; y0 = last = y; lastT = performance.now(); vel = 0; base = detentY(api.state); root.classList.add('dragging'); };
@@ -708,8 +719,14 @@
     top.addEventListener('pointercancel', (e) => end(e.clientY));
     // pulling down from the top of the content also drags the sheet
     let ty0 = null;
-    scroll.addEventListener('touchstart', (e) => { ty0 = scroll.scrollTop <= 0 && !e.target.closest('.pick') ? e.touches[0].clientY : null; }, { passive: true });
+    let up0 = null;
+    scroll.addEventListener('touchstart', (e) => {
+      ty0 = scroll.scrollTop <= 0 && !e.target.closest('.pick') ? e.touches[0].clientY : null;
+      up0 = api.state === 'medium' && !e.target.closest('.pick') ? e.touches[0].clientY : null;
+    }, { passive: true });
     scroll.addEventListener('touchmove', (e) => {
+      // swiping the list up at half height opens the sheet fully first (like Apple Maps)
+      if (up0 != null && up0 - e.touches[0].clientY > 12) { up0 = null; ty0 = null; e.preventDefault(); set('large'); return; }
       if (ty0 == null) return;
       const y = e.touches[0].clientY;
       if (!active && y - ty0 > 8) begin(ty0);
@@ -2434,7 +2451,7 @@
     setInterval(motionChip, 1500);
     setTimeout(motionChip, 2500);
     bindSegmented();
-    el.listBtn.addEventListener('click', () => nearby.set('medium'));
+    el.listBtn.addEventListener('click', () => { S.listMax = 25; recompute(); nearby.set('medium'); });
     bindMenu();
     el.gVoice.setAttribute('aria-pressed', String(voice.on));
     el.gVoice.addEventListener('click', () => {
