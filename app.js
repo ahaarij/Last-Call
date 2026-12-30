@@ -1060,7 +1060,7 @@
 
       // gestures → stop following until Re-center. The follow camera moves the map every frame, which would
       // cancel a gesture as it starts, so pause it as soon as a finger lands and leave follow once it moves.
-      const exitFollow = () => { if (G.follow) { G.follow = false; G.blend = null; el.gRecenter.hidden = false; } };
+      const exitFollow = () => { if (G.follow) { G.follow = false; G.blend = null; el.gRecenter.hidden = false; obstAt = 0; if (G.mini) miniStack(); } };
       ['dragstart', 'zoomstart', 'rotatestart', 'pitchstart'].forEach((ev) => map.on(ev, (e) => { if (e.originalEvent) exitFollow(); }));
       const cc = map.getCanvasContainer();
       let t0 = null;
@@ -1121,6 +1121,8 @@
     function setMini(on) {
       if (G.mini === on) return;
       G.mini = on;
+      obstAt = 0;
+      if (!on) for (const n of [el.gRecenter, el.mmSpeed, el.mmLimit]) n.style.bottom = '';   // portrait layout from CSS again
       applyMini();
     }
 
@@ -1136,6 +1138,8 @@
       G.blend = { t0: performance.now(), from: { lon: c.lng, lat: c.lat, zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch(), top: map.getPadding().top || 0 } };
       G.follow = true;
       el.gRecenter.hidden = true;
+      obstAt = 0;
+      if (G.mini) miniStack();
     }
 
     // ----- dropped pin -----
@@ -1763,10 +1767,12 @@
       const W = innerWidth, H = innerHeight;
       const box = G.mini ? miniBox() : null;
       const me0 = map.project([G.lon, G.lat]);
-      if (G.mini) { // north marker riding the minimap's rim
-        const [nx, ny] = edgeAt(me0.x, me0.y, -map.getBearing(), box.L, box.R, box.T, box.B);
-        el.mmNorth.style.transform = `translate(${nx.toFixed(1)}px, ${ny.toFixed(1)}px)`;
+      let north = null;
+      if (G.mini) { // north marker riding the minimap's rim, sliding past anything on screen
         if (t - (G.mmAt || 0) > 200) { G.mmAt = t; miniHud(tgt, p); }
+        const [nx, ny] = onRim(...edgeAt(me0.x, me0.y, -map.getBearing(), box.L, box.R, box.T, box.B), 15, box, 'n');
+        north = { left: nx - 15, right: nx + 15, top: ny - 15, bottom: ny + 15 };
+        el.mmNorth.style.transform = `translate(${nx.toFixed(1)}px, ${ny.toFixed(1)}px)`;
       }
 
       // waypoint off-screen → pink arrow on the screen edge pointing the way
@@ -1781,7 +1787,8 @@
         const onScreen = !facingAway && sp.x > L && sp.x < R && sp.y > T && sp.y < B;
         if (onScreen) { el.gEdge.style.display = 'none'; }
         else {
-          const [ex, ey] = edgeAt(me.x, me.y, a, L, R, T, B);
+          const r = G.mini ? 17 : 30;   // portrait: the arrow plus its distance label
+          const [ex, ey] = onRim(...edgeAt(me.x, me.y, a, L, R, T, B), r, { L, R, T, B }, 'e', north);
           el.gEdge.style.display = 'block';
           el.gEdge.style.transform = `translate(${ex.toFixed(1)}px, ${ey.toFixed(1)}px)`;
           el.gEdge.firstElementChild.style.transform = `rotate(${a.toFixed(1)}deg)`;
@@ -1802,6 +1809,65 @@
       if (!isFinite(s)) s = 0;
       return [ox + dx * s, oy + dy * s];
     }
+    // ----- keep the moving rim markers (N, waypoint arrow) clear of the HUD -----
+    let obst = [], obstAt = 0;
+    function obstacles() {
+      const now = performance.now();
+      if (now - obstAt < 200) return obst;
+      obstAt = now;
+      const list = G.mini
+        ? [el.mmTurn, el.mmLanes, el.mmDest, el.mmSpeed, el.mmLimit, el.gVoice, el.gRecenter]
+        : [el.gTag, el.gName, el.gDist, el.gTurn, el.gLanes, el.gThen, el.gSpeed, el.gLimit, el.gVoice, el.gRecenter, document.querySelector('.g-trip')];
+      obst = [];
+      for (const n of list) {
+        if (!n || n.hidden) continue;
+        const r = n.getBoundingClientRect();
+        if (r.width && r.height) obst.push(r);
+      }
+      return obst;
+    }
+    // position on the rim ↔ distance travelled clockwise from the top-left corner
+    function rimS(x, y, b) {
+      const w = b.R - b.L, h = b.B - b.T;
+      if (Math.abs(y - b.T) < 0.5) return x - b.L;
+      if (Math.abs(x - b.R) < 0.5) return w + (y - b.T);
+      if (Math.abs(y - b.B) < 0.5) return w + h + (b.R - x);
+      return 2 * w + h + (b.B - y);
+    }
+    function rimXY(sv, b) {
+      const w = b.R - b.L, h = b.B - b.T, P = 2 * (w + h);
+      sv = ((sv % P) + P) % P;
+      if (sv < w) return [b.L + sv, b.T];
+      if (sv < w + h) return [b.R, b.T + sv - w];
+      if (sv < 2 * w + h) return [b.R - (sv - w - h), b.B];
+      return [b.L, b.B - (sv - 2 * w - h)];
+    }
+    const hits = (x, y, r, o) => x + r > o.left - 4 && x - r < o.right + 4 && y + r > o.top - 4 && y - r < o.bottom + 4;
+    const rimSide = {};
+    function onRim(x, y, r, b, key, extra) {
+      const obs = extra ? [...obstacles(), extra] : obstacles();
+      const free = (px, py) => !obs.some((o) => hits(px, py, r, o));
+      if (free(x, y)) { rimSide[key] = 0; return [x, y]; }
+      const s0 = rimS(x, y, b), P = 2 * ((b.R - b.L) + (b.B - b.T));
+      const pref = rimSide[key] || 1;
+      for (let d = 4; d < P / 2; d += 4) {
+        for (const dir of [pref, -pref]) {          // keep to the side it was already on, so it doesn't flip back and forth
+          const [px, py] = rimXY(s0 + dir * d, b);
+          if (free(px, py)) { rimSide[key] = dir; return [px, py]; }
+        }
+      }
+      return [x, y];
+    }
+    // landscape, bottom-right corner: re-center, speed and speed limit stack up; whatever is hidden leaves no gap
+    function miniStack() {
+      let b = 14;
+      for (const [n, h] of [[el.gRecenter, 32], [el.mmSpeed, 24], [el.mmLimit, 38]]) {
+        if (n.hidden) continue;
+        n.style.bottom = `calc(max(8px, env(safe-area-inset-bottom)) + ${b}px)`;
+        b += h + 10;
+      }
+    }
+
     let boxCache = null;
     function miniBox() {
       const W = innerWidth, H = innerHeight;
@@ -1836,6 +1902,7 @@
       el.mmLimit.hidden = !lim;
       if (lim) setText(el.mmLimit, String(lim));
       el.mmSpeed.classList.toggle('over', !!lim && kmh > lim + 5);
+      miniStack();
     }
 
     if (new URLSearchParams(location.search).has('debug')) {
