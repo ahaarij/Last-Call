@@ -946,7 +946,7 @@
       lastPulse: 0, placesKey: '', progress: null,
       src: 'osrm', routeWall: 0, traffic: [], limits: [], limit: null,
     };
-    const freshNav = () => ({ fixAt: 0, fixPerf: 0, alongFix: 0, along: null, idx: 0, onRoute: null, offSince: null, speed: 0, hdg: G.nav ? G.nav.hdg : null });
+    const freshNav = () => ({ fixAt: 0, fixPerf: 0, alongFix: 0, along: null, idx: 0, onRoute: null, offSince: null, wrongSince: null, wrongWay: false, speed: 0, hdg: G.nav ? G.nav.hdg : null });
     G.nav = freshNav();
 
     const roadW = (scale) => ['interpolate', ['exponential', 1.5], ['zoom'],
@@ -1171,10 +1171,11 @@
     function clearPin() { if (pinMarker) { pinMarker.remove(); pinMarker = null; } }
 
     // ----- route geometry helpers -----
-    function nearestOnRoute(p, coords, from = 0, to = coords.length - 1) {
+    function nearestOnRoute(p, coords, from = 0, to = coords.length - 1, course = null) {
       const kx = 111320 * Math.cos(p.lat * RAD), ky = 110540;
       let best = Infinity, idx = from, bu = 0;
       for (let i = from; i < to; i++) {
+        if (course != null && Math.abs(shortest(flatBearing(coords[i], coords[i + 1]) - course)) > 90) continue;
         const ax = (coords[i][0] - p.lon) * kx, ay = (coords[i][1] - p.lat) * ky;
         const bx = (coords[i + 1][0] - p.lon) * kx, by = (coords[i + 1][1] - p.lat) * ky;
         const dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy;
@@ -1484,7 +1485,9 @@
       if (prof === 'car' && TRAF.allowed(rerouting && !refresh)) r = await TRAF.route(p, t);
       if (refresh && !r) { G.fetching = false; G.routeWall = Date.now(); return; }   // no traffic update now: keep the route you have
       const ll = `${p.lon.toFixed(6)},${p.lat.toFixed(6)};${t.place.lon},${t.place.lat}`;
-      const q = '?overview=full&geometries=geojson&steps=true&annotations=duration';
+      let q = '?overview=full&geometries=geojson&steps=true&annotations=duration';
+      // moving: tell the router which way you're facing, so the route starts on your carriageway, not the opposite one
+      if (prof === 'car' && (p.speed || 0) > 4 && p.course != null && !isNaN(p.course)) q += `&bearings=${Math.round(norm360(p.course)) % 360},60;`;
       const urls = [`https://routing.openstreetmap.de/routed-${prof}/route/v1/driving/${ll}${q}`];
       if (prof === 'car') urls.push(`https://router.project-osrm.org/route/v1/driving/${ll}${q}`);
       for (const u of r ? [] : urls) {
@@ -1533,6 +1536,33 @@
       let m = nearestOnRoute(p, R, Math.max(0, N.idx - 3), Math.min(R.length - 1, N.idx + 400)); // near where you were
       if (m.dist > 30) { const f = nearestOnRoute(p, R); if (f.dist < m.dist - 10) m = f; }
       const tol = clamp((p.acc || 10) * 1.5, 25, 60);
+      // direction check: GPS position can be 20 m off, but its direction of travel is good once you're moving.
+      // Driving against the route (the other carriageway of a divided road, a ramp the wrong way) is off route
+      // even when the line is close enough to look like a match.
+      // smoothed over the last few fixes: some phones only give a direction worked out from two noisy positions
+      let course = null;
+      if (p.course != null && !isNaN(p.course) && N.speed > 5 && travelProfile(S.target) === 'car') {
+        const k = N.cN ? 0.45 : 1;
+        N.cx = (N.cx || 0) * (1 - k) + Math.sin(p.course * RAD) * k; N.cy = (N.cy || 0) * (1 - k) + Math.cos(p.course * RAD) * k;
+        N.cN = (N.cN || 0) + 1;
+        if (N.cN >= 3 && Math.hypot(N.cx, N.cy) > 0.6) course = norm360(Math.atan2(N.cx, N.cy) * DEG);  // steady enough to trust
+      } else { N.cx = N.cy = 0; N.cN = 0; }
+      let wrongWay = false;
+      if (course != null && m.dist <= tol) {
+        const along = (mm) => Math.abs(shortest(bearingAt(alongOf(mm)) - course));
+        if (along(m) > 120) {
+          // a route that doubles back on itself (a U-turn) has both directions here: look for the matching side
+          const alt = nearestOnRoute(p, R, 0, R.length - 1, course);
+          if (alt.dist <= tol && along(alt) <= 120) m = alt;
+          else wrongWay = true;
+        }
+      }
+      if (wrongWay) {
+        N.wrongSince = N.wrongSince || now;
+        if (now - N.wrongSince > 2000) { N.onRoute = false; N.offSince = N.offSince || N.wrongSince; N.wrongWay = true; }
+        return;                                                    // a couple of seconds' grace: GPS course can flip briefly
+      }
+      N.wrongSince = null; N.wrongWay = false;
       if (m.dist <= tol) {
         let a = alongOf(m);
         if (N.along != null && a < N.along && N.along - a < 20) a = N.along; // GPS wobbling backwards: hold still
@@ -1573,7 +1603,7 @@
       const ahead = fresh ? G.traffic.filter((x) => x.b > along) : [];
       const delayMin = Math.round(ahead.reduce((n, x) => n + (x.delay || 0), 0) / 60);
       const status = N.onRoute === false
-        ? (G.fetching ? 'OFF ROUTE · REROUTING…' : 'OFF ROUTE')
+        ? `${N.wrongWay ? 'WRONG DIRECTION' : 'OFF ROUTE'}${G.fetching ? ' · REROUTING…' : ''}`
         : `${mins} MIN  ·  ${delayMin >= 1 ? `<span class="tr">+${delayMin} TRAFFIC</span>  ·  ` : ''}${fmtDist(remain).join(' ').toUpperCase()}  ·  ARRIVE ${eta.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
       setHTML(el.gStatus, status);
       if (ready) map.getSource('traffic').setData({ type: 'FeatureCollection', features: ahead.filter((x) => x.mag > 0 || x.cat === 'ROAD_CLOSURE').map((x) => ({
@@ -1746,7 +1776,8 @@
           const moving = kmh > 8;
           zt = moving ? clamp(17.4 - 0.6 * Math.log2(Math.max(kmh, 20) / 20), 15.7, 17.4) : 17.2;
           if (moving && G.nextTurnIn != null && G.nextTurnIn < 250) zt += 0.4;
-          pitch = moving ? 30 : 15; top = innerHeight * 0.3;
+          // tilted forward like a driver's eye line, you low on screen so most of it shows the road ahead
+          pitch = moving ? 50 : 40; top = innerHeight * (moving ? 0.46 : 0.36);
         } else if (onRoute && kmh > 8) {
           // like a car nav app: zoom out with speed, in for the next turn, you low on screen looking ahead
           zt = clamp(17.3 - 0.75 * Math.log2(Math.max(kmh, 20) / 20), 15, 17.3);
@@ -1924,7 +1955,7 @@
 
     if (new URLSearchParams(location.search).has('debug')) {
       window.__map = () => map;
-      window.__nav = () => ({ mini: G.mini, tiles: map && map.areTilesLoaded(), center: map && map.getCenter(), pitch: map && map.getPitch(), lat: G.lat, lon: G.lon, along: G.nav.along, onRoute: G.nav.onRoute, hdg: G.nav.hdg, speed: G.nav.speed,
+      window.__nav = () => ({ mini: G.mini, tiles: map && map.areTilesLoaded(), center: map && map.getCenter(), pitch: map && map.getPitch(), lat: G.lat, lon: G.lon, along: G.nav.along, onRoute: G.nav.onRoute, wrongWay: G.nav.wrongWay, hdg: G.nav.hdg, speed: G.nav.speed,
                               zoom: map && map.getZoom(), routePts: G.route && G.route.length, routeId: G.routeId, route: G.route, src: G.src, limit: G.limit, traffic: G.traffic.length });
     }
     const pickerStyle = () => {

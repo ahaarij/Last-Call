@@ -20,6 +20,11 @@ current location) or by long-pressing the map. Homes are stored only on the devi
   turns), lane arrows where some lanes are wrong for the turn, exit numbers and road signs, English road names
   (learned from the map labels and remembered for offline use), speedometer, ETA from per-road speeds.
 - **Rerouting:** off the route for 3 s → new route (at most every 6 s). The destination stays fixed while you drive.
+- **Wrong direction:** GPS can't tell which lane you're in (it's off by 3–30 m), but once you're moving its direction of
+  travel is reliable. If you're driving against the route — the other carriageway of a divided road, a ramp the wrong
+  way — for ~2 s (direction smoothed over a few fixes), it says WRONG DIRECTION and reroutes, even when the route line is
+  close enough to look like a match. A route that doubles back (U-turn) matches the side going your way. Reroutes tell
+  the router which way you're facing, so the new route starts on your side of the road.
 - **Limits:** routes come from the free OSRM servers: no live traffic, no speed limits, no police or hazard reports.
   Real-time traffic needs a paid or key-based API (e.g. TomTom, Mapbox, HERE).
 
@@ -59,7 +64,7 @@ Address search uses Photon as you type; when Photon is down, tapping Search uses
 
 ## Landscape = minimap
 Turn the phone on its side (e.g. in a car mount) and any view becomes a full-screen, game-style minimap: flat heading-up
-map at street level, no labels, route line (with traffic), waypoint marker (pinned to the rim when it's off the map),
+map at street level, tilted forward (you low on screen, the road ahead filling it), no labels, route line (with traffic), waypoint marker (pinned to the rim when it's off the map),
 a north marker riding the rim, next turn with lane arrows, destination with distance/time, speed and speed limit. The screen stays on. Turning back restores the view you were in.
 
 ## Offline
