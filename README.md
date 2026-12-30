@@ -23,6 +23,16 @@ current location) or by long-pressing the map. Homes are stored only on the devi
 - **Limits:** routes come from the free OSRM servers: no live traffic, no speed limits, no police or hazard reports.
   Real-time traffic needs a paid or key-based API (e.g. TomTom, Mapbox, HERE).
 
+## Homes
+••• → Homes. Search your building, community or street (Photon / OpenStreetMap, results near you first; you can also
+paste coordinates or a Google/Apple Maps link), then drag the small map so the pin sits on your door, name it, Save.
+"Use My Current Location" opens the same screen at your position. ⓘ on a home edits, moves or deletes it.
+
+## Compass access (iPhone)
+iOS asks for Motion & Orientation access and a Home Screen app forgets it when closed. The app remembers you allowed it
+and asks again on your first tap after each launch (no dialog when iOS still holds the grant). Until the compass is
+live, a "Compass is off · Turn On" chip shows on every view.
+
 ## Landscape = minimap
 Turn the phone on its side (e.g. in a car mount) and any view becomes a full-screen, game-style minimap: flat heading-up
 map, no labels, route line, waypoint marker (pinned to the rim when it's off the map), a north marker riding the rim,

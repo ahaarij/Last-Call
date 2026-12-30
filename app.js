@@ -72,8 +72,12 @@
     gTurn: $('gTurn'), gTurnIcon: $('gTurnIcon'), gTurnDist: $('gTurnDist'), gTurnRoad: $('gTurnRoad'),
     gTurnSign: $('gTurnSign'), gLanes: $('gLanes'), gThen: $('gThen'), gThenIcon: $('gThenIcon'),
     gSpeed: $('gSpeed'), gSpeedNum: $('gSpeedNum'), gVoice: $('gVoice'), menuOffline: $('menuOffline'), menuOfflineSub: $('menuOfflineSub'),
-    toast: $('toast'), homeList: $('homeList'), homeName: $('homeName'), homeSearch: $('homeSearch'),
-    homeResults: $('homeResults'), homeHere: $('homeHere'),
+    toast: $('toast'), motionChip: $('motionChip'), motionText: $('motionText'), motionBtn: $('motionBtn'), homeList: $('homeList'), homeName: $('homeName'), homeSearch: $('homeSearch'),
+    homeResults: $('homeResults'), homeHere: $('homeHere'), homeHereMeta: $('homeHereMeta'), homeClear: $('homeClear'), homeCancel: $('homeCancel'),
+    homesBack: $('homesBack'), homesBackSpacer: $('homesBackSpacer'), homeSave: $('homeSave'), homesClose: $('homesClose'), homesScroll: $('homesScroll'),
+    homeBrowse: $('homeBrowse'), homeFind: $('homeFind'), homeEdit: $('homeEdit'), homesEmpty: $('homesEmpty'), pickMap: $('pickMap'),
+    nameChips: $('nameChips'), editAddr: $('editAddr'), editMeta: $('editMeta'), homeDeleteWrap: $('homeDeleteWrap'), homeDelete: $('homeDelete'),
+    settingsTitle: $('settingsTitle'),
     pinSheet: $('pinSheet'), pinScrim: $('pinScrim'), pinMeta: $('pinMeta'), pinGo: $('pinGo'),
     pinHomeForm: $('pinHomeForm'), pinHomeName: $('pinHomeName'),
   };
@@ -506,7 +510,7 @@
   }
   const setText = (node, text) => { if (node.textContent !== text) node.textContent = text; };
   const setHTML = (node, html) => { if (node.innerHTML !== html) node.innerHTML = html; };
-  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const isHere = (t, p) => t && p && t.dist <= Math.max(15, p.acc);
 
   const render = {
@@ -596,9 +600,7 @@
       if (S.mode === 'home' && S.pos && !S.target) {
         html = 'No home saved yet. <button type="button" id="addHomeBtn">Add a Home</button>';
       } else if (S.pos && h == null && S.started) {
-        html = (isIOS && needsMotionPermission())
-          ? 'The compass is off. <button type="button" id="enableCmp">Turn On Compass</button>'
-          : 'No compass on this device. North is up.';
+        html = needsMotionPermission() ? '' : 'No compass on this device. North is up.';
       } else if (h != null && S.compassAcc != null && (S.compassAcc < 0 || S.compassAcc > 25)) {
         html = 'Compass accuracy is low. Move your phone in a figure-8 to calibrate.';
       }
@@ -607,7 +609,7 @@
       const b = document.getElementById('enableCmp');
       if (b) b.onclick = requestMotion;
       const ah = document.getElementById('addHomeBtn');
-      if (ah) ah.onclick = () => { settings.set('large'); setTimeout(() => el.homeSearch.focus(), 350); };
+      if (ah) ah.onclick = () => { homesPage('browse'); settings.set('large'); setTimeout(() => el.homeSearch.focus(), 350); };
     },
     list() {
       const h = trueHeading();
@@ -697,7 +699,7 @@
       opts.sort((a, b) => Math.abs(a[1] - projected) - Math.abs(b[1] - projected));
       set(opts[0][0]);
     };
-    top.addEventListener('pointerdown', (e) => { if (e.target.closest('.close')) return; top.setPointerCapture(e.pointerId); begin(e.clientY); });
+    top.addEventListener('pointerdown', (e) => { if (e.target.closest('.close, .head-btn, .search-bar')) return; top.setPointerCapture(e.pointerId); begin(e.clientY); });
     top.addEventListener('pointermove', (e) => move(e.clientY));
     top.addEventListener('pointerup', (e) => {
       const moved = Math.abs(e.clientY - y0) > 6; end(e.clientY);
@@ -706,7 +708,7 @@
     top.addEventListener('pointercancel', (e) => end(e.clientY));
     // pulling down from the top of the content also drags the sheet
     let ty0 = null;
-    scroll.addEventListener('touchstart', (e) => { ty0 = scroll.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
+    scroll.addEventListener('touchstart', (e) => { ty0 = scroll.scrollTop <= 0 && !e.target.closest('.pick') ? e.touches[0].clientY : null; }, { passive: true });
     scroll.addEventListener('touchmove', (e) => {
       if (ty0 == null) return;
       const y = e.touches[0].clientY;
@@ -720,7 +722,7 @@
     return api;
   }
   const nearby = makeSheet(el.sheet, el.backdrop, () => render.list());
-  const settings = makeSheet(el.settingsSheet, el.settingsScrim, () => renderHomes());
+  const settings = makeSheet(el.settingsSheet, el.settingsScrim, () => renderHomes(), () => homesPage('browse'));
   const pinSheet = makeSheet(el.pinSheet, el.pinScrim, null, () => game.clearPin());
 
   // ---------- views ----------
@@ -1690,7 +1692,12 @@
       window.__nav = () => ({ mini: G.mini, tiles: map && map.areTilesLoaded(), center: map && map.getCenter(), pitch: map && map.getPitch(), lat: G.lat, lon: G.lon, along: G.nav.along, onRoute: G.nav.onRoute, hdg: G.nav.hdg, speed: G.nav.speed,
                               zoom: map && map.getZoom(), routePts: G.route && G.route.length, routeId: G.routeId, route: G.route });
     }
-    return { show, sync, frame, recenter, clearPin, setMini, resize: () => { boxCache = null; if (map) map.resize(); } };
+    const pickerStyle = () => {
+      const st = JSON.parse(JSON.stringify(STYLE));
+      st.layers = st.layers.filter((l) => l.id !== 'buildings');   // flat map: easier to see your door
+      return st;
+    };
+    return { show, sync, frame, recenter, clearPin, setMini, loadLib, pickerStyle, resize: () => { boxCache = null; if (map) map.resize(); } };
   })();
 
   // ---------- homes, dropped pin, toast ----------
@@ -1714,20 +1721,63 @@
   }
 
   const HOUSE = '<svg class="home-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 10v9.5h4.5V15h3v4.5H18V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ICON = {
+    house: '<svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M6 10v9.5h4.5V15h3v4.5H18V10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    building: '<svg viewBox="0 0 24 24"><path d="M6 21V4h9v17M15 9h4v12M3 21h18M9 8h3M9 12h3M9 16h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    street: '<svg viewBox="0 0 24 24"><path d="M8 3 5 21M16 3l3 18M12 4v3M12 11v3M12 18v2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    area: '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></svg>',
+    coords: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    here: '<svg viewBox="0 0 24 24"><path d="M20 4 4 11l7 2 2 7z" fill="currentColor"/></svg>',
+    info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.3" fill="currentColor"/></svg>',
+  };
+  const noArabic = (t) => (t && !/[\u0590-\u08ff]/.test(t) ? t : '');
+  const distTo = (lat, lon) => (S.pos ? fmtDist(vincenty(S.pos.lat, S.pos.lon, lat, lon).dist).join(' ') : '');
+
+  function saveHomes(list) { localStorage.setItem(LS('mine:home'), JSON.stringify(list)); }
+  function addHome(name, lat, lon, addr) {
+    const p = { id: 'h' + Date.now(), lat: +(+lat).toFixed(6), lon: +(+lon).toFixed(6), name: (name || 'Home').trim() || 'Home', addr: addr || '', hours: '', src: 'mine' };
+    const list = mine('home'); list.push(p);
+    saveHomes(list);
+    addPlace('home', p);
+    renderHomes();
+    recompute();
+    toast(`Saved “${p.name}”`);
+    return p;
+  }
+  function updateHome(id, patch) {
+    const list = mine('home').map((h) => (h.id === id ? { ...h, ...patch, lat: +(+patch.lat).toFixed(6), lon: +(+patch.lon).toFixed(6) } : h));
+    saveHomes(list);
+    const h = list.find((x) => x.id === id);
+    if (h) S.places.home.set(id, h);
+    renderHomes();
+    recompute();
+    toast(`Saved “${h ? h.name : 'Home'}”`);
+  }
+  // "Home", then "Home 2", "Home 3"… so new homes are told apart
+  function nextHomeName() {
+    const names = new Set(mine('home').map((h) => h.name));
+    if (!names.has('Home')) return 'Home';
+    for (let i = 2; ; i++) if (!names.has(`Home ${i}`)) return `Home ${i}`;
+  }
+
   function renderHomes() {
     const homes = mine('home');
+    el.homesEmpty.hidden = homes.length > 0;
     el.homeList.innerHTML = '';
-    if (!homes.length) { el.homeList.innerHTML = '<li class="empty">No homes yet.</li>'; return; }
     for (const h of homes) {
       const li = document.createElement('li');
-      const d = S.pos ? fmtDist(vincenty(S.pos.lat, S.pos.lon, h.lat, h.lon).dist).join(' ') : '';
-      li.innerHTML = `${HOUSE}<div style="min-width:0"><div class="li-name"></div><div class="li-meta"></div></div><button type="button" class="li-del">Delete</button>`;
+      li.setAttribute('role', 'button'); li.tabIndex = 0;
+      li.innerHTML = `<span class="badge">${ICON.house}</span><div style="min-width:0"><div class="li-name"></div><div class="li-meta two"></div></div>` +
+                     `<span class="li-dist"></span><button type="button" class="li-info" aria-label="Edit ${esc(h.name)}">${ICON.info}</button>`;
       li.querySelector('.li-name').textContent = h.name;
-      li.querySelector('.li-meta').textContent = [d, h.addr || `${h.lat.toFixed(5)}, ${h.lon.toFixed(5)}`].filter(Boolean).join('  ·  ');
-      li.querySelector('.li-del').onclick = (ev) => { ev.stopPropagation(); removeMine(h.id, 'home'); renderHomes(); toast('Home deleted'); };
+      li.querySelector('.li-meta').textContent = h.addr || `${h.lat.toFixed(5)}, ${h.lon.toFixed(5)}`;
+      li.querySelector('.li-dist').textContent = distTo(h.lat, h.lon);
+      li.querySelector('.li-info').onclick = (ev) => { ev.stopPropagation(); openHomeEditor(h); };
       li.onclick = () => goHome(h.id);
+      li.onkeydown = (ev) => { if (ev.key === 'Enter') goHome(h.id); };
       el.homeList.appendChild(li);
     }
+    el.homeHereMeta.textContent = S.pos ? `Save where you are now · ±${Math.round(S.pos.acc)} m` : 'Waiting for your location…';
   }
   function goHome(id) {
     S.mode = 'home'; S.custom = null; S.pinned = id || null;
@@ -1736,44 +1786,187 @@
     recompute();
   }
 
+  // ----- the three pages of the Homes sheet: browse (your homes), find (search results), edit (place the pin) -----
+  let homesMode = 'browse';
+  function homesPage(mode) {
+    homesMode = mode;
+    const edit = mode === 'edit';
+    el.homeBrowse.hidden = mode !== 'browse';
+    el.homeFind.hidden = mode !== 'find';
+    el.homeEdit.hidden = !edit;
+    el.settingsSheet.classList.toggle('editing', edit);
+    el.homesBack.hidden = !edit; el.homesBackSpacer.hidden = edit;
+    el.homeSave.hidden = !edit; el.homesClose.hidden = edit;
+    el.homeCancel.hidden = mode !== 'find' && document.activeElement !== el.homeSearch;
+    setText(el.settingsTitle, edit ? (H.editing && H.editing.id ? 'Edit Home' : 'New Home') : 'Homes');
+    if (mode === 'browse') { el.homeSearch.value = ''; el.homeClear.hidden = true; renderHomes(); }
+    el.homesScroll.scrollTop = 0;
+  }
+
+  // ----- search -----
   let searchTimer = null, searchSeq = 0;
+  const statusRow = (html) => { el.homeResults.innerHTML = `<li class="status">${html}</li>`; };
+  function highlight(text, q) {
+    const words = q.toLowerCase().split(/\s+/).filter((w) => w.length > 1);
+    let out = esc(text);
+    for (const w of words) out = out.replace(new RegExp(`(${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'ig'), '<mark>$1</mark>');
+    return out;
+  }
+  // "25.0785, 55.1335" or a Google / Apple Maps link → a coordinate result
+  function parseCoords(q) {
+    const m = q.match(/@(-?\d{1,2}\.\d+),\s*(-?\d{1,3}\.\d+)/) || q.match(/[?&](?:q|ll|query|daddr)=(-?\d{1,2}\.\d+),\s*(-?\d{1,3}\.\d+)/) ||
+              q.match(/^\s*(-?\d{1,2}\.\d{3,})\s*[, ]\s*(-?\d{1,3}\.\d{3,})\s*$/);
+    if (!m) return null;
+    const lat = +m[1], lon = +m[2];
+    return Math.abs(lat) <= 90 && Math.abs(lon) <= 180 ? { lat, lon } : null;
+  }
+  function resultRow(icon, badge, title, sub, lat, lon, onPick) {
+    const li = document.createElement('li');
+    li.setAttribute('role', 'button'); li.tabIndex = 0;
+    li.innerHTML = `<span class="badge ${badge}">${icon}</span><div style="min-width:0"><div class="li-name">${title}</div><div class="li-meta"></div></div><span class="li-dist"></span>`;
+    li.querySelector('.li-meta').textContent = sub;
+    li.querySelector('.li-dist').textContent = lat != null ? distTo(lat, lon) : '';
+    li.onclick = onPick;
+    li.onkeydown = (ev) => { if (ev.key === 'Enter') onPick(); };
+    el.homeResults.appendChild(li);
+  }
+  function describe(pr) {
+    const title = pr.name || [pr.housenumber, pr.street].filter(Boolean).join(' ') || pr.district || pr.locality || 'Location';
+    const parts = [pr.name ? [pr.housenumber, pr.street].filter(Boolean).join(' ') : '', pr.district || pr.locality, noArabic(pr.city) || noArabic(pr.state)];
+    if (pr.country && pr.country !== 'United Arab Emirates') parts.push(pr.country);
+    const sub = [...new Set(parts.filter((x) => x && x !== title))].join(', ');
+    const kind = pr.type === 'house' ? (pr.osm_key === 'building' || /tower|building|residence|apartment/i.test(pr.name || '') ? 'building' : 'house')
+               : pr.type === 'street' ? 'street' : 'area';
+    return { title, sub, kind };
+  }
   function homeSearch() {
     clearTimeout(searchTimer);
     const q = el.homeSearch.value.trim();
-    if (q.length < 3) { el.homeResults.hidden = true; el.homeResults.innerHTML = ''; return; }
+    el.homeClear.hidden = !el.homeSearch.value;
+    if (!q) { homesPage('browse'); el.homeCancel.hidden = document.activeElement !== el.homeSearch; return; }
+    if (homesMode !== 'find') homesPage('find');
+    el.homeCancel.hidden = false;
+    const c = parseCoords(q);
+    if (c) {
+      el.homeResults.innerHTML = '';
+      resultRow(ICON.coords, 'gray', 'Coordinates', `${c.lat.toFixed(5)}, ${c.lon.toFixed(5)}`, c.lat, c.lon,
+        () => openHomeEditor({ lat: c.lat, lon: c.lon, addr: '' }));
+      return;
+    }
+    if (q.length < 2) { statusRow('Keep typing…'); return; }
+    statusRow('<span class="spinner"></span>Searching…');
     searchTimer = setTimeout(async () => {
       const seq = ++searchSeq;
-      const bias = S.pos ? `&lat=${S.pos.lat.toFixed(3)}&lon=${S.pos.lon.toFixed(3)}` : '';
+      const bias = S.pos ? `&lat=${S.pos.lat.toFixed(3)}&lon=${S.pos.lon.toFixed(3)}&location_bias_scale=0.1` : '';
       let feats = [];
       try {
-        const j = await (await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=6&lang=en${bias}`)).json();
+        const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 8000);
+        const j = await (await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=8&lang=en${bias}`, { signal: ctl.signal })).json();
+        clearTimeout(timer);
         feats = j.features || [];
       } catch { feats = null; }
       if (seq !== searchSeq) return;
-      el.homeResults.hidden = false;
       el.homeResults.innerHTML = '';
-      if (!feats) { el.homeResults.innerHTML = '<li class="empty">Search needs an internet connection.</li>'; return; }
-      if (!feats.length) { el.homeResults.innerHTML = '<li class="empty">No matches.</li>'; return; }
-      for (const f of feats) {
-        const pr = f.properties || {}, [lon, lat] = f.geometry.coordinates;
-        const title = pr.name || [pr.housenumber, pr.street].filter(Boolean).join(' ') || 'Location';
-        const sub = [pr.street && pr.name ? pr.street : '', pr.district || pr.locality, pr.city, pr.country].filter(Boolean).join(', ');
-        const li = document.createElement('li');
-        li.innerHTML = `${HOUSE}<div style="min-width:0"><div class="li-name"></div><div class="li-meta"></div></div><span class="li-dist"></span>`;
-        li.querySelector('.li-name').textContent = title;
-        li.querySelector('.li-meta').textContent = sub;
-        if (S.pos) li.querySelector('.li-dist').textContent = fmtDist(vincenty(S.pos.lat, S.pos.lon, lat, lon).dist).join(' ');
-        li.onclick = () => {
-          addHome(el.homeName.value, lat, lon, [title, sub].filter(Boolean).join(', '));
-          el.homeSearch.value = ''; el.homeName.value = '';
-          el.homeResults.hidden = true; el.homeResults.innerHTML = '';
-        };
-        el.homeResults.appendChild(li);
+      if (!feats) { statusRow(navigator.onLine ? 'Search isn’t responding. Try again in a moment.' : 'You’re offline. Search needs an internet connection.'); return; }
+      if (S.pos) {
+        const far = (f) => vincenty(S.pos.lat, S.pos.lon, f.geometry.coordinates[1], f.geometry.coordinates[0]).dist > 400000;
+        const near = feats.filter((f) => !far(f));
+        if (near.length) feats = near;
       }
-    }, 350);
+      const seen = new Set();
+      for (const f of feats) {
+        const [lon, lat] = f.geometry.coordinates;
+        const d = describe(f.properties || {});
+        const k = d.title + '|' + d.sub;
+        if (seen.has(k)) continue;
+        seen.add(k);
+        const badge = d.kind === 'street' ? 'gray' : d.kind === 'area' ? 'red' : '';
+        resultRow(ICON[d.kind], badge, highlight(d.title, q), d.sub, lat, lon,
+          () => openHomeEditor({ lat, lon, addr: [d.title, d.sub].filter(Boolean).join(', '), fromSearch: true }));
+      }
+      if (!seen.size) statusRow(`No results for “${esc(q)}”. Try the building or community name.`);
+    }, 300);
   }
 
-  function openPinSheet() {
+  // ----- new / edit home: a small map with a fixed pin, you drag the map under it -----
+  const H = { editing: null, pick: null, revSeq: 0, revTimer: null };
+  async function openHomeEditor(h) {
+    H.editing = { ...h, lat0: h.lat, lon0: h.lon };
+    el.homeSearch.blur();
+    homesPage('edit');
+    el.homeName.value = h.id ? h.name : nextHomeName();
+    markChip();
+    el.homeDeleteWrap.hidden = !h.id;
+    setText(el.editAddr, h.addr || 'Finding the address…');
+    pickMeta(h.lat, h.lon);
+    if (!h.addr) reverse(h.lat, h.lon);
+    if (settings.state !== 'large') settings.set('large');
+    try {
+      await game.loadLib();
+      TILES.register();
+      if (!H.pick) {
+        H.pick = new maplibregl.Map({
+          container: el.pickMap, style: game.pickerStyle(), center: [h.lon, h.lat], zoom: 17.3,
+          attributionControl: false, fadeDuration: 0, dragRotate: false, pitchWithRotate: false, touchPitch: false, maxPitch: 0,
+          pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+        });
+        H.pick.touchZoomRotate.disableRotation();
+        const wrap = el.pickMap.parentElement;
+        H.pick.on('movestart', (e) => { if (e.originalEvent) wrap.classList.add('moving'); });
+        H.pick.on('move', () => { const c = H.pick.getCenter(); pickMeta(c.lat, c.lng); });
+        H.pick.on('moveend', (e) => {
+          wrap.classList.remove('moving');
+          if (!e.originalEvent || !H.editing) return;
+          const c = H.pick.getCenter();
+          if (!H.editing.addr || vincenty(c.lat, c.lng, H.editing.lat0, H.editing.lon0).dist > (H.editing.fromSearch ? 120 : 25)) {
+            clearTimeout(H.revTimer); H.revTimer = setTimeout(() => reverse(c.lat, c.lng), 450);
+          }
+        });
+      } else {
+        H.pick.jumpTo({ center: [h.lon, h.lat], zoom: 17.3 });
+      }
+      setTimeout(() => H.pick && H.pick.resize(), 60);
+      setTimeout(() => H.pick && H.pick.resize(), 450);   // after the sheet finishes growing
+    } catch { setText(el.editMeta, 'Map unavailable offline. The pin stays where you picked.'); }
+  }
+  function pickMeta(lat, lon) {
+    const d = distTo(lat, lon);
+    setText(el.editMeta, `${lat.toFixed(5)}, ${lon.toFixed(5)}${d ? `  ·  ${d} from you` : ''}`);
+  }
+  async function reverse(lat, lon) {
+    const seq = ++H.revSeq;
+    setText(el.editAddr, 'Finding the address…');
+    let addr = '';
+    try {
+      const j = await (await fetch(`https://photon.komoot.io/reverse?lat=${lat.toFixed(6)}&lon=${lon.toFixed(6)}&lang=en&limit=1`)).json();
+      const f = j.features && j.features[0];
+      if (f) {
+        const pr = { ...(f.properties || {}) };
+        // a shop or restaurant next door isn't your address: keep buildings and places, drop other names
+        if (pr.name && !['building', 'place', 'highway', 'landuse'].includes(pr.osm_key)) delete pr.name;
+        const d = describe(pr);
+        addr = [d.title, d.sub].filter(Boolean).join(', ');
+      }
+    } catch {}
+    if (seq !== H.revSeq || !H.editing) return;
+    H.editing.addr = addr;
+    setText(el.editAddr, addr || 'Address unknown, but the pin is what counts');
+  }
+  function markChip() {
+    for (const b of el.nameChips.children) b.classList.toggle('on', b.textContent === el.homeName.value.trim());
+  }
+  function saveHomeEdit() {
+    const e = H.editing;
+    if (!e) return;
+    const c = H.pick && !el.homeEdit.hidden ? H.pick.getCenter() : { lat: e.lat, lng: e.lon };
+    const name = el.homeName.value.trim() || 'Home';
+    if (e.id) updateHome(e.id, { name, lat: c.lat, lon: c.lng, addr: e.addr || '' });
+    else addHome(name, c.lat, c.lng, e.addr || '');
+    H.editing = null;
+    homesPage('browse');
+  }
+
+    function openPinSheet() {
     const p = S.pin;
     const d = S.pos ? `  ·  ${fmtDist(vincenty(S.pos.lat, S.pos.lon, p.lat, p.lon).dist).join(' ')} away` : '';
     setText(el.pinMeta, `${dms(p.lat, 'N', 'S')}  ${dms(p.lon, 'E', 'W')}${d}`);
@@ -1930,22 +2123,48 @@
   }
 
   // ---------- start-up ----------
-  async function requestMotion() {
+  // iOS asks for "Motion & Orientation" access, and a home-screen app forgets the grant when it's closed.
+  // We remember that you said yes (localStorage) and quietly ask again on your first tap after each launch;
+  // iOS answers at once without a dialog when the grant still holds. Until the compass is live, a chip offers it on every view.
+  async function requestMotion(quiet) {
     if (!needsMotionPermission()) { attachOrientation(); return; }
-    try {
-      const r = await DeviceOrientationEvent.requestPermission();
-      if (r === 'granted') { localStorage.setItem(LS('motion'), '1'); attachOrientation(); }
-      else S.motionDenied = true;
-    } catch { S.motionDenied = true; }
+    let r = null;
+    try { r = await DeviceOrientationEvent.requestPermission(); } catch { r = null; }   // null: no tap to ask from
+    if (r === 'granted') { localStorage.setItem(LS('motion'), '1'); S.motionDenied = false; }
+    else if (r === 'denied') { S.motionDenied = true; localStorage.removeItem(LS('motion')); }
     // Listen regardless: harmless if the browser sends nothing, and some
     // browsers expose requestPermission but deliver events without it.
     attachOrientation();
+    if (!quiet || r) motionChip();
     render.all();
+  }
+  const compassLive = () => S.headingAt && performance.now() - S.headingAt < 3000;
+  function motionChip() {
+    const show = S.started && needsMotionPermission() && !compassLive() && !new URLSearchParams(location.search).has('heading');
+    el.motionChip.hidden = !show;
+    if (!show) return;
+    el.motionChip.classList.toggle('denied', !!S.motionDenied);
+    setText(el.motionText, S.motionDenied
+      ? (navigator.standalone ? 'Compass blocked. Remove and re-add the app to the Home Screen to allow it.'
+                              : 'Compass blocked. Allow it in Settings › Apps › Safari › Motion & Orientation Access.')
+      : 'Compass is off');
+  }
+  // first tap after launch (must be a real activation: touchend / click, not pointerdown)
+  function armMotionOnTap() {
+    if (!needsMotionPermission()) return;
+    const once = () => {
+      document.removeEventListener('touchend', once, true);
+      document.removeEventListener('click', once, true);
+      if (!compassLive()) requestMotion(true);
+    };
+    document.addEventListener('touchend', once, true);
+    document.addEventListener('click', once, true);
   }
 
   function start() {
     // iOS: the permission request must be the first thing in the tap handler
     const motion = requestMotion();
+    armMotionOnTap();
     S.started = true;
     localStorage.setItem(LS('started'), '1');
     el.overlay.hidden = true;
@@ -1961,6 +2180,9 @@
 
   function bind() {
     el.start.addEventListener('click', start);
+    el.motionBtn.addEventListener('click', (e) => { e.stopPropagation(); requestMotion(); });
+    setInterval(motionChip, 1500);
+    setTimeout(motionChip, 2500);
     bindSegmented();
     el.listBtn.addEventListener('click', () => nearby.set('medium'));
     bindMenu();
@@ -1974,7 +2196,7 @@
     el.gView.addEventListener('pointerdown', () => voice.unlock(), { passive: true });
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
-      if (menuOpen) closeMenu(); else if (pinSheet.state) pinSheet.set(null); else if (settings.state) settings.set(null); else if (nearby.state) nearby.set(null);
+      if (menuOpen) closeMenu(); else if (settings.state && homesMode === 'edit') { H.editing = null; homesPage('browse'); } else if (pinSheet.state) pinSheet.set(null); else if (settings.state) settings.set(null); else if (nearby.state) nearby.set(null);
     });
     el.autoBtn.addEventListener('click', () => { S.pinned = null; S.custom = null; nearby.set(null); recompute(); });
     el.gRecenter.addEventListener('click', () => game.recenter());
@@ -1987,12 +2209,37 @@
       });
     }
     el.homeSearch.addEventListener('input', homeSearch);
-    el.homeSearch.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); homeSearch(); } });
-    el.homeName.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); el.homeSearch.focus(); } });
-    el.homeHere.addEventListener('click', () => {
+    el.homeSearch.addEventListener('focus', () => { el.homeCancel.hidden = false; if (settings.state !== 'large') settings.set('large'); });
+    el.homeSearch.addEventListener('blur', () => { if (!el.homeSearch.value) el.homeCancel.hidden = true; });
+    el.homeSearch.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); homeSearch(); el.homeSearch.blur(); } });
+    el.homeClear.addEventListener('click', () => { el.homeSearch.value = ''; homeSearch(); el.homeSearch.focus(); });
+    el.homeCancel.addEventListener('click', () => { el.homeSearch.value = ''; el.homeSearch.blur(); homesPage('browse'); el.homeCancel.hidden = true; });
+    const useHere = () => {
       if (!S.pos) { toast('Waiting for your location…'); return; }
-      addHome(el.homeName.value, S.pos.lat, S.pos.lon, '');
-      el.homeName.value = '';
+      openHomeEditor({ lat: S.pos.lat, lon: S.pos.lon, addr: '' });
+    };
+    el.homeHere.addEventListener('click', useHere);
+    el.homeHere.addEventListener('keydown', (e) => { if (e.key === 'Enter') useHere(); });
+    el.homesBack.addEventListener('click', () => { H.editing = null; homesPage(el.homeSearch.value.trim() ? 'find' : 'browse'); });
+    el.homeSave.addEventListener('click', saveHomeEdit);
+    el.homeName.addEventListener('input', markChip);
+    el.homeName.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); el.homeName.blur(); } });
+    el.nameChips.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      el.homeName.value = b.textContent; markChip();
+    });
+    el.homeDelete.addEventListener('click', () => {
+      const e = H.editing; if (!e || !e.id) return;
+      if (el.homeDelete.dataset.armed !== '1') {          // tap twice to delete: no accidental losses
+        el.homeDelete.dataset.armed = '1'; el.homeDelete.textContent = `Tap again to delete “${e.name}”`;
+        setTimeout(() => { el.homeDelete.dataset.armed = ''; el.homeDelete.textContent = 'Delete Home'; }, 3000);
+        return;
+      }
+      el.homeDelete.dataset.armed = ''; el.homeDelete.textContent = 'Delete Home';
+      removeMine(e.id, 'home');
+      H.editing = null;
+      homesPage('browse');
+      toast('Home deleted');
     });
     el.pinGo.addEventListener('click', () => {
       const p = S.pin; if (!p) return;
@@ -2079,6 +2326,9 @@
       requestWakeLock();
       // On iOS events flow only if an earlier grant still holds; otherwise the hint shows a button.
       attachOrientation();
+      armMotionOnTap();
+      // try right away too: harmless if iOS wants a tap first
+      if (localStorage.getItem(LS('motion')) === '1') requestMotion(true);
       render.all();
     } else {
       el.overlay.hidden = false;

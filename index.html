@@ -205,26 +205,69 @@
   <aside class="sheet" id="settingsSheet" aria-hidden="true" aria-labelledby="settingsTitle" role="dialog">
     <div class="sheet-top">
       <button class="grabber" type="button" aria-label="Resize sheet"></button>
-      <div class="sheet-head">
-        <span></span>
+      <div class="sheet-head homes-head">
+        <button class="head-btn" id="homesBack" type="button" hidden>
+          <svg viewBox="0 0 12 20" width="11" height="18" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Homes</button>
+        <span id="homesBackSpacer"></span>
         <h3 id="settingsTitle">Homes</h3>
-        <button class="close" type="button" aria-label="Close">
+        <button class="head-btn strong" id="homeSave" type="button" hidden>Save</button>
+        <button class="close" type="button" aria-label="Close" id="homesClose">
           <svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
         </button>
       </div>
-    </div>
-    <div class="sheet-scroll">
-      <p class="group-head first">Saved Homes</p>
-      <ul class="group" id="homeList"></ul>
-      <p class="group-head">Add a Home</p>
-      <div class="group add-home">
-        <input id="homeName" placeholder="Name (e.g. Home)" maxlength="40" autocomplete="off" enterkeyhint="next">
-        <input id="homeSearch" type="search" placeholder="Search address or building" autocomplete="off" enterkeyhint="search">
+      <div class="search-bar" id="homeSearchBar">
+        <label class="search-field">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <input id="homeSearch" type="search" placeholder="Search for your address" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search for an address">
+          <button type="button" class="search-clear" id="homeClear" hidden aria-label="Clear search">
+            <svg viewBox="0 0 20 20" width="17" height="17"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M7 7l6 6M13 7l-6 6" stroke="#1c1c1e" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </label>
+        <button type="button" class="search-cancel" id="homeCancel" hidden>Cancel</button>
       </div>
-      <ul class="group results" id="homeResults" hidden></ul>
-      <div class="group"><button class="row-btn" id="homeHere" type="button">Use My Current Location</button></div>
-      <p class="group-foot">You can also long-press anywhere on the Waypoint map.</p>
-
+    </div>
+    <div class="sheet-scroll" id="homesScroll">
+      <!-- browse: your homes -->
+      <div id="homeBrowse">
+        <div class="homes-empty" id="homesEmpty" hidden>
+          <div class="homes-empty-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 10v9.5h4.5V15h3v4.5H18V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h4>No homes yet</h4>
+          <p>Search for your address above, or save where you are right now.</p>
+        </div>
+        <ul class="group homes" id="homeList"></ul>
+        <ul class="group homes-actions">
+          <li id="homeHere" role="button" tabindex="0">
+            <span class="badge blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4 4 11l7 2 2 7z" fill="currentColor"/></svg></span>
+            <div><div class="li-name">Use My Current Location</div><div class="li-meta" id="homeHereMeta">Save where you are now</div></div>
+          </li>
+        </ul>
+        <p class="group-foot">Tip: long-press anywhere on the Waypoint map to drop a pin there.</p>
+      </div>
+      <!-- search results -->
+      <div id="homeFind" hidden>
+        <ul class="group results" id="homeResults"></ul>
+        <p class="group-foot">Can’t find a villa or flat number? Pick the building or community, then drag the map to your door.</p>
+      </div>
+      <!-- new / edit home -->
+      <div id="homeEdit" hidden>
+        <div class="pick">
+          <div class="pick-map" id="pickMap"></div>
+          <svg class="pick-pin" viewBox="-17 -40 34 44" aria-hidden="true"><path d="M0 2 C-4 -10 -14 -16 -14 -26 A14 14 0 1 1 14 -26 C14 -16 4 -10 0 2 Z"/><path class="roof" d="M-7 -24 0 -31l7 7M-4.5 -26v6h9v-6" /></svg>
+          <span class="pick-shadow" aria-hidden="true"></span>
+          <div class="pick-hint">Drag the map to put the pin on your door</div>
+        </div>
+        <p class="group-head">Name</p>
+        <div class="group add-home"><input id="homeName" maxlength="40" placeholder="Home" autocomplete="off" enterkeyhint="done"></div>
+        <div class="chips" id="nameChips">
+          <button type="button">Home</button><button type="button">Parents</button><button type="button">Friend’s Place</button><button type="button">Work</button>
+        </div>
+        <p class="group-head">Address</p>
+        <div class="group addr-card">
+          <div class="addr-text" id="editAddr">—</div>
+          <div class="addr-meta" id="editMeta"></div>
+        </div>
+        <div class="group danger-group" id="homeDeleteWrap" hidden><button class="row-btn danger" id="homeDelete" type="button">Delete Home</button></div>
+      </div>
     </div>
   </aside>
 
@@ -252,6 +295,12 @@
     </div>
   </aside>
 
+  <!-- motion & orientation access: shown on every view until the compass is live -->
+  <div class="motion-chip" id="motionChip" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8.5 13.4 13.4 8.5 15.5l2.1-4.9z" fill="currentColor"/></svg>
+    <span id="motionText">Compass is off</span>
+    <button type="button" id="motionBtn">Turn On</button>
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="vendor/magvar.js"></script>
