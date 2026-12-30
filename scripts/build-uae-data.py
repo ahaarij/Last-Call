@@ -7,7 +7,13 @@
 Every candidate goes through: automatic rules (below) -> hand fixes in scripts/curation.json
 -> de-duplication. scripts/curation-report.txt lists the fate of every candidate and why.
 Dropped ids are shipped as "exclude" so the app's live lookups can't add them back.
-Data © OpenStreetMap contributors, ODbL.
+
+Sources, in order of trust:
+  1. OpenStreetMap (Overpass, per emirate)                    -> scripts/raw/AE-*.json
+  2. hand-added places from official lists (curation.json "add", e.g. Spinneys Liquor branches)
+  3. Overture Maps places (Meta, Microsoft, Foursquare… merged) -> scripts/raw/overture.json, made by fetch-overture.py
+A place found by several sources is kept once, under the most trusted one.
+Data © OpenStreetMap contributors (ODbL); Overture Maps Foundation (CDLA-Permissive-2.0).
 """
 import json, math, re, subprocess, sys, time
 from pathlib import Path
@@ -45,6 +51,29 @@ JUNK = re.compile(  # names that are never a place to buy or drink alcohol
     r"saloon|salon|barber|snack|bakery|duty\s*free|tax\s*free|immigration|swimming|"
     r"office|school|masjid|mosque|clinic|pharmacy", re.I)
 POOL = re.compile(r"pool\s*(bar|deck)|poolbar", re.I)  # hotel pool bars: daytime, guests only
+
+# ---- Overture rules: its categories are broad ("lounge" is usually shisha, "dance_club" includes dance schools) ----
+OV_CLUB = {"dance_club", "nightlife_venue", "night_club", "cabaret", "dance_hall"}
+OV_LIQUOR = {"liquor_store", "beer_wine_spirits_store", "wine_store", "beer_store"}
+OV_SHOPISH = {"", None, "grocery_store", "supermarket", "convenience_store", "shopping", "beverage_supplier", "food_and_drink", "retail",
+              "commercial_industrial", "wholesale_store", "discount_store", "specialty_store", "store"}
+OV_BARLIKE = {"bar", "pub", "cocktail_bar", "sports_bar", "hotel_bar", "irish_pub", "wine_bar", "gastropub", "beach_bar", "speakeasy",
+              "beer_bar", "beer_garden", "brewery", "whiskey_bar", "piano_bar", "jazz_and_blues", "champagne_bar", "rooftop_bar",
+              "dive_bar", "tiki_bar", "brewpub", "tapas_bar", "karaoke_venue"}
+OV_JUNK = re.compile(  # on top of JUNK
+    r"airport|business\s*class|first\s*class|concourse|terminal|marhaba|ahlan|lounge\s*key|priority\s*pass|parking|\bgym\b|fitness|"
+    r"academy|dance\s*(studio|school|class|cent(er|re)|fitness)|salsa\s*class|zumba|ballet|\bkids?\b|family|majlis|caf[eé]\b|"
+    r"leisure\s*group|\bevents?\b|management|\bl\.?l\.?c\b|trading|services|company|club\s*house|clubhouse|"
+    r"\bgolf\s*club\b|sports?\s*club|cricket|football|members|residence|\btower\b|building|car\s*wash|restaurant\s*&?\s*cafe", re.I)
+GENERIC = re.compile(r"^(the\s+)?(home|bar|pub|lounge|club|night\s*club|nightclub|disco|karaoke|party)"
+                     r"([\s,.-]+(dubai|abu\s*dhabi|uae|ajman|ras\s*al\s*khaimah|fujairah))*$", re.I)
+HOTEL = re.compile(r"hotel|resort|marriott|hilton|hyatt|sheraton|radisson|novotel|ibis|rotana|m[oö]venpick|intercontinental|"
+                   r"holiday\s*inn|crowne|ritz|four\s*seasons|\bw\s|jumeirah|address|vida|rove|premier\s*inn|fairmont|sofitel|"
+                   r"pullman|millennium|kempinski|shangri|ramada|wyndham|grand\s*excelsior|habtoor|atlantis|raffles|anantara|"
+                   r"westin|le\s*m[eé]ridien|swiss[oô]tel|mercure|courtyard|doubletree|bristol|landmark|citymax|copthorne|"
+                   r"armani|palazzo|st\.?\s*regis|edition|bulgari|one\s*&?\s*only|waldorf|conrad|canopy|curio|aloft|centro", re.I)
+DRINKY = re.compile(r"\bbar\b|\bpub\b|night\s*club|nightclub|\bclub\b|disco|sky|rooftop|cocktail|wine|whisk|champagne|"
+                    r"jazz|piano|tavern|brew|beer|speakeasy|karaoke|cabaret|lounge\s*&\s*bar", re.I)
 
 
 def fetch():
@@ -101,6 +130,43 @@ def classify(t):
     return None, "only serves drinks with food"
 
 
+def classify_overture(o):
+    """-> (category or None, reason) for one Overture place"""
+    name, cat, alts = (o.get("name") or "").strip(), o.get("cat") or "", set(o.get("alts") or [])
+    addr = o.get("addr") or ""
+    if not name or GENERIC.match(name):
+        return None, "no real name"
+    if o.get("status") in ("permanently_closed", "temporarily_closed"):
+        return None, "closed"
+    j = JUNK.search(name) or OV_JUNK.search(name)
+    if j:
+        return None, "name says it isn't an alcohol venue: " + j.group(0)
+    if POOL.search(name):
+        return None, "hotel pool bar — daytime, hotel guests only"
+    signal = bool(DRINKY.search(name) or HOTEL.search(name + " " + addr) or alts & (OV_BARLIKE | OV_CLUB))
+    if o["conf"] < 0.3:
+        return None, f"too unsure it exists (confidence {o['conf']})"
+    if o["conf"] < 0.45 and not signal:
+        return None, f"unsure (confidence {o['conf']}) and nothing says it serves alcohol"
+    if re.search(r"spinney'?s", name, re.I):
+        return None, "Spinneys: only the official liquor branches count (curation.json 'add')"
+    if cat in OV_LIQUOR or alts & OV_LIQUOR:
+        return "liquor", "liquor store (Overture: " + cat + ")"
+    if LIQUOR_BRANDS.search(name):
+        # a liquor brand's name on a shop; not on a dive centre, gallery, dentist or licence office that shares it
+        if re.search(r"licen[cs]e|dental|clinic|diving|marine|fishing|resort|hotel|gallery|restaurant|seafood", name, re.I) \
+                or cat not in OV_SHOPISH:
+            return None, f"shares a liquor brand's name but isn't a shop (Overture: {cat or 'none'})"
+        return "liquor", "known liquor chain (Overture: " + (cat or "none") + ")"
+    if cat in OV_CLUB or re.search(r"night\s*club|nightclub|\bdisco", name, re.I):
+        return "club", "nightclub (Overture: " + cat + ")"
+    if cat == "lounge" and not signal:
+        return None, "lounge with no sign of alcohol (most UAE lounges are shisha lounges)"
+    if cat in OV_BARLIKE or cat == "lounge" or alts & OV_BARLIKE:
+        return "bar", "bar (Overture: " + cat + ")"
+    return None, "not a bar, club or liquor store (Overture: " + cat + ")"
+
+
 def address(t, emirate):
     street = " ".join(filter(None, [t.get("addr:housenumber"), t.get("addr:street")]))
     parts = [p for p in [t.get("addr:place") or t.get("addr:suburb"), street, t.get("addr:city")] if p]
@@ -118,6 +184,32 @@ def norm(n):
     n = n.lower().replace("&", "and").replace("+", "and")
     n = re.sub(r"\b(the|dubai|abu dhabi|bar|pub|club|lounge)\b", "", n)
     return re.sub(r"[^a-z0-9\u0600-\u06ff]", "", n)
+
+
+def find_dup(out, rec):
+    """the same place already kept (in any category): same name nearby, one name inside the other close by,
+    or practically the same spot with a shared word"""
+    k = norm(rec[2])
+    words = {w for w in re.findall(r"[a-z]{4,}", rec[2].lower()) if w not in ("dubai", "abu", "dhabi", "hotel", "lounge", "club", "restaurant")}
+    for cat in ("liquor", "club", "bar"):
+        for r in out[cat]:
+            d = dist(r, rec)
+            if d > 250:
+                continue
+            if d < 50 and "Liquor store" in (r[2], rec[2]):   # an unnamed mapped shop and a named listing: one shop
+                if r[2] == "Liquor store":
+                    r[2] = rec[2]
+                return r
+            k2 = norm(r[2])
+            if k and k == k2:
+                return r
+            if k and k2 and (k in k2 or k2 in k) and min(len(k), len(k2)) >= 5 and d < 120:
+                return r
+            if k and k2 and (k in k2 or k2 in k) and d < 20:   # "MMI" and "MMI Armada" at the same door
+                return r
+            if d < 30 and words & set(re.findall(r"[a-z]{4,}", r[2].lower())):
+                return r
+    return None
 
 
 def main():
@@ -152,9 +244,7 @@ def main():
                 continue
             rec = [round(lat, 6), round(lon, 6), name or "Liquor store", address(t, emirate),
                    t.get("opening_hours", ""), oid]
-            k = norm(rec[2])
-            dup = next((r for r in out[cat] if k and norm(r[2]) == k and dist(r, rec) < 250
-                        or k and (k in norm(r[2]) or norm(r[2]) in k) and min(len(k), len(norm(r[2]))) >= 5 and dist(r, rec) < 80), None)
+            dup = find_dup(out, rec)
             if dup:
                 if not dup[4] and rec[4]:
                     dup[4] = rec[4]  # keep the opening hours from whichever copy has them
@@ -163,9 +253,51 @@ def main():
                 continue
             out[cat].append(rec)
             log.append(f"{cat.upper():<7} {label} — {why}")
+
+    # 2. official lists: they correct the name, position and hours of a mapped branch, or add a missing one
+    for a in CUR.get("add", []):
+        rec = [a["lat"], a["lon"], a["name"], a["addr"], a.get("hours", ""), a["id"]]
+        near = next((r for r in out[a["cat"]] if a.get("match") and re.search(a["match"], r[2], re.I) and dist(r, rec) < 400), None)
+        if near:
+            log.append(f"FIXED   {near[5]:<14} {near[2]} -> {a['name']} ({round(dist(near, rec))} m) — {a['source']}")
+            near[0:5] = rec[0:5]
+        else:
+            out[a["cat"]].append(rec)
+            log.append(f"{a['cat'].upper():<7} {a['id']:<14} {a['name']} — added from {a['source']}")
+
+    # 3. Overture Maps: fills the gaps
+    ov = json.loads((RAW / "overture.json").read_text()) if (RAW / "overture.json").exists() else {"places": []}
+    for o in ov["places"]:
+        emirate = EMIRATES.get(o["em"], "")
+        oid = "o" + o["id"][:20]
+        cat, why = classify_overture(o)
+        if o["em"] in DRY and cat:
+            cat, why = None, "Sharjah is a dry emirate — alcohol venues there don't exist"
+        if oid in CUR["exclude"]:
+            cat, why = None, "hand-checked: " + CUR["exclude"][oid]
+        elif oid in CUR["reclassify"]:
+            cat, rename, note = CUR["reclassify"][oid]
+            o["name"], why = rename or o["name"], "hand-checked: " + note
+        label = f"{oid:<22} {emirate:<15} {o['name'] or '(no name)'}"
+        if not cat:
+            log.append(f"DROP    {label} — {why}")
+            continue
+        addr = (o.get("addr") or "").replace("\n", ", ").strip(" ,")
+        if emirate.lower() not in addr.lower():
+            addr = ", ".join(filter(None, [addr, emirate]))
+        rec = [o["lat"], o["lon"], o["name"].strip(), addr, "", oid]
+        dup = find_dup(out, rec)
+        if dup:
+            if dup[3] in ("", emirate) and len(addr) > len(dup[3]):
+                dup[3] = addr  # OSM often has no street address; Overture usually does
+            log.append(f"DUP     {label} — same place as {dup[5]} ({dup[2]})")
+            continue
+        out[cat].append(rec)
+        log.append(f"{cat.upper():<7} {label} — {why}")
+
     out["exclude"] = sorted(exclude)
     out["generated"] = time.strftime("%Y-%m-%d")
-    out["attribution"] = "© OpenStreetMap contributors (ODbL)"
+    out["attribution"] = "© OpenStreetMap contributors (ODbL); Overture Maps Foundation (CDLA-Permissive-2.0)"
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     REPORT.write_text("\n".join(sorted(log)) + "\n")
     print({k: len(v) for k, v in out.items() if isinstance(v, list)}, "->", OUT)

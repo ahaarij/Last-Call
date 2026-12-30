@@ -100,8 +100,16 @@ so installed copies update.
   (Build command `python3 scripts/build-site.py`, output directory `dist`). The build copies only the app's files and
   stamps `sw.js` with a fingerprint, so installed apps notice every change: they check on launch and whenever they come
   back to the foreground, then reload into the new version. Manual fallback: `./deploy.sh`, then upload `dist/`.
-- Refresh UAE data: `python3 scripts/build-uae-data.py`, then commit and push.
-  It downloads each emirate separately (`scripts/raw/`), applies automatic rules (smoke shops, juice/karak/shisha,
+- Refresh UAE data (three sources, merged so each place appears once):
+  1. `pip install duckdb` (once), then `python3 scripts/fetch-overture.py`: nightlife and liquor candidates from
+     Overture Maps (Meta, Microsoft, Foursquare… open data) with their emirate → `scripts/raw/overture.json`.
+     This is where most clubs and hotel bars come from; OpenStreetMap only knows a fraction of them.
+  2. `python3 scripts/build-uae-data.py` (downloads OpenStreetMap; `--offline` reuses `scripts/raw/`), then commit and push.
+  Official lists go in `curation.json` under `add` (today: the 11 Spinneys Liquor branches from spinneysauh.com/stores;
+  Dubai Spinneys don't sell alcohol). Overture's broad categories get extra rules: "lounges" need a sign of alcohol
+  (a bar/sky/club name, a hotel address, a bar category), dance schools, airline lounges, companies and low-confidence
+  listings are dropped, and brand names count only on shops (not "Barracuda Diving Center").
+  The OpenStreetMap step applies automatic rules (smoke shops, juice/karak/shisha,
   barber "saloons", hotel pool bars, airport duty free, unnamed bars, Sharjah — a dry emirate), then the hand fixes in
   `scripts/curation.json` (exclusions and re-categorisations, each with a reason), then merges duplicate pins.
   `scripts/curation-report.txt` lists every candidate and why it was kept or dropped — read it after a refresh and add
@@ -110,4 +118,4 @@ so installed copies update.
 - Regenerate icons: `python3 scripts/make-icons.py`.
 - Desktop testing: `python3 -m http.server`, then open `/?at=25.08,55.14&heading=30`.
 
-Map data © OpenStreetMap contributors (ODbL). WMM2025 via `magvar` (MIT).
+Map data © OpenStreetMap contributors (ODbL). Places also © Overture Maps Foundation (CDLA-Permissive-2.0). WMM2025 via `magvar` (MIT).
