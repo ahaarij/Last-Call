@@ -42,6 +42,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/api/')) return;   // live data (traffic routes): always the network
   const nav = e.request.mode === 'navigate';
   e.respondWith((async () => {
     const cache = await caches.open(VERSION);

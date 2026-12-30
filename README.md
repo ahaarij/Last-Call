@@ -33,10 +33,34 @@ iOS asks for Motion & Orientation access and a Home Screen app forgets it when c
 and asks again on your first tap after each launch (no dialog when iOS still holds the grant). Until the compass is
 live, a "Compass is off · Turn On" chip shows on every view.
 
+## Traffic (TomTom), capped so it never costs anything
+Driving routes come from TomTom with live traffic when available: ETA includes traffic, the route avoids jams, jams are drawn
+on the route line (amber → red), "Heavy traffic in 400 metres" is spoken, and the speed limit shows next to your speed
+(red when you're over). Lanes, exits and signs come from TomTom too. Walking, offline, and anything over a cap use the free
+OSRM router exactly as before.
+
+How the free plan is protected (`functions/api/route.js`, a Cloudflare Pages Function):
+- The key lives only in Cloudflare (Settings → Variables and Secrets → `TOMTOM_KEY`, a secret). Never in this repo.
+  For local testing it goes in `.dev.vars` (git-ignored).
+- Every TomTom request is counted in a D1 database (binding `QUOTA`, database `last-call-quota`) **before** it's made.
+  Over **1,000 in any 24 hours** (TomTom's free plan is 2,500/day), more than 25 per phone or 60 per network per day,
+  or if the counter can't be reached, the server refuses and the app uses OSRM. Without a card on the TomTom account
+  there is nothing to charge in any case.
+- The same trip asked twice within 2 minutes is answered from Cloudflare's cache and not counted.
+- The phone adds its own limits: at most 20 a day, traffic refreshed every 5 minutes while driving, quick reroutes
+  after a wrong turn use OSRM.
+- Usage: open `/api/route?status` on the site (shows `used24h` and `cap24h`, never the key).
+
+Local test: `npx wrangler pages dev dist --d1 QUOTA=local-quota --compatibility-date 2026-05-01` from a folder with
+`functions/`, `dist/` and `.dev.vars`.
+
+Address search uses Photon as you type; when Photon is down, tapping Search uses OpenStreetMap's Nominatim instead
+(their rules allow submitted searches only, not search-as-you-type).
+
 ## Landscape = minimap
 Turn the phone on its side (e.g. in a car mount) and any view becomes a full-screen, game-style minimap: flat heading-up
-map, no labels, route line, waypoint marker (pinned to the rim when it's off the map), a north marker riding the rim,
-next turn, destination with distance/time, and speed. The screen stays on. Turning back restores the view you were in.
+map at street level, no labels, route line (with traffic), waypoint marker (pinned to the rim when it's off the map),
+a north marker riding the rim, next turn with lane arrows, destination with distance/time, speed and speed limit. The screen stays on. Turning back restores the view you were in.
 
 ## Offline
 - App, map library and UAE places are stored on the device on first visit; compass, finder and distances need no signal.

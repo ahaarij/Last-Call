@@ -65,6 +65,7 @@
       RE-CENTER
     </button>
     <div class="g-speed" id="gSpeed" hidden><b id="gSpeedNum">0</b><span>KM/H</span></div>
+    <div class="g-limit" id="gLimit" hidden aria-label="Speed limit"><b id="gLimitNum"></b></div>
     <button class="g-voice" id="gVoice" type="button" aria-pressed="true" aria-label="Voice guidance">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>
         <path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -81,9 +82,11 @@
     <div class="mm-frame" aria-hidden="true"></div>
     <div class="mm-north" id="mmNorth" aria-hidden="true">N</div>
     <div class="mm-turn" id="mmTurn" hidden><svg id="mmTurnIcon" viewBox="-20 -20 40 40" aria-hidden="true"></svg><b id="mmTurnDist"></b></div>
+    <div class="mm-lanes" id="mmLanes" hidden aria-hidden="true"></div>
     <div class="mm-dest" id="mmDest"><i id="mmDot"></i><span id="mmName"></span><b id="mmDist"></b></div>
     <div class="mm-speed" id="mmSpeed" hidden></div>
-    <div class="g-credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a></div>
+    <div class="mm-limit" id="mmLimit" hidden aria-hidden="true"></div>
+    <div class="g-credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a><span id="gTT" hidden> · Traffic © TomTom</span></div>
   </section>
 
   <main class="app">

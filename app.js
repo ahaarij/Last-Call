@@ -71,7 +71,7 @@
     gEdge: $('gEdge'), gEdgeDist: $('gEdgeDist'), gRecenter: $('gRecenter'),
     gTurn: $('gTurn'), gTurnIcon: $('gTurnIcon'), gTurnDist: $('gTurnDist'), gTurnRoad: $('gTurnRoad'),
     gTurnSign: $('gTurnSign'), gLanes: $('gLanes'), gThen: $('gThen'), gThenIcon: $('gThenIcon'),
-    gSpeed: $('gSpeed'), gSpeedNum: $('gSpeedNum'), gVoice: $('gVoice'), menuOffline: $('menuOffline'), menuOfflineSub: $('menuOfflineSub'),
+    gSpeed: $('gSpeed'), gSpeedNum: $('gSpeedNum'), gLimit: $('gLimit'), gLimitNum: $('gLimitNum'), mmLanes: $('mmLanes'), mmLimit: $('mmLimit'), gTT: $('gTT'), gVoice: $('gVoice'), menuOffline: $('menuOffline'), menuOfflineSub: $('menuOfflineSub'),
     toast: $('toast'), motionChip: $('motionChip'), motionText: $('motionText'), motionBtn: $('motionBtn'), homeList: $('homeList'), homeName: $('homeName'), homeSearch: $('homeSearch'),
     homeResults: $('homeResults'), homeHere: $('homeHere'), homeHereMeta: $('homeHereMeta'), homeClear: $('homeClear'), homeCancel: $('homeCancel'),
     homesBack: $('homesBack'), homesBackSpacer: $('homesBackSpacer'), homeSave: $('homeSave'), homesClose: $('homesClose'), homesScroll: $('homesScroll'),
@@ -927,6 +927,7 @@
       route: null, cum: null, durCum: null, steps: [], routeKey: null, routeLen: 0, routeDur: 0, routeAt: 0, fetching: false,
       failKey: null, routeId: 0, spoken: new Set(), nav: null, nextTurnIn: null, tickAt: 0, arrivedFor: null,
       lastPulse: 0, placesKey: '', progress: null,
+      src: 'osrm', routeWall: 0, traffic: [], limits: [], limit: null,
     };
     const freshNav = () => ({ fixAt: 0, fixPerf: 0, alongFix: 0, along: null, idx: 0, onRoute: null, offSince: null, speed: 0, hdg: G.nav ? G.nav.hdg : null });
     G.nav = freshNav();
@@ -1037,6 +1038,10 @@
         paint: { 'line-color': '#3d0420', 'line-width': w(6, 17) } });
       map.addLayer({ id: 'route', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: { 'line-color': PINK, 'line-width': w(3.5, 11) } });
+      // traffic on your route (TomTom): amber slow, orange/red queues, dark red closed
+      map.addSource('traffic', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+      map.addLayer({ id: 'route-traffic', type: 'line', source: 'traffic', layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': ['match', ['get', 'mag'], 1, '#ffb020', 2, '#ff7a1a', 3, '#ff2d2d', 4, '#9b0d0d', '#ffb020'], 'line-width': w(3.5, 11) } });
 
       // waypoint
       map.addSource('target', { type: 'geojson', data: pointFC(null) });
@@ -1301,11 +1306,110 @@
         steps.push({ loc: [+loc[0].toFixed(4), +loc[1].toFixed(4)], type: st.maneuver.type, modifier: st.maneuver.modifier, exit: st.maneuver.exit, name: st.name, ref: st.ref,
                      dest: st.destinations || '', exits: st.exits || '', lanes: (ix && ix.lanes) || null, at: cum[bi] });
       }
-      return { coords, cum, durCum, steps, len: r.distance, dur: r.duration };
+      const R = { coords, cum, durCum, steps, len: r.distance, dur: r.duration, src: 'osrm', at: Date.now(), delay: 0, traffic: [], limits: [] };
+      const x = r.extra;
+      if (x) {
+        const at = (i) => cum[clamp(i, 0, cum.length - 1)];
+        R.src = x.src; R.delay = x.delay || 0;
+        R.traffic = x.traffic.map((t) => ({ a: at(t.s), b: at(t.e), mag: t.mag, cat: t.cat, kmh: t.kmh, delay: t.delay, id: t.id || `${t.s}` }));
+        R.limits = x.limits.map((l) => ({ a: at(l.s), b: at(l.e), kmh: l.kmh }));
+      }
+      return R;
     }
+
+    // ----- TomTom (traffic) → the same shape as an OSRM route, so everything downstream stays the same -----
+    const TT_MAN = {
+      DEPART: ['depart'], ARRIVE: ['arrive', 'straight'], ARRIVE_LEFT: ['arrive', 'left'], ARRIVE_RIGHT: ['arrive', 'right'],
+      STRAIGHT: ['turn', 'straight'], KEEP_RIGHT: ['fork', 'slight right'], KEEP_LEFT: ['fork', 'slight left'],
+      BEAR_RIGHT: ['turn', 'slight right'], BEAR_LEFT: ['turn', 'slight left'], TURN_RIGHT: ['turn', 'right'], TURN_LEFT: ['turn', 'left'],
+      SHARP_RIGHT: ['turn', 'sharp right'], SHARP_LEFT: ['turn', 'sharp left'], MAKE_UTURN: ['turn', 'uturn'], TRY_MAKE_UTURN: ['turn', 'uturn'],
+      ENTER_MOTORWAY: ['merge'], ENTER_FREEWAY: ['merge'], ENTER_HIGHWAY: ['merge'], ENTRANCE_RAMP: ['on ramp'],
+      TAKE_EXIT: ['off ramp'], MOTORWAY_EXIT_LEFT: ['off ramp', 'slight left'], MOTORWAY_EXIT_RIGHT: ['off ramp', 'slight right'],
+      SWITCH_PARALLEL_ROAD: ['fork'], SWITCH_MAIN_ROAD: ['fork'], FOLLOW: ['new name', 'straight'],
+      ROUNDABOUT_CROSS: ['roundabout', 'straight'], ROUNDABOUT_RIGHT: ['roundabout', 'right'], ROUNDABOUT_LEFT: ['roundabout', 'left'], ROUNDABOUT_BACK: ['roundabout', 'uturn'],
+    };
+    const LANE_DIR = { STRAIGHT: 'straight', SLIGHT_RIGHT: 'slight right', RIGHT: 'right', SHARP_RIGHT: 'sharp right', SLIGHT_LEFT: 'slight left',
+                       LEFT: 'left', SHARP_LEFT: 'sharp left', U_TURN_LEFT: 'uturn', U_TURN_RIGHT: 'uturn' };
+    const modOfAngle = (a) => { const x = Math.abs(a), side = a < 0 ? 'left' : 'right';
+      return x < 15 ? 'straight' : x < 60 ? `slight ${side}` : x < 135 ? side : x < 170 ? `sharp ${side}` : 'uturn'; };
+    function fromTomTom(b) {
+      const pts = b.pts;
+      if (!pts || pts.length < 2) return null;
+      const cum = cumulative(pts);
+      // seconds per segment: spread each instruction-to-instruction time over its length
+      const ins = b.ins.filter((i) => i.i >= 0 && i.i < pts.length).sort((x, y) => x.i - y.i);
+      const dur = new Array(pts.length - 1).fill(0);
+      for (let k = 0; k + 1 < ins.length; k++) {
+        const i0 = ins[k].i, i1 = ins[k + 1].i, dt = Math.max(0, ins[k + 1].t - ins[k].t), len = (cum[i1] - cum[i0]) || 1;
+        for (let i = i0; i < i1; i++) dur[i] = dt * ((cum[i + 1] - cum[i]) / len);
+      }
+      const steps = [];
+      for (const i of ins) {
+        const m = TT_MAN[i.m];
+        if (!m) continue;                                     // waypoints, ferries…
+        const type = m[0], modifier = m[1] || modOfAngle(i.a);
+        steps.push({ maneuver: { type, modifier, exit: i.rx || undefined, location: pts[i.i] }, name: i.st, ref: i.rn, destinations: i.sp, exits: i.ex, _i: i.i });
+      }
+      // lanes: the section just before a manoeuvre, if it's close to it
+      for (const sec of b.sec.filter((x) => x.k === 'LANES')) {
+        const st = steps.find((x) => x._i >= sec.s && x.maneuver.type !== 'depart');
+        if (!st || cum[st._i] - cum[Math.min(sec.e, pts.length - 1)] > 400 || !sec.lanes || sec.lanes.length < 2) continue;
+        st.intersections = [{ lanes: sec.lanes.map((l) => {
+          const dirs = l.d.map((d) => LANE_DIR[d] || 'straight');
+          const f = LANE_DIR[l.f];
+          return { valid: !!l.f, indications: f ? [f, ...dirs.filter((d) => d !== f)] : dirs };
+        }) }];
+      }
+      return {
+        geometry: { coordinates: pts }, distance: b.summary.len, duration: b.summary.dur,
+        legs: [{ steps, annotation: { duration: dur } }],
+        extra: { src: 'tomtom', delay: b.summary.delay || 0,
+          traffic: b.sec.filter((x) => x.k === 'TRAFFIC').map((x) => ({ s: x.s, e: x.e, mag: x.mag, cat: x.cat, kmh: x.kmh, delay: x.delay, id: x.id })),
+          limits: b.sec.filter((x) => x.k === 'SPEED_LIMIT' && x.kmh).map((x) => ({ s: x.s, e: x.e, kmh: x.kmh })) },
+      };
+    }
+
+    // ----- traffic budget: the server caps everyone at 40% of TomTom's free plan; the phone adds its own limits -----
+    const TRAF = {
+      DAILY: 20, blockedUntil: 0, lastAt: 0,
+      dev: (() => {
+        let d = localStorage.getItem(LS('dev'));
+        if (!d) { d = [...crypto.getRandomValues(new Uint8Array(10))].map((x) => x.toString(16).padStart(2, '0')).join(''); localStorage.setItem(LS('dev'), d); }
+        return d;
+      })(),
+      used() { try { const c = JSON.parse(localStorage.getItem(LS('ttUse')) || '{}'); return c.day === new Date().toISOString().slice(0, 10) ? c.n : 0; } catch { return 0; } },
+      allowed(rerouting) {
+        const now = Date.now();
+        if (!navigator.onLine || now < this.blockedUntil || this.used() >= this.DAILY) return false;
+        if (rerouting && now - this.lastAt < 60000) return false;   // a quick wrong turn: the free router fixes it
+        return !new URLSearchParams(location.search).has('notraffic');
+      },
+      async route(p, t) {
+        const now = Date.now();
+        this.lastAt = now;
+        try { localStorage.setItem(LS('ttUse'), JSON.stringify({ day: new Date().toISOString().slice(0, 10), n: this.used() + 1 })); } catch {}
+        const q = new URLSearchParams({ from: `${p.lat.toFixed(5)},${p.lon.toFixed(5)}`, to: `${(+t.place.lat).toFixed(5)},${(+t.place.lon).toFixed(5)}`, dev: this.dev });
+        if ((p.speed || 0) > 2 && p.course != null && !isNaN(p.course)) q.set('heading', String(Math.round(norm360(p.course)) % 360));
+        const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 12000);
+        try {
+          const res = await fetch(`/api/route?${q}`, { signal: ctl.signal });
+          if (!res.ok) { this.blockedUntil = now + (res.status === 400 ? 10 : 30) * 60000; return null; }
+          return fromTomTom(await res.json());
+        } catch { this.blockedUntil = now + 5 * 60000; return null; }
+        finally { clearTimeout(timer); }
+      },
+    };
+    // the part of the route line between two distances along it
+    function subLine(a, b) {
+      const A = pointAt(a), B = pointAt(b);
+      return [[A[0], A[1]], ...G.route.slice(A[2] + 1, B[2] + 1), [B[0], B[1]]];
+    }
+    const trafficFresh = () => G.src === 'tomtom' && Date.now() - G.routeWall < 20 * 60000;
     function applyRoute(R, key) {
       G.route = R.coords; G.cum = R.cum; G.durCum = R.durCum; G.steps = R.steps;
       G.routeLen = R.len; G.routeDur = R.dur; G.routeKey = key;
+      G.src = R.src || 'osrm'; G.routeWall = R.at || 0; G.traffic = R.traffic || []; G.limits = R.limits || []; G.delay = R.delay || 0;
+      el.gTT.hidden = G.src !== 'tomtom';
       G.routeId++; G.nav = freshNav();
       const dest = key.split('|')[0];
       if (G.spokenFor !== dest) { G.spokenFor = dest; G.spoken = new Set(); }
@@ -1329,14 +1433,17 @@
       return null;
     }
 
-    async function fetchRoute() {
+    async function fetchRoute(refresh) {
       const t = S.target, p = S.pos;
       if (!t || !p || G.fetching) return;
       const prof = travelProfile(t);
       const key = routeKeyFor(t);
       const now = performance.now();
       const rerouting = G.routeKey === key && !!G.route;
-      if (rerouting) {
+      const oldLeft = refresh && G.mins != null ? G.mins * 60 : null;
+      if (refresh) {
+        if (!rerouting) return;
+      } else if (rerouting) {
         if (G.nav.onRoute !== false) return;                          // on the route (or not matched yet)
         if (now - (G.nav.offSince || now) < 3000) return;             // off it for 3 s before re-routing
         if (now - G.routeAt < 6000) return;
@@ -1345,14 +1452,21 @@
         if (!rerouting) { const R = savedRoute(key, p); if (R) { applyRoute(R, key); sync(true); } }
         return;
       }
+      // switching back to a place you routed to a moment ago: reuse that traffic route instead of asking again
+      if (!rerouting && prof === 'car') {
+        const R0 = savedRoute(key, p);
+        if (R0 && R0.src === 'tomtom' && Date.now() - R0.at < 180000) { applyRoute(R0, key); G.routeAt = now; sync(true); return; }
+      }
       G.fetching = true; G.routeAt = now;
       sync(true);
+      let r = null;
+      if (prof === 'car' && TRAF.allowed(rerouting && !refresh)) r = await TRAF.route(p, t);
+      if (refresh && !r) { G.fetching = false; G.routeWall = Date.now(); return; }   // no traffic update now: keep the route you have
       const ll = `${p.lon.toFixed(6)},${p.lat.toFixed(6)};${t.place.lon},${t.place.lat}`;
       const q = '?overview=full&geometries=geojson&steps=true&annotations=duration';
       const urls = [`https://routing.openstreetmap.de/routed-${prof}/route/v1/driving/${ll}${q}`];
       if (prof === 'car') urls.push(`https://router.project-osrm.org/route/v1/driving/${ll}${q}`);
-      let r = null;
-      for (const u of urls) {
+      for (const u of r ? [] : urls) {
         const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 9000);
         try {
           const j = await (await fetch(u, { signal: ctl.signal })).json();
@@ -1368,10 +1482,16 @@
           r.geometry.coordinates.unshift([p.lon, p.lat]);
           const ann = r.legs[0] && r.legs[0].annotation;
           if (ann && ann.duration) ann.duration.unshift(gap / 4);
+          if (r.extra) for (const x of [...r.extra.traffic, ...r.extra.limits]) { x.s++; x.e++; }
         }
         const R = processRoute(r);
         applyRoute(R, key); saveRoute(key, R); G.failKey = null;
-        if (!rerouting && prof === 'car') voice.say(`Starting route to ${latin(t.place.name) || 'your destination'}. ${Math.max(1, Math.round(R.dur / 60))} minutes.`);
+        const tmin = Math.round(R.delay / 60);
+        if (refresh) {
+          if (oldLeft != null && oldLeft - R.dur > 150) voice.say(`Faster route found. It saves ${Math.round((oldLeft - R.dur) / 60)} minutes.`);
+        } else if (!rerouting && prof === 'car') {
+          voice.say(`Starting route to ${latin(t.place.name) || 'your destination'}. ${Math.max(1, Math.round(R.dur / 60))} minutes${tmin >= 2 ? `, including ${tmin} minutes of traffic` : ''}.`);
+        }
       } else if (rerouting) {
         G.nav.offSince = now;                                         // keep the old route, try again shortly
       } else {
@@ -1428,9 +1548,21 @@
       const eta = new Date(Date.now() + secs * 1000);
       const mins = Math.max(1, Math.round(secs / 60));
       G.remain = remain; G.mins = mins;
-      setText(el.gStatus, N.onRoute === false
+      const fresh = trafficFresh();
+      const ahead = fresh ? G.traffic.filter((x) => x.b > along) : [];
+      const delayMin = Math.round(ahead.reduce((n, x) => n + (x.delay || 0), 0) / 60);
+      const status = N.onRoute === false
         ? (G.fetching ? 'OFF ROUTE · REROUTING…' : 'OFF ROUTE')
-        : `${mins} MIN  ·  ${fmtDist(remain).join(' ').toUpperCase()}  ·  ARRIVE ${eta.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`);
+        : `${mins} MIN  ·  ${delayMin >= 1 ? `<span class="tr">+${delayMin} TRAFFIC</span>  ·  ` : ''}${fmtDist(remain).join(' ').toUpperCase()}  ·  ARRIVE ${eta.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+      setHTML(el.gStatus, status);
+      if (ready) map.getSource('traffic').setData({ type: 'FeatureCollection', features: ahead.filter((x) => x.mag > 0 || x.cat === 'ROAD_CLOSURE').map((x) => ({
+        type: 'Feature', properties: { mag: x.cat === 'ROAD_CLOSURE' ? 4 : x.mag }, geometry: { type: 'LineString', coordinates: subLine(Math.max(x.a, along), x.b) } })) });
+      const lim = G.limits.find((l) => along >= l.a - 5 && along < l.b);
+      G.limit = travelProfile(t) === 'car' && N.onRoute !== false && lim ? lim.kmh : null;
+      // traffic: a fresh picture every 5 minutes while you're driving it (each costs one request from the budget)
+      if (travelProfile(t) === 'car' && N.onRoute && N.speed > 3 && !G.fetching && Date.now() - G.routeWall > 5 * 60000) {
+        G.routeWall = Date.now(); fetchRoute(true);
+      }
 
       // route line from where you are
       const from = N.onRoute === false ? [p.lon, p.lat] : [G.lon ?? here[0], G.lat ?? here[1]];
@@ -1465,6 +1597,16 @@
       el.gThen.hidden = !soon;
       if (soon) setHTML(el.gThenIcon, turnIcon(after));
 
+      // voice: a jam coming up (not while a turn prompt is due)
+      if (N.onRoute && ahead.length && travelProfile(t) === 'car' && (d > 350 || next.type === 'arrive')) {
+        const v = Math.max(N.speed, 8), jam = ahead.find((x) => x.a > along && (x.mag >= 2 || /ROAD_WORK|ROAD_CLOSURE/.test(x.cat)));
+        const dj = jam ? jam.a - along : Infinity;
+        if (jam && dj < Math.max(800, v * 45) && dj > 120 && !G.spoken.has('tr' + jam.id)) {
+          G.spoken.add('tr' + jam.id);
+          const what = jam.cat === 'ROAD_CLOSURE' ? 'Road closed' : jam.cat === 'ROAD_WORK' ? 'Road works' : jam.mag >= 3 ? 'Heavy traffic' : 'Slow traffic';
+          voice.say(`${what} in ${spokenDist(dj)}${jam.b - jam.a > 300 ? `, for ${spokenDist(jam.b - jam.a)}` : ''}`);
+        }
+      }
       // voice: a heads-up well before the turn, then the instruction just before it
       if (N.onRoute) {
         const car = travelProfile(t) === 'car', v = Math.max(N.speed, car ? 8 : 1.4);
@@ -1568,6 +1710,10 @@
         const kmh = Math.round(N.speed * 3.6);
         el.gSpeed.hidden = !(kmh >= 3);
         setText(el.gSpeedNum, String(kmh));
+        const lim = haveRouteNow() ? G.limit : null;
+        el.gLimit.hidden = !lim;
+        if (lim) setText(el.gLimitNum, String(lim));
+        el.gSpeed.classList.toggle('over', !!lim && kmh > lim + 5);
       }
 
       if (G.follow && !G.touching && t > (G.resumeAt || 0)) {
@@ -1575,13 +1721,11 @@
         const kmh = N.speed * 3.6;
         if (G.mini) {
           // minimap: almost top-down, you a little below centre, zooming out as you speed up
+          // street level like a game minimap: the waypoint arrow on the rim shows where far targets are
           const moving = kmh > 8;
-          if (moving) zt = clamp(16.6 - 0.8 * Math.log2(Math.max(kmh, 15) / 15), 14.2, 16.6);
-          else if (tgt) {
-            const mpp = tgt.dist / (Math.min(innerWidth, innerHeight) * 0.38);
-            zt = clamp(Math.log2(156543.03 * Math.cos(G.lat * RAD) / Math.max(mpp, 0.01)), 13.5, 16.6);
-          }
-          pitch = moving ? 28 : 15; top = innerHeight * 0.3;
+          zt = moving ? clamp(17.4 - 0.6 * Math.log2(Math.max(kmh, 20) / 20), 15.7, 17.4) : 17.2;
+          if (moving && G.nextTurnIn != null && G.nextTurnIn < 250) zt += 0.4;
+          pitch = moving ? 30 : 15; top = innerHeight * 0.3;
         } else if (onRoute && kmh > 8) {
           // like a car nav app: zoom out with speed, in for the next turn, you low on screen looking ahead
           zt = clamp(17.3 - 0.75 * Math.log2(Math.max(kmh, 20) / 20), 15, 17.3);
@@ -1685,12 +1829,19 @@
       const kmh = Math.round(G.nav.speed * 3.6);
       el.mmSpeed.hidden = kmh < 3;
       if (kmh >= 3) setHTML(el.mmSpeed, `${kmh}<small>KM/H</small>`);
+      const lanes = turn && !el.gLanes.hidden;
+      el.mmLanes.hidden = !lanes;
+      if (lanes) setHTML(el.mmLanes, el.gLanes.innerHTML);
+      const lim = haveRouteNow() ? G.limit : null;
+      el.mmLimit.hidden = !lim;
+      if (lim) setText(el.mmLimit, String(lim));
+      el.mmSpeed.classList.toggle('over', !!lim && kmh > lim + 5);
     }
 
     if (new URLSearchParams(location.search).has('debug')) {
       window.__map = () => map;
       window.__nav = () => ({ mini: G.mini, tiles: map && map.areTilesLoaded(), center: map && map.getCenter(), pitch: map && map.getPitch(), lat: G.lat, lon: G.lon, along: G.nav.along, onRoute: G.nav.onRoute, hdg: G.nav.hdg, speed: G.nav.speed,
-                              zoom: map && map.getZoom(), routePts: G.route && G.route.length, routeId: G.routeId, route: G.route });
+                              zoom: map && map.getZoom(), routePts: G.route && G.route.length, routeId: G.routeId, route: G.route, src: G.src, limit: G.limit, traffic: G.traffic.length });
     }
     const pickerStyle = () => {
       const st = JSON.parse(JSON.stringify(STYLE));
@@ -1839,7 +1990,23 @@
                : pr.type === 'street' ? 'street' : 'area';
     return { title, sub, kind };
   }
-  function homeSearch() {
+  // Photon (search as you type) is the main service. When it's down, OpenStreetMap's own search (Nominatim) takes over,
+  // but only for searches you submit: its rules don't allow search-as-you-type.
+  let photonDownUntil = 0;
+  const NOM = 'https://nominatim.openstreetmap.org';
+  function fromNominatim(r) {   // → the same shape Photon answers with
+    const a = r.address || {};
+    const type = r.category === 'highway' ? 'street' : (r.category === 'place' || r.category === 'boundary') ? 'district' : 'house';
+    return { geometry: { coordinates: [+r.lon, +r.lat] }, properties: {
+      name: r.name || '', street: a.road || '', housenumber: a.house_number || '', district: a.suburb || a.neighbourhood || a.quarter || a.city_district || '',
+      city: a.city || a.town || a.village || (a.state || '').replace(/ Emirate$/, ''), state: '', country: a.country || '', type, osm_key: r.category } };
+  }
+  async function getJSON(url, ms) {
+    const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), ms);
+    try { const r = await fetch(url, { signal: ctl.signal }); if (!r.ok) throw new Error(r.status); return await r.json(); }
+    finally { clearTimeout(timer); }
+  }
+  function homeSearch(explicit) {
     clearTimeout(searchTimer);
     const q = el.homeSearch.value.trim();
     el.homeClear.hidden = !el.homeSearch.value;
@@ -1854,20 +2021,29 @@
       return;
     }
     if (q.length < 2) { statusRow('Keep typing…'); return; }
+    const backup = Date.now() < photonDownUntil;
+    if (backup && !explicit) { statusRow('Tap <b>Search</b> on the keyboard to look it up.'); return; }
     statusRow('<span class="spinner"></span>Searching…');
     searchTimer = setTimeout(async () => {
       const seq = ++searchSeq;
-      const bias = S.pos ? `&lat=${S.pos.lat.toFixed(3)}&lon=${S.pos.lon.toFixed(3)}&location_bias_scale=0.1` : '';
-      let feats = [];
-      try {
-        const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 8000);
-        const j = await (await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=8&lang=en${bias}`, { signal: ctl.signal })).json();
-        clearTimeout(timer);
-        feats = j.features || [];
-      } catch { feats = null; }
+      let feats = null;
+      if (!backup) {
+        const bias = S.pos ? `&lat=${S.pos.lat.toFixed(3)}&lon=${S.pos.lon.toFixed(3)}&location_bias_scale=0.1` : '';
+        try { feats = (await getJSON(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=8&lang=en${bias}`, 5000)).features || []; }
+        catch { if (navigator.onLine) photonDownUntil = Date.now() + 5 * 60000; }
+      }
+      if (!feats && navigator.onLine && (explicit || backup)) {
+        const vb = S.pos ? `&viewbox=${(S.pos.lon - 0.6).toFixed(2)},${(S.pos.lat + 0.6).toFixed(2)},${(S.pos.lon + 0.6).toFixed(2)},${(S.pos.lat - 0.6).toFixed(2)}` : '';
+        try { feats = (await getJSON(`${NOM}/search?q=${encodeURIComponent(q)}&format=jsonv2&addressdetails=1&limit=8&accept-language=en${vb}`, 8000)).map(fromNominatim); }
+        catch { feats = null; }
+      }
       if (seq !== searchSeq) return;
       el.homeResults.innerHTML = '';
-      if (!feats) { statusRow(navigator.onLine ? 'Search isn’t responding. Try again in a moment.' : 'You’re offline. Search needs an internet connection.'); return; }
+      if (!feats) {
+        statusRow(!navigator.onLine ? 'You’re offline. Search needs an internet connection.'
+          : explicit ? 'Search isn’t responding. Try again in a moment.' : 'Tap <b>Search</b> on the keyboard to look it up.');
+        return;
+      }
       if (S.pos) {
         const far = (f) => vincenty(S.pos.lat, S.pos.lon, f.geometry.coordinates[1], f.geometry.coordinates[0]).dist > 400000;
         const near = feats.filter((f) => !far(f));
@@ -1938,8 +2114,15 @@
     setText(el.editAddr, 'Finding the address…');
     let addr = '';
     try {
-      const j = await (await fetch(`https://photon.komoot.io/reverse?lat=${lat.toFixed(6)}&lon=${lon.toFixed(6)}&lang=en&limit=1`)).json();
-      const f = j.features && j.features[0];
+      let f = null;
+      if (Date.now() >= photonDownUntil) {
+        try { const j = await getJSON(`https://photon.komoot.io/reverse?lat=${lat.toFixed(6)}&lon=${lon.toFixed(6)}&lang=en&limit=1`, 5000); f = j.features && j.features[0]; }
+        catch { photonDownUntil = Date.now() + 5 * 60000; }
+      }
+      if (!f && Date.now() < photonDownUntil) {
+        const r = await getJSON(`${NOM}/reverse?lat=${lat.toFixed(6)}&lon=${lon.toFixed(6)}&format=jsonv2&zoom=18&addressdetails=1&accept-language=en`, 8000);
+        if (r && !r.error) f = fromNominatim(r);
+      }
       if (f) {
         const pr = { ...(f.properties || {}) };
         // a shop or restaurant next door isn't your address: keep buildings and places, drop other names
@@ -2208,11 +2391,11 @@
         game.sync();
       });
     }
-    el.homeSearch.addEventListener('input', homeSearch);
+    el.homeSearch.addEventListener('input', () => homeSearch(false));
     el.homeSearch.addEventListener('focus', () => { el.homeCancel.hidden = false; if (settings.state !== 'large') settings.set('large'); });
     el.homeSearch.addEventListener('blur', () => { if (!el.homeSearch.value) el.homeCancel.hidden = true; });
-    el.homeSearch.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); homeSearch(); el.homeSearch.blur(); } });
-    el.homeClear.addEventListener('click', () => { el.homeSearch.value = ''; homeSearch(); el.homeSearch.focus(); });
+    el.homeSearch.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); homeSearch(true); el.homeSearch.blur(); } });
+    el.homeClear.addEventListener('click', () => { el.homeSearch.value = ''; homeSearch(false); el.homeSearch.focus(); });
     el.homeCancel.addEventListener('click', () => { el.homeSearch.value = ''; el.homeSearch.blur(); homesPage('browse'); el.homeCancel.hidden = true; });
     const useHere = () => {
       if (!S.pos) { toast('Waiting for your location…'); return; }

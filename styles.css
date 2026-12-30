@@ -586,3 +586,32 @@ body.mini .motion-chip { top: auto; bottom: calc(env(safe-area-inset-bottom) + 1
 body.mini .motion-chip button { min-height: 26px; }
 /* Waypoint: the header and turn banner own the top, so the chip waits above the trip line */
 body[data-view="game"]:not(.mini) .motion-chip { top: auto; bottom: calc(env(safe-area-inset-bottom) + 160px); }
+
+/* ================= Traffic & speed limits ================= */
+.g-limit { position: absolute; left: 22px; bottom: calc(env(safe-area-inset-bottom) + 222px); z-index: 2; width: 52px; height: 52px; border-radius: 50%;
+  display: grid; place-items: center; background: #fff; border: 5px solid #e0242b; box-shadow: 0 3px 12px rgba(0, 0, 0, .5); }
+.g-limit[hidden] { display: none; }
+.g-limit b { font: 900 19px/1 -apple-system, system-ui, sans-serif; color: #111; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.g-speed.over { background: #e0242b !important; border-color: #fff !important; }
+body.mini .g-limit { display: none; }
+#game .g-status .tr { color: #ffb020; }
+
+/* ================= Landscape minimap: lanes, limit ================= */
+.mm-lanes, .mm-limit { display: none; }
+body.mini .mm-lanes {
+  display: flex; gap: 3px; position: absolute; z-index: 2; pointer-events: none;
+  top: calc(max(8px, env(safe-area-inset-top)) + 66px); left: calc(max(8px, env(safe-area-inset-left)) + 18px);
+  padding: 6px 9px; background: rgba(8, 10, 14, .86); border-left: 3px solid #ff2d95; transform: skewX(-8deg);
+}
+body.mini .mm-lanes[hidden] { display: none; }
+.mm-lanes svg { width: 30px; height: 34px; transform: skewX(8deg); overflow: visible; }
+.mm-lanes svg + svg { border-left: 1.5px dashed rgba(255, 255, 255, .25); padding-left: 3px; }
+.mm-lanes path, .mm-lanes circle { fill: none; stroke: #fff; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.mm-lanes svg.off path, .mm-lanes svg.off circle { stroke: rgba(255, 255, 255, .22); }
+body.mini .mm-limit {
+  display: grid; place-items: center; position: absolute; z-index: 2; pointer-events: none; width: 38px; height: 38px; border-radius: 50%;
+  bottom: calc(max(8px, env(safe-area-inset-bottom)) + 44px); right: calc(max(8px, env(safe-area-inset-right)) + 20px);
+  background: #fff; border: 4px solid #e0242b; font: 900 14px/1 -apple-system, system-ui, sans-serif; color: #111; font-variant-numeric: tabular-nums;
+}
+body.mini .mm-limit[hidden] { display: none; }
+body.mini .mm-speed.over { color: #ff4a4a; }
