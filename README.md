@@ -23,6 +23,11 @@ current location) or by long-pressing the map. Homes are stored only on the devi
 - **Limits:** routes come from the free OSRM servers: no live traffic, no speed limits, no police or hazard reports.
   Real-time traffic needs a paid or key-based API (e.g. TomTom, Mapbox, HERE).
 
+## Landscape = minimap
+Turn the phone on its side (e.g. in a car mount) and any view becomes a full-screen, game-style minimap: flat heading-up
+map, no labels, route line, waypoint marker (pinned to the rim when it's off the map), a north marker riding the rim,
+next turn, destination with distance/time, and speed. The screen stays on. Turning back restores the view you were in.
+
 ## Offline
 - App, map library and UAE places are stored on the device on first visit; compass, finder and distances need no signal.
 - Map tiles you've seen are cached automatically (up to ~4,000), and ••• → **Save Map Offline** stores everything within

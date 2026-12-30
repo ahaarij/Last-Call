@@ -66,7 +66,8 @@
     settingsBtn: $('settingsBtn'), settingsSheet: $('settingsSheet'), settingsScrim: $('settingsScrim'),
     viewList: $('viewList'), hapticsToggle: $('hapticsToggle'), menu: $('menu'), menuCatcher: $('menuCatcher'), menuHomes: $('menuHomes'),
     finder: $('finder'), fName: $('fName'), fSub: $('fSub'), fDist: $('fDist'), fDir: $('fDir'), fArrow: $('fArrow'),
-    gView: $('game'), gMap: $('gMap'), gTag: $('gTag'), gName: $('gName'), gDist: $('gDist'), gStatus: $('gStatus'),
+    gView: $('game'), gMap: $('gMap'), mmNorth: $('mmNorth'), mmTurn: $('mmTurn'), mmTurnIcon: $('mmTurnIcon'), mmTurnDist: $('mmTurnDist'),
+    mmDest: $('mmDest'), mmDot: $('mmDot'), mmName: $('mmName'), mmDist: $('mmDist'), mmSpeed: $('mmSpeed'), gTag: $('gTag'), gName: $('gName'), gDist: $('gDist'), gStatus: $('gStatus'),
     gEdge: $('gEdge'), gEdgeDist: $('gEdgeDist'), gRecenter: $('gRecenter'),
     gTurn: $('gTurn'), gTurnIcon: $('gTurnIcon'), gTurnDist: $('gTurnDist'), gTurnRoad: $('gTurnRoad'),
     gTurnSign: $('gTurnSign'), gLanes: $('gLanes'), gThen: $('gThen'), gThenIcon: $('gThenIcon'),
@@ -351,6 +352,10 @@
     }
     S.pos = { lat: c.latitude, lon: c.longitude, acc: c.accuracy, alt: c.altitude || 0, altKnown: c.altitude != null, at: now,
               course, speed };
+    if (!S.lastSaved || now - S.lastSaved > 20000) {
+      S.lastSaved = now;
+      try { localStorage.setItem(LS('lastPos'), JSON.stringify([+c.latitude.toFixed(5), +c.longitude.toFixed(5)])); } catch {}
+    }
     if (!S.declAt || approx(S.declAt, S.pos) > 5000) {
       try { S.decl = self.magvar.magvar(S.pos.lat, S.pos.lon, (S.pos.alt || 0) / 1000); } catch { S.decl = 0; }
       S.declAt = { lat: S.pos.lat, lon: S.pos.lon };
@@ -720,10 +725,10 @@
 
   // ---------- views ----------
   const VIEWS = ['compass', 'finder', 'game'];
-  function setView(v) {
+  function setView(v, temporary) {
     if (!VIEWS.includes(v)) v = 'compass';
     S.view = v;
-    localStorage.setItem(LS('view'), v);
+    if (!temporary) localStorage.setItem(LS('view'), v);
     el.body.dataset.view = v;
     for (const li of el.viewList.children) li.setAttribute('aria-checked', String(li.dataset.view === v));
     document.querySelector('meta[name="theme-color"]').content = v === 'game' ? '#141a21' : '#000000';
@@ -743,7 +748,9 @@
   // quirks): cache first, network to fill gaps, quiet refresh after two weeks. "Save Map Offline" fills a second
   // cache that is never trimmed.
   const TILES = (() => {
-    const RUNTIME = 'data-tiles', SAVED = 'data-tiles-saved', MAX = 4000, FRESH = 14 * 864e5;
+    // 'data-tiles' (v1) could hold empty tiles: the buffer was handed to MapLibre before it was copied into the cache
+    const RUNTIME = 'data-tiles-v2', SAVED = 'data-tiles-saved', MAX = 4000, FRESH = 14 * 864e5;
+    try { caches.delete('data-tiles'); } catch {}
     const tileKey = (z, x, y) => `${location.origin}/__tiles/${z}/${x}/${y}.pbf`;
     const fontKey = (f, r) => `${location.origin}/__fonts/${encodeURIComponent(f)}/${r}.pbf`;
     const fontURL = (f, r) => `https://tiles.openfreemap.org/fonts/${encodeURIComponent(f)}/${r}.pbf`;
@@ -776,7 +783,13 @@
         return (await (await caches.open(RUNTIME)).match(key)) || (await (await caches.open(SAVED)).match(key)) || null;
       } catch { return null; }
     }
-    async function store(key, buf) {
+    // MapLibre takes ownership of the buffers it's given (they become empty), so cache a copy taken right away
+    function store(key, buf) {
+      const copy = buf.slice(0);
+      if (!copy.byteLength) return;
+      storeCopy(key, copy);
+    }
+    async function storeCopy(key, buf) {
       try {
         const c = await caches.open(RUNTIME);
         await c.put(key, resp(buf));
@@ -790,21 +803,31 @@
       const key = tileKey(z, x, y);
       const hit = await lookup(key);
       if (hit) {
-        if (navigator.onLine && Date.now() - (+hit.headers.get('x-at') || 0) > FRESH) net(z, x, y).then((b) => store(key, b)).catch(() => {});
-        return hit.arrayBuffer();
+        const buf = await hit.arrayBuffer();
+        if (buf.byteLength) {
+          if (navigator.onLine && Date.now() - (+hit.headers.get('x-at') || 0) > FRESH) net(z, x, y).then((b) => store(key, b)).catch(() => {});
+          return buf;
+        }
       }
-      const buf = await net(z, x, y, signal);
-      store(key, buf);
-      return buf;
+      for (let attempt = 0; ; attempt++) {
+        try {
+          const buf = await net(z, x, y, signal);
+          store(key, buf);
+          return buf;
+        } catch (e) {
+          if ((signal && signal.aborted) || attempt >= 2 || !navigator.onLine) throw e;
+          await new Promise((r) => setTimeout(r, 600 * (attempt + 1)));
+        }
+      }
     }
     async function font(f, r, signal) {
       const key = fontKey(f, r);
       const hit = await lookup(key);
-      if (hit) return hit.arrayBuffer();
+      if (hit) { const b = await hit.arrayBuffer(); if (b.byteLength) return b; }
       const res = await fetch(fontURL(f, r), { signal });
       if (!res.ok) throw new Error('font ' + res.status);
       const buf = await res.arrayBuffer();
-      try { await (await caches.open(SAVED)).put(key, resp(buf)); } catch {}
+      try { await (await caches.open(SAVED)).put(key, resp(buf.slice(0))); } catch {}
       return buf;
     }
     function register() {
@@ -941,6 +964,8 @@
             'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
             'fill-extrusion-opacity': 0.9,
           } },
+        { id: 'buildings-flat', type: 'fill', source: 'omt', 'source-layer': 'building', minzoom: 13, layout: { visibility: 'none' },
+          paint: { 'fill-color': '#262e39', 'fill-outline-color': '#323c48' } },
         { id: 'road-label', type: 'symbol', source: 'omt', 'source-layer': 'transportation_name', minzoom: 14,
           layout: {
             'symbol-placement': 'line', 'text-field': NAME, 'text-font': ['Noto Sans Bold'],
@@ -978,7 +1003,10 @@
     async function create() {
       await loadLib();
       TILES.register();
-      const p = S.pos || { lat: 25.2048, lon: 55.2708 };
+      let last = null;
+      try { last = JSON.parse(localStorage.getItem(LS('lastPos')) || 'null'); } catch {}
+      const p = S.pos || (last && { lat: last[0], lon: last[1] }) || { lat: 25.2048, lon: 55.2708 };
+      G.placeholder = !S.pos;
       G.lat = p.lat; G.lon = p.lon;
       map = new maplibregl.Map({
         container: el.gMap, style: STYLE, center: [p.lon, p.lat], zoom: 16, pitch: 52, bearing: 0,
@@ -1070,7 +1098,23 @@
       map.on('contextmenu', (e) => openPin(e.lngLat));
 
       ready = true;
+      applyMini();
       sync();
+    }
+
+    // landscape minimap: flat, label-free map; portrait: the full 3D map
+    function applyMini() {
+      if (!ready) return;
+      const vis = (id, on) => map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
+      vis('buildings', !G.mini); vis('buildings-flat', G.mini);
+      vis('road-label', !G.mini); vis('place-label', !G.mini); vis('places-label', !G.mini);
+      G.blend = null;
+      map.resize();
+    }
+    function setMini(on) {
+      if (G.mini === on) return;
+      G.mini = on;
+      applyMini();
     }
 
     function show() {
@@ -1381,6 +1425,7 @@
       } else secs = G.routeDur * (remain / total);
       const eta = new Date(Date.now() + secs * 1000);
       const mins = Math.max(1, Math.round(secs / 60));
+      G.remain = remain; G.mins = mins;
       setText(el.gStatus, N.onRoute === false
         ? (G.fetching ? 'OFF ROUTE · REROUTING…' : 'OFF ROUTE')
         : `${mins} MIN  ·  ${fmtDist(remain).join(' ').toUpperCase()}  ·  ARRIVE ${eta.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`);
@@ -1457,6 +1502,7 @@
       }
 
       if (!navTick()) {
+        G.remain = null;
         el.gTurn.hidden = el.gLanes.hidden = el.gThen.hidden = true;
         G.nextTurnIn = null;
         let status = '', coords = [];
@@ -1475,6 +1521,12 @@
       const tgt = S.target, p = S.pos;
       if (!ready || !p) return;
       const N = G.nav;
+      // first real fix (map opened at your last spot or a default), or a big jump: go straight there
+      if (G.placeholder || Math.abs(p.lat - G.lat) + Math.abs(p.lon - G.lon) > 0.004) {
+        G.placeholder = false;
+        G.lat = p.lat; G.lon = p.lon;
+        if (G.follow) map.jumpTo({ center: [p.lon, p.lat] });
+      }
       if (p.at !== N.fixAt) onFix(p, t);
       else if (t - N.fixPerf > 4000) N.speed = 0;   // no fixes for a while: you've stopped (phones only report movement)
 
@@ -1519,7 +1571,16 @@
       if (G.follow && !G.touching && t > (G.resumeAt || 0)) {
         let zt = 16.6, pitch = 52, top = innerHeight * 0.28;
         const kmh = N.speed * 3.6;
-        if (onRoute && kmh > 8) {
+        if (G.mini) {
+          // minimap: almost top-down, you a little below centre, zooming out as you speed up
+          const moving = kmh > 8;
+          if (moving) zt = clamp(16.6 - 0.8 * Math.log2(Math.max(kmh, 15) / 15), 14.2, 16.6);
+          else if (tgt) {
+            const mpp = tgt.dist / (Math.min(innerWidth, innerHeight) * 0.38);
+            zt = clamp(Math.log2(156543.03 * Math.cos(G.lat * RAD) / Math.max(mpp, 0.01)), 13.5, 16.6);
+          }
+          pitch = moving ? 28 : 15; top = innerHeight * 0.3;
+        } else if (onRoute && kmh > 8) {
           // like a car nav app: zoom out with speed, in for the next turn, you low on screen looking ahead
           zt = clamp(17.3 - 0.75 * Math.log2(Math.max(kmh, 20) / 20), 15, 17.3);
           if (G.nextTurnIn != null && G.nextTurnIn < 180) zt += 0.5;
@@ -1553,10 +1614,18 @@
         map.setPaintProperty('target-pulse', 'circle-opacity', 0.45 * (1 - ph));
       }
 
+      const W = innerWidth, H = innerHeight;
+      const box = G.mini ? miniBox() : null;
+      const me0 = map.project([G.lon, G.lat]);
+      if (G.mini) { // north marker riding the minimap's rim
+        const [nx, ny] = edgeAt(me0.x, me0.y, -map.getBearing(), box.L, box.R, box.T, box.B);
+        el.mmNorth.style.transform = `translate(${nx.toFixed(1)}px, ${ny.toFixed(1)}px)`;
+        if (t - (G.mmAt || 0) > 200) { G.mmAt = t; miniHud(tgt, p); }
+      }
+
       // waypoint off-screen → pink arrow on the screen edge pointing the way
       if (tgt) {
-        const W = innerWidth, H = innerHeight;
-        const L = 44, R = W - 44, T = 170, B = H - 190;
+        const { L, R, T, B } = box || { L: 44, R: W - 44, T: 170, B: H - 190 };
         const me = map.project([G.lon, G.lat]);
         const sp = map.project([tgt.place.lon, tgt.place.lat]);
         let a;
@@ -1566,14 +1635,9 @@
         const onScreen = !facingAway && sp.x > L && sp.x < R && sp.y > T && sp.y < B;
         if (onScreen) { el.gEdge.style.display = 'none'; }
         else {
-          const ox = clamp(me.x, L, R), oy = clamp(me.y, T, B), ar = a * RAD;
-          const dx = Math.sin(ar), dy = -Math.cos(ar);
-          let s = Infinity;
-          if (dx > 1e-6) s = Math.min(s, (R - ox) / dx); else if (dx < -1e-6) s = Math.min(s, (L - ox) / dx);
-          if (dy > 1e-6) s = Math.min(s, (B - oy) / dy); else if (dy < -1e-6) s = Math.min(s, (T - oy) / dy);
-          if (!isFinite(s)) s = 0;
+          const [ex, ey] = edgeAt(me.x, me.y, a, L, R, T, B);
           el.gEdge.style.display = 'block';
-          el.gEdge.style.transform = `translate(${(ox + dx * s).toFixed(1)}px, ${(oy + dy * s).toFixed(1)}px)`;
+          el.gEdge.style.transform = `translate(${ex.toFixed(1)}px, ${ey.toFixed(1)}px)`;
           el.gEdge.firstElementChild.style.transform = `rotate(${a.toFixed(1)}deg)`;
           setText(el.gEdgeDist, fmtDist(tgt.dist).join(' ').toUpperCase());
         }
@@ -1582,11 +1646,51 @@
       }
     }
 
+    // where a ray from (ox, oy) heading `deg` (0 = up) leaves the rectangle
+    function edgeAt(ox, oy, deg, L, R, T, B) {
+      ox = clamp(ox, L, R); oy = clamp(oy, T, B);
+      const dx = Math.sin(deg * RAD), dy = -Math.cos(deg * RAD);
+      let s = Infinity;
+      if (dx > 1e-6) s = Math.min(s, (R - ox) / dx); else if (dx < -1e-6) s = Math.min(s, (L - ox) / dx);
+      if (dy > 1e-6) s = Math.min(s, (B - oy) / dy); else if (dy < -1e-6) s = Math.min(s, (T - oy) / dy);
+      if (!isFinite(s)) s = 0;
+      return [ox + dx * s, oy + dy * s];
+    }
+    let boxCache = null;
+    function miniBox() {
+      const W = innerWidth, H = innerHeight;
+      if (!boxCache || boxCache.W !== W || boxCache.H !== H) {
+        const r = document.querySelector('.mm-frame').getBoundingClientRect(), m = 22;
+        boxCache = { W, H, L: r.left + m, R: r.right - m, T: r.top + m, B: r.bottom - m };
+      }
+      return boxCache;
+    }
+    // minimap text: next turn, destination + distance/time, speed
+    function miniHud(tgt, p) {
+      const turn = !el.gTurn.hidden;
+      el.mmTurn.hidden = !turn;
+      if (turn) { setHTML(el.mmTurnIcon, el.gTurnIcon.innerHTML); setText(el.mmTurnDist, el.gTurnDist.textContent); }
+      el.mmDest.hidden = !tgt;
+      if (tgt) {
+        const col = MODE_COLOR[S.mode] || PINK;
+        el.mmDot.style.background = col; el.mmDot.style.boxShadow = `0 0 6px ${col}`;
+        setText(el.mmName, tgt.place.name);
+        const here = isHere(tgt, p);
+        setText(el.mmDist, here ? 'ARRIVED' : G.remain != null
+          ? `${fmtDist(G.remain).join(' ').toUpperCase()} · ${G.mins} MIN`
+          : fmtDist(tgt.dist).join(' ').toUpperCase());
+      }
+      const kmh = Math.round(G.nav.speed * 3.6);
+      el.mmSpeed.hidden = kmh < 3;
+      if (kmh >= 3) setHTML(el.mmSpeed, `${kmh}<small>KM/H</small>`);
+    }
+
     if (new URLSearchParams(location.search).has('debug')) {
-      window.__nav = () => ({ lat: G.lat, lon: G.lon, along: G.nav.along, onRoute: G.nav.onRoute, hdg: G.nav.hdg, speed: G.nav.speed,
+      window.__map = () => map;
+      window.__nav = () => ({ mini: G.mini, tiles: map && map.areTilesLoaded(), center: map && map.getCenter(), pitch: map && map.getPitch(), lat: G.lat, lon: G.lon, along: G.nav.along, onRoute: G.nav.onRoute, hdg: G.nav.hdg, speed: G.nav.speed,
                               zoom: map && map.getZoom(), routePts: G.route && G.route.length, routeId: G.routeId, route: G.route });
     }
-    return { show, sync, frame, recenter, clearPin, resize: () => map && map.resize() };
+    return { show, sync, frame, recenter, clearPin, setMini, resize: () => { boxCache = null; if (map) map.resize(); } };
   })();
 
   // ---------- homes, dropped pin, toast ----------
@@ -1934,10 +2038,30 @@
     });
   }
 
+  // ---------- landscape = minimap (a phone on its side in a car mount) ----------
+  const miniMQ = matchMedia('(orientation: landscape) and (max-height: 540px)');
+  let viewBeforeMini = null;
+  function applyLandscape() {
+    const on = miniMQ.matches;
+    el.body.classList.toggle('mini', on);
+    if (on) {
+      if (S.view !== 'game') { viewBeforeMini = S.view; setView('game', true); }
+      closeMenu();
+      requestWakeLock();
+    } else if (viewBeforeMini) {
+      const v = viewBeforeMini; viewBeforeMini = null;
+      setView(v, true);
+    }
+    game.setMini(on);
+    game.resize();
+  }
+
   async function init() {
     buildDial();
     bind();
     setView(S.view);
+    applyLandscape();
+    miniMQ.addEventListener ? miniMQ.addEventListener('change', applyLandscape) : miniMQ.addListener(applyLandscape);
     loadSaved();
     render.all();
     requestAnimationFrame(frame);

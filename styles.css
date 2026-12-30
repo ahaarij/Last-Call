@@ -437,3 +437,54 @@ body[data-view="game"] .pill.filled { background: #ff2d95; }
 .g-voice[aria-pressed="true"] .mute, .g-voice[aria-pressed="false"] .wave { display: none; }
 .g-voice[aria-pressed="false"] { color: rgba(255, 255, 255, .55); }
 .m-label small { display: block; font-size: .75rem; color: var(--label2, rgba(235,235,245,.6)); margin-top: 1px; }
+
+/* ================= landscape minimap ================= */
+.mm-frame, .mm-north, .mm-turn, .mm-dest, .mm-speed { display: none; }
+body.mini .app, body.mini .g-hud, body.mini .g-trip, body.mini .g-speed, body.mini .g-shade { display: none !important; }
+body.mini .mm-frame {
+  display: block; position: absolute; pointer-events: none; z-index: 1; border-radius: 26px;
+  top: max(8px, env(safe-area-inset-top)); bottom: max(8px, env(safe-area-inset-bottom));
+  left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right));
+  /* dark letterbox outside, a thin bezel, and a soft vignette inside */
+  box-shadow: 0 0 0 100vmax #05070a, inset 0 0 0 2.5px rgba(5, 7, 10, .95), inset 0 0 0 4px rgba(255, 255, 255, .16),
+              inset 0 0 70px 10px rgba(0, 0, 0, .55);
+}
+body.mini .mm-north {
+  display: grid; place-items: center; position: absolute; left: 0; top: 0; z-index: 2; width: 26px; height: 26px; margin: -13px 0 0 -13px;
+  border-radius: 50%; background: rgba(8, 10, 14, .92); border: 1.5px solid rgba(255, 255, 255, .5); color: #fff;
+  font: 900 12px/1 -apple-system, system-ui, sans-serif; pointer-events: none; will-change: transform;
+}
+body.mini .mm-turn {
+  display: flex; align-items: center; gap: 8px; position: absolute; z-index: 2; pointer-events: none;
+  top: calc(max(8px, env(safe-area-inset-top)) + 16px); left: calc(max(8px, env(safe-area-inset-left)) + 18px);
+  padding: 6px 12px 6px 8px; background: rgba(8, 10, 14, .82); border-left: 3px solid #ff2d95; transform: skewX(-8deg);
+}
+body.mini .mm-turn[hidden] { display: none; }
+body.mini .mm-turn > * { transform: skewX(8deg); }
+.mm-turn svg { width: 28px; height: 28px; overflow: visible; }
+.mm-turn path, .mm-turn circle { fill: none; stroke: #fff; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.mm-turn .dot { fill: #ff2d95; stroke: #fff; stroke-width: 3; }
+.mm-turn b { font: italic 900 17px/1 -apple-system, system-ui, sans-serif; color: #fff; font-variant-numeric: tabular-nums; }
+body.mini .mm-dest {
+  display: flex; align-items: center; gap: 7px; position: absolute; z-index: 2; pointer-events: none; max-width: 46vw;
+  bottom: calc(max(8px, env(safe-area-inset-bottom)) + 16px); left: calc(max(8px, env(safe-area-inset-left)) + 18px);
+  font: italic 800 12px/1 -apple-system, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .85);
+  text-shadow: 0 1px 4px #000;
+}
+.mm-dest i { width: 9px; height: 9px; flex: none; transform: rotate(45deg); background: #ff2d95; box-shadow: 0 0 6px #ff2d95; }
+.mm-dest span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.mm-dest b { font-weight: 900; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums; }
+body.mini .mm-speed {
+  display: block; position: absolute; z-index: 2; pointer-events: none;
+  bottom: calc(max(8px, env(safe-area-inset-bottom)) + 14px); right: calc(max(8px, env(safe-area-inset-right)) + 20px);
+  font: italic 900 22px/1 -apple-system, system-ui, sans-serif; color: #fff; text-shadow: 0 1px 6px #000; font-variant-numeric: tabular-nums;
+}
+body.mini .mm-speed[hidden] { display: none; }
+.mm-speed small { font-size: 9px; font-weight: 800; letter-spacing: .12em; margin-left: 3px; opacity: .7; }
+body.mini .g-voice { width: 34px; height: 34px; bottom: auto; top: calc(max(8px, env(safe-area-inset-top)) + 14px); right: calc(max(8px, env(safe-area-inset-right)) + 14px); }
+body.mini .g-voice svg { width: 16px; height: 16px; }
+body.mini .g-recenter { bottom: calc(max(8px, env(safe-area-inset-bottom)) + 50px); right: calc(max(8px, env(safe-area-inset-right)) + 14px); min-height: 32px; }
+body.mini .g-credit { z-index: 2; bottom: calc(max(8px, env(safe-area-inset-bottom)) + 2px); right: calc(max(8px, env(safe-area-inset-right)) + 24px); font-size: 8px; opacity: .6; }
+body.mini .g-edge { width: 30px; height: 30px; margin: -15px 0 0 -15px; z-index: 2; }
+body.mini .g-edge svg { width: 30px; height: 30px; }
+body.mini .g-edge span { display: none; }
