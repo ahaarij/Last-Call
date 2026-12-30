@@ -54,12 +54,21 @@
         <div class="g-turn-text">
           <div class="g-turn-dist" id="gTurnDist"></div>
           <div class="g-turn-road" id="gTurnRoad"></div>
+          <div class="g-turn-sign" id="gTurnSign" hidden></div>
         </div>
       </div>
+      <div class="g-lanes" id="gLanes" hidden aria-label="Lanes"></div>
+      <div class="g-then" id="gThen" hidden><span>THEN</span><svg id="gThenIcon" viewBox="-20 -20 40 40" aria-hidden="true"></svg></div>
     </div>
     <button class="g-recenter" id="gRecenter" type="button" hidden>
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3 L19 20 L12 16 L5 20 Z" fill="currentColor"/></svg>
       RE-CENTER
+    </button>
+    <div class="g-speed" id="gSpeed" hidden><b id="gSpeedNum">0</b><span>KM/H</span></div>
+    <button class="g-voice" id="gVoice" type="button" aria-pressed="true" aria-label="Voice guidance">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>
+        <path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path class="mute" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
     <div class="g-trip">
       <div class="g-status" id="gStatus"></div>
@@ -152,6 +161,8 @@
         <input type="checkbox" class="switch small" id="hapticsToggle"></label>
     </div>
     <div class="menu-sec">
+      <button type="button" role="menuitem" id="menuOffline"><span class="m-check"></span><span class="m-label">Save Map Offline<small id="menuOfflineSub">15 km around you</small></span>
+        <svg class="m-ic" viewBox="0 0 24 24"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button type="button" role="menuitem" id="menuHomes"><span class="m-check"></span><span class="m-label">Homes…</span>
         <svg class="m-ic" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M6 10v9.5h4.5V15h3v4.5H18V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>

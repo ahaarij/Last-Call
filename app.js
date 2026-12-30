@@ -66,9 +66,11 @@
     settingsBtn: $('settingsBtn'), settingsSheet: $('settingsSheet'), settingsScrim: $('settingsScrim'),
     viewList: $('viewList'), hapticsToggle: $('hapticsToggle'), menu: $('menu'), menuCatcher: $('menuCatcher'), menuHomes: $('menuHomes'),
     finder: $('finder'), fName: $('fName'), fSub: $('fSub'), fDist: $('fDist'), fDir: $('fDir'), fArrow: $('fArrow'),
-    gMap: $('gMap'), gTag: $('gTag'), gName: $('gName'), gDist: $('gDist'), gStatus: $('gStatus'),
+    gView: $('game'), gMap: $('gMap'), gTag: $('gTag'), gName: $('gName'), gDist: $('gDist'), gStatus: $('gStatus'),
     gEdge: $('gEdge'), gEdgeDist: $('gEdgeDist'), gRecenter: $('gRecenter'),
     gTurn: $('gTurn'), gTurnIcon: $('gTurnIcon'), gTurnDist: $('gTurnDist'), gTurnRoad: $('gTurnRoad'),
+    gTurnSign: $('gTurnSign'), gLanes: $('gLanes'), gThen: $('gThen'), gThenIcon: $('gThenIcon'),
+    gSpeed: $('gSpeed'), gSpeedNum: $('gSpeedNum'), gVoice: $('gVoice'), menuOffline: $('menuOffline'), menuOfflineSub: $('menuOfflineSub'),
     toast: $('toast'), homeList: $('homeList'), homeName: $('homeName'), homeSearch: $('homeSearch'),
     homeResults: $('homeResults'), homeHere: $('homeHere'),
     pinSheet: $('pinSheet'), pinScrim: $('pinScrim'), pinMeta: $('pinMeta'), pinGo: $('pinGo'),
@@ -303,7 +305,17 @@
       if (pl) t = { place: pl, ...vincenty(p.lat, p.lon, pl.lat, pl.lon) };
       else S.pinned = null;
     }
-    S.target = t || S.ranked[0] || null;
+    let auto = S.ranked[0] || null;
+    const prevId = S.autoId && S.autoId.mode === S.mode ? S.autoId.id : null;
+    if (!t && auto && prevId && auto.place.id !== prevId) {
+      const pl = S.places[S.mode].get(prevId);
+      const prev = pl && { place: pl, ...vincenty(p.lat, p.lon, pl.lat, pl.lon) };
+      const driving = S.view === 'game' && (p.speed || 0) > 2;
+      // while driving the map, stay with the place you're being routed to (a nav app doesn't swap destinations on you)
+      if (prev && (driving || prev.dist - auto.dist < Math.max(20, prev.dist * 0.05))) auto = prev;
+    }
+    if (!t && auto) S.autoId = { mode: S.mode, id: auto.place.id };
+    S.target = t || auto;
     if (needLive(S.mode)) fetchLive(S.mode);
     render.all();
   }
@@ -326,8 +338,19 @@
     // ignore a much worse fix that arrives right after a good one (cell/wifi fallback)
     if (S.pos && c.accuracy > S.pos.acc * 4 && c.accuracy > 50 && Date.now() - S.pos.at < 10000) return;
     S.geoError = null;
-    S.pos = { lat: c.latitude, lon: c.longitude, acc: c.accuracy, alt: c.altitude || 0, altKnown: c.altitude != null, at: Date.now(),
-              course: c.heading, speed: c.speed };
+    const prev = S.pos, now = Date.now();
+    let speed = c.speed, course = c.heading;
+    if ((speed == null || isNaN(speed)) && prev) {   // some phones/browsers omit speed: derive it from the last fix
+      const dt = (now - prev.at) / 1000;
+      if (dt > 0.5 && dt < 15) {
+        const mv = haversine(prev.lat, prev.lon, c.latitude, c.longitude);
+        speed = mv.dist < Math.max(3, c.accuracy * 0.5) ? 0 : mv.dist / dt;
+        if (prev.speed > 0 && speed > 0) speed = prev.speed * 0.5 + speed * 0.5;
+        if (speed > 0 && (course == null || isNaN(course))) course = mv.bearing;
+      }
+    }
+    S.pos = { lat: c.latitude, lon: c.longitude, acc: c.accuracy, alt: c.altitude || 0, altKnown: c.altitude != null, at: now,
+              course, speed };
     if (!S.declAt || approx(S.declAt, S.pos) > 5000) {
       try { S.decl = self.magvar.magvar(S.pos.lat, S.pos.lon, (S.pos.alt || 0) / 1000); } catch { S.decl = 0; }
       S.declAt = { lat: S.pos.lat, lon: S.pos.lon };
@@ -715,13 +738,173 @@
   const easeOut = (x) => 1 - Math.pow(1 - x, 3);
   const travelProfile = (t) => (S.travel !== 'auto' ? S.travel : (t && t.dist < 1500 ? 'foot' : 'car'));
 
+  // ---------- offline map: tiles & fonts kept on the device ----------
+  // MapLibre asks for tiles through the ofm:// protocol, so they go through here (main thread, no service-worker
+  // quirks): cache first, network to fill gaps, quiet refresh after two weeks. "Save Map Offline" fills a second
+  // cache that is never trimmed.
+  const TILES = (() => {
+    const RUNTIME = 'data-tiles', SAVED = 'data-tiles-saved', MAX = 4000, FRESH = 14 * 864e5;
+    const tileKey = (z, x, y) => `${location.origin}/__tiles/${z}/${x}/${y}.pbf`;
+    const fontKey = (f, r) => `${location.origin}/__fonts/${encodeURIComponent(f)}/${r}.pbf`;
+    const fontURL = (f, r) => `https://tiles.openfreemap.org/fonts/${encodeURIComponent(f)}/${r}.pbf`;
+    const resp = (buf) => new Response(buf, { headers: { 'content-type': 'application/x-protobuf', 'x-at': String(Date.now()) } });
+    let template = null, tplPromise = null, puts = 0, registered = false;
+
+    function getTemplate() {
+      if (template) return Promise.resolve(template);
+      if (!tplPromise) tplPromise = (async () => {
+        const stored = localStorage.getItem(LS('tileTpl'));
+        if (!navigator.onLine && stored) return (template = stored);
+        const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 5000);
+        try {
+          const j = await (await fetch('https://tiles.openfreemap.org/planet', { signal: ctl.signal })).json();
+          template = j.tiles[0]; localStorage.setItem(LS('tileTpl'), template);
+        } catch { template = stored; }
+        finally { clearTimeout(timer); tplPromise = null; }
+        if (!template) throw new Error('no tile source');
+        return template;
+      })();
+      return tplPromise;
+    }
+    async function net(z, x, y, signal) {
+      const res = await fetch((await getTemplate()).replace('{z}', z).replace('{x}', x).replace('{y}', y), { signal });
+      if (!res.ok) throw new Error('tile ' + res.status);
+      return res.arrayBuffer();
+    }
+    async function lookup(key) {
+      try {
+        return (await (await caches.open(RUNTIME)).match(key)) || (await (await caches.open(SAVED)).match(key)) || null;
+      } catch { return null; }
+    }
+    async function store(key, buf) {
+      try {
+        const c = await caches.open(RUNTIME);
+        await c.put(key, resp(buf));
+        if (++puts % 100 === 0) {
+          const keys = await c.keys();
+          for (const k of keys.slice(0, Math.max(0, keys.length - MAX))) await c.delete(k);
+        }
+      } catch {}
+    }
+    async function tile(z, x, y, signal) {
+      const key = tileKey(z, x, y);
+      const hit = await lookup(key);
+      if (hit) {
+        if (navigator.onLine && Date.now() - (+hit.headers.get('x-at') || 0) > FRESH) net(z, x, y).then((b) => store(key, b)).catch(() => {});
+        return hit.arrayBuffer();
+      }
+      const buf = await net(z, x, y, signal);
+      store(key, buf);
+      return buf;
+    }
+    async function font(f, r, signal) {
+      const key = fontKey(f, r);
+      const hit = await lookup(key);
+      if (hit) return hit.arrayBuffer();
+      const res = await fetch(fontURL(f, r), { signal });
+      if (!res.ok) throw new Error('font ' + res.status);
+      const buf = await res.arrayBuffer();
+      try { await (await caches.open(SAVED)).put(key, resp(buf)); } catch {}
+      return buf;
+    }
+    function register() {
+      if (registered) return;
+      registered = true;
+      maplibregl.addProtocol('ofm', async (params, ctl) => {
+        const [z, x, y] = params.url.slice('ofm://'.length).split('/').map(Number);
+        return { data: await tile(z, x, y, ctl && ctl.signal) };
+      });
+      maplibregl.addProtocol('ofmfont', async (params, ctl) => {
+        const [f, r] = decodeURIComponent(params.url.slice('ofmfont://'.length)).split('/');
+        return { data: await font(f, r, ctl && ctl.signal) };
+      });
+    }
+    const xy = (lat, lon, z) => {
+      const n = 2 ** z;
+      return [Math.floor((lon + 180) / 360 * n), Math.floor((1 - Math.asinh(Math.tan(lat * RAD)) / Math.PI) / 2 * n)];
+    };
+    // every tile (zoom 5–14; the map over-zooms beyond 14) within `km` of a point, plus the label fonts
+    async function download(lat, lon, km, progress) {
+      await getTemplate();
+      const dLat = km / 110.54, dLon = km / (111.32 * Math.cos(lat * RAD));
+      const jobs = [];
+      const saved = await caches.open(SAVED);
+      for (let z = 5; z <= 14; z++) {
+        const [x0, y0] = xy(lat + dLat, lon - dLon, z), [x1, y1] = xy(lat - dLat, lon + dLon, z);
+        for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) {
+          jobs.push(async () => {
+            const key = tileKey(z, x, y);
+            if (await saved.match(key)) return;
+            await saved.put(key, resp(await net(z, x, y)));
+          });
+        }
+      }
+      for (const [f, r] of [['Noto Sans Bold', '0-255'], ['Noto Sans Bold', '256-511'], ['Noto Sans Bold', '1536-1791'],
+                            ['Noto Sans Italic', '0-255'], ['Noto Sans Italic', '1536-1791']]) {
+        jobs.push(() => font(f, r).catch(() => {}));
+      }
+      let next = 0, done = 0, failed = 0;
+      const worker = async () => {
+        while (next < jobs.length) {
+          const job = jobs[next++];
+          try { await job(); } catch { failed++; }
+          done++;
+          if (done % 8 === 0 || done === jobs.length) progress(done, jobs.length);
+        }
+      };
+      await Promise.all(Array.from({ length: 6 }, worker));
+      return { total: jobs.length, failed };
+    }
+    return { register, download, getTemplate };
+  })();
+
+  // ---------- voice guidance ----------
+  const voice = {
+    on: localStorage.getItem(LS('voice')) !== '0',
+    unlocked: false,
+    pick() {
+      if (this.v !== undefined) return this.v;
+      const vs = ('speechSynthesis' in window && speechSynthesis.getVoices()) || [];
+      if (!vs.length) return null;
+      this.v = vs.find((v) => /^en[-_](GB|US|AU)/i.test(v.lang) && v.localService) || vs.find((v) => /^en/i.test(v.lang)) || null;
+      return this.v;
+    },
+    say(text) {
+      if (!this.on || !text || !('speechSynthesis' in window)) return;
+      try {
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        const v = this.pick();
+        if (v) u.voice = v;
+        u.lang = (v && v.lang) || 'en-GB';
+        u.rate = 1.03;
+        speechSynthesis.speak(u);
+      } catch {}
+    },
+    // iOS only lets a page speak after it has spoken once from a tap
+    unlock() {
+      if (this.unlocked || !('speechSynthesis' in window)) return;
+      this.unlocked = true;
+      try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch {}
+    },
+    set(on) {
+      this.on = on;
+      localStorage.setItem(LS('voice'), on ? '1' : '0');
+      el.gVoice.setAttribute('aria-pressed', String(on));
+      if (!on && 'speechSynthesis' in window) speechSynthesis.cancel();
+    },
+  };
+
   const game = (() => {
     let map = null, ready = false, libPromise = null, creating = null, player = null, pinMarker = null;
     const G = {
       lat: null, lon: null, zoom: 16, follow: true, blend: null,
-      route: null, cum: null, steps: [], routeKey: null, routeLen: 0, routeDur: 0, routeAt: 0, fetching: false,
+      route: null, cum: null, durCum: null, steps: [], routeKey: null, routeLen: 0, routeDur: 0, routeAt: 0, fetching: false,
+      failKey: null, routeId: 0, spoken: new Set(), nav: null, nextTurnIn: null, tickAt: 0, arrivedFor: null,
       lastPulse: 0, placesKey: '', progress: null,
     };
+    const freshNav = () => ({ fixAt: 0, fixPerf: 0, alongFix: 0, along: null, idx: 0, onRoute: null, offSince: null, speed: 0, hdg: G.nav ? G.nav.hdg : null });
+    G.nav = freshNav();
 
     const roadW = (scale) => ['interpolate', ['exponential', 1.5], ['zoom'],
       12, ['*', scale, ['match', ['get', 'class'], ['motorway', 'trunk'], 2.2, ['primary', 'secondary'], 1.5, ['tertiary', 'minor'], 0.9, 0.5]],
@@ -730,8 +913,8 @@
     const NAME = ['coalesce', ['get', 'name:en'], ['get', 'name_en'], ['get', 'name:latin'], ['get', 'name']];
     const STYLE = {
       version: 8,
-      glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
-      sources: { omt: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' } },
+      glyphs: 'ofmfont://{fontstack}/{range}',
+      sources: { omt: { type: 'vector', tiles: ['ofm://{z}/{x}/{y}'], minzoom: 0, maxzoom: 14 } },
       layers: [
         { id: 'bg', type: 'background', paint: { 'background-color': '#1b222b' } },
         { id: 'landcover', type: 'fill', source: 'omt', 'source-layer': 'landcover', paint: { 'fill-color': '#1d2a25', 'fill-opacity': 0.55 } },
@@ -794,6 +977,7 @@
 
     async function create() {
       await loadLib();
+      TILES.register();
       const p = S.pos || { lat: 25.2048, lon: 55.2708 };
       G.lat = p.lat; G.lon = p.lon;
       map = new maplibregl.Map({
@@ -915,10 +1099,10 @@
     function clearPin() { if (pinMarker) { pinMarker.remove(); pinMarker = null; } }
 
     // ----- route geometry helpers -----
-    function nearestOnRoute(p, coords) {
+    function nearestOnRoute(p, coords, from = 0, to = coords.length - 1) {
       const kx = 111320 * Math.cos(p.lat * RAD), ky = 110540;
-      let best = Infinity, idx = 0, bu = 0;
-      for (let i = 0; i < coords.length - 1; i++) {
+      let best = Infinity, idx = from, bu = 0;
+      for (let i = from; i < to; i++) {
         const ax = (coords[i][0] - p.lon) * kx, ay = (coords[i][1] - p.lat) * ky;
         const bx = (coords[i + 1][0] - p.lon) * kx, by = (coords[i + 1][1] - p.lat) * ky;
         const dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy;
@@ -938,11 +1122,34 @@
       return cum;
     }
 
+    const alongOf = (m) => G.cum[m.idx] + m.u * (G.cum[m.idx + 1] - G.cum[m.idx]);
+    // point on the route `d` metres from its start → [lon, lat, segment index]
+    function pointAt(d) {
+      const c = G.cum, R = G.route;
+      d = clamp(d, 0, c[c.length - 1]);
+      let lo = 0, hi = c.length - 1;
+      while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (c[mid] <= d) lo = mid; else hi = mid; }
+      const u = (d - c[lo]) / ((c[hi] - c[lo]) || 1);
+      return [R[lo][0] + (R[hi][0] - R[lo][0]) * u, R[lo][1] + (R[hi][1] - R[lo][1]) * u, lo];
+    }
+    const flatBearing = (a, b) => norm360(Math.atan2((b[0] - a[0]) * Math.cos(a[1] * RAD), b[1] - a[1]) * DEG);
+    function bearingAt(d) { // direction of travel, looking a little ahead so it doesn't twitch at vertices
+      const total = G.cum[G.cum.length - 1];
+      const a = pointAt(Math.min(d, total - 1) - 4), b = pointAt(Math.min(d + 22, total));
+      return (a[0] === b[0] && a[1] === b[1]) ? flatBearing(pointAt(d - 30), pointAt(d)) : flatBearing(a, b);
+    }
+    const routeKeyFor = (t) => (t ? `${t.place.id}|${travelProfile(t)}` : null);
+    const haveRouteNow = () => !!(S.target && G.route && G.routeKey === routeKeyFor(S.target));
+    // steps worth announcing (OSRM also emits "new name" steps when a road just changes its name)
+    const isManeuver = (s) => !(s.type === 'depart' || s.type === 'notification' ||
+      ((s.type === 'new name' || s.type === 'continue') && (!s.modifier || s.modifier === 'straight')));
+
     const MOD_ANGLE = { straight: 0, 'slight right': 45, right: 90, 'sharp right': 135, uturn: 180, 'sharp left': -135, left: -90, 'slight left': -45 };
     function instruction(s) {
-      const road = s.name || s.ref || '';
+      const road = english(s.name) || s.ref || '';
       const onto = road ? ` onto \u2068${road}\u2069` : '';  // isolate Arabic names from the English text
       const m = s.modifier || 'straight';
+      if (m === 'uturn' && !/roundabout|rotary|arrive/.test(s.type)) return 'Make a U-turn';
       switch (s.type) {
         case 'arrive': return 'Arrive at destination';
         case 'roundabout': case 'rotary': case 'exit roundabout': case 'exit rotary':
@@ -959,6 +1166,63 @@
           return `Turn ${m}${onto}`;
       }
     }
+    const latin = (x) => (x && !/[\u0590-\u08ff]/.test(x) ? x : '');
+    let EN;
+    try { EN = new Map(JSON.parse(localStorage.getItem(LS('roadNames')) || '[]')); } catch { EN = new Map(); }
+    let enAt = 0, enSaved = EN.size;
+    function english(name) {
+      if (!name || latin(name)) return name || '';
+      if (EN.has(name)) return EN.get(name);
+      const now = performance.now();
+      if (ready && now - enAt > 1500) {   // learn Arabic → English pairs from the road labels already loaded
+        enAt = now;
+        for (const f of map.querySourceFeatures('omt', { sourceLayer: 'transportation_name' })) {
+          const pr = f.properties || {}, en = pr['name:en'] || pr.name_en || pr['name:latin'];
+          if (pr.name && en && latin(en) && !EN.has(pr.name)) EN.set(pr.name, en);
+        }
+        if (EN.size > enSaved) {   // remember them, so names stay English offline
+          enSaved = EN.size;
+          try { localStorage.setItem(LS('roadNames'), JSON.stringify([...EN].slice(-3000))); } catch {}
+        }
+        if (EN.has(name)) return EN.get(name);
+      }
+      return name;
+    }
+    const ORD = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'];
+    const sideOf = (m) => ((m || '').includes('left') ? 'left' : 'right');
+    function signOf(s) { // "E11 (North): Sheikh Zayed Road, Al Sharjah" → { refs: "E11 North", to: "Sheikh Zayed Road, Al Sharjah" }
+      if (!s.dest) return null;
+      const i = s.dest.indexOf(':');
+      return i < 0 ? { refs: '', to: s.dest } : { refs: s.dest.slice(0, i).replace(/[()]/g, ''), to: s.dest.slice(i + 1).trim() };
+    }
+    function speech(s) {
+      const road = latin(english(s.name)) || (s.ref || '').split(';')[0].replace(/([A-Z]+)(\d+)/g, '$1 $2');
+      const onto = road ? ` onto ${road}` : '';
+      const sg = signOf(s), to = sg && latin(sg.to) ? latin(sg.to).split(',')[0] : '';
+      const toward = to ? ` toward ${to}` : onto;
+      const m = s.modifier || 'straight';
+      if (m === 'uturn' && !/roundabout|rotary|arrive/.test(s.type)) return 'Make a U-turn';
+      switch (s.type) {
+        case 'arrive': return 'You have arrived';
+        case 'roundabout': case 'rotary': case 'exit roundabout': case 'exit rotary':
+          return s.exit ? `At the roundabout, take the ${ORD[s.exit] || 'exit number ' + s.exit} exit${onto}` : `Enter the roundabout${onto}`;
+        case 'roundabout turn': return `At the roundabout, turn ${m}${onto}`;
+        case 'merge': return `Merge${onto}`;
+        case 'on ramp': return `Take the ramp on the ${sideOf(m)}${toward}`;
+        case 'off ramp': return `Take the exit on the ${sideOf(m)}${toward}`;
+        case 'fork': return `Keep ${sideOf(m)}${toward}`;
+        case 'continue': case 'new name': return m === 'straight' ? `Continue${onto}` : `Keep ${sideOf(m)}${onto}`;
+        default:
+          if (m === 'uturn') return 'Make a U-turn';
+          if (m === 'straight') return `Continue straight${onto}`;
+          return `Turn ${m}${onto}`;
+      }
+    }
+    const spokenDist = (m) => {
+      if (m >= 950) { const k = String(Math.round(m / 100) / 10); return `${k} ${k === '1' ? 'kilometre' : 'kilometres'}`; }
+      return `${m >= 100 ? Math.round(m / 50) * 50 : Math.max(10, Math.round(m / 10) * 10)} metres`;
+    };
+
     function turnIcon(s) {
       if (s.type === 'arrive') return '<circle class="dot" cx="0" cy="0" r="9"/>';
       if (/roundabout|rotary/.test(s.type)) return '<circle cx="0" cy="2" r="8"/><path d="M0 18 V10 M8 -6 L14 -14 M14 -14 L5 -14 M14 -14 L14 -5"/>';
@@ -971,20 +1235,74 @@
       return `<path d="M0 16 V-2 L${ex.toFixed(1)} ${ey.toFixed(1)} M${hx1.toFixed(1)} ${hy1.toFixed(1)} L${ex.toFixed(1)} ${ey.toFixed(1)} L${hx2.toFixed(1)} ${hy2.toFixed(1)}"/>`;
     }
 
+    function processRoute(r) {
+      const coords = r.geometry.coordinates, cum = cumulative(coords), leg = r.legs[0] || {};
+      const durs = leg.annotation && leg.annotation.duration;
+      let durCum = null;
+      if (durs && durs.length === coords.length - 1) { durCum = [0]; for (const d of durs) durCum.push(durCum[durCum.length - 1] + d); }
+      const steps = [];
+      let from = 0;
+      for (const st of leg.steps || []) {   // map each manoeuvre to its position along the line
+        const loc = st.maneuver.location;
+        let bi = from, bd = Infinity;
+        for (let i = from; i < coords.length; i++) {
+          const d = Math.abs(coords[i][0] - loc[0]) + Math.abs(coords[i][1] - loc[1]);
+          if (d < bd) { bd = d; bi = i; }
+          if (d < 1e-7) break;
+        }
+        from = bi;
+        const ix = st.intersections && st.intersections[0];
+        steps.push({ loc: [+loc[0].toFixed(4), +loc[1].toFixed(4)], type: st.maneuver.type, modifier: st.maneuver.modifier, exit: st.maneuver.exit, name: st.name, ref: st.ref,
+                     dest: st.destinations || '', exits: st.exits || '', lanes: (ix && ix.lanes) || null, at: cum[bi] });
+      }
+      return { coords, cum, durCum, steps, len: r.distance, dur: r.duration };
+    }
+    function applyRoute(R, key) {
+      G.route = R.coords; G.cum = R.cum; G.durCum = R.durCum; G.steps = R.steps;
+      G.routeLen = R.len; G.routeDur = R.dur; G.routeKey = key;
+      G.routeId++; G.nav = freshNav();
+      const dest = key.split('|')[0];
+      if (G.spokenFor !== dest) { G.spokenFor = dest; G.spoken = new Set(); }
+      if (S.pos) onFix(S.pos, performance.now());
+    }
+    // the last few routes stay on the device, so a trip still has turn-by-turn without signal
+    function saveRoute(key, R) {
+      try {
+        const idx = JSON.parse(localStorage.getItem(LS('routes')) || '[]').filter((k) => k !== key);
+        idx.push(key);
+        while (idx.length > 6) localStorage.removeItem(LS('route:' + idx.shift()));
+        localStorage.setItem(LS('route:' + key), JSON.stringify(R));
+        localStorage.setItem(LS('routes'), JSON.stringify(idx));
+      } catch {}
+    }
+    function savedRoute(key, p) {
+      try {
+        const R = JSON.parse(localStorage.getItem(LS('route:' + key)) || 'null');
+        if (R && R.coords && R.coords.length > 1 && nearestOnRoute(p, R.coords).dist < 300) return R;
+      } catch {}
+      return null;
+    }
+
     async function fetchRoute() {
       const t = S.target, p = S.pos;
-      if (!t || !p || G.fetching || !navigator.onLine) return;
+      if (!t || !p || G.fetching) return;
       const prof = travelProfile(t);
-      const key = `${t.place.id}|${prof}`;
+      const key = routeKeyFor(t);
       const now = performance.now();
-      if (G.routeKey === key && G.route) {
-        if (nearestOnRoute(p, G.route).dist < 45) return;         // still on the route
-        if (now - G.routeAt < 12000) return;                      // re-route at most every 12 s
-      } else if (G.routeKey === key && now - G.routeAt < 30000) return; // failed recently
+      const rerouting = G.routeKey === key && !!G.route;
+      if (rerouting) {
+        if (G.nav.onRoute !== false) return;                          // on the route (or not matched yet)
+        if (now - (G.nav.offSince || now) < 3000) return;             // off it for 3 s before re-routing
+        if (now - G.routeAt < 6000) return;
+      } else if (G.failKey === key && now - G.routeAt < 30000) return; // failed recently
+      if (!navigator.onLine) {
+        if (!rerouting) { const R = savedRoute(key, p); if (R) { applyRoute(R, key); sync(true); } }
+        return;
+      }
       G.fetching = true; G.routeAt = now;
       sync(true);
       const ll = `${p.lon.toFixed(6)},${p.lat.toFixed(6)};${t.place.lon},${t.place.lat}`;
-      const q = '?overview=full&geometries=geojson&steps=true';
+      const q = '?overview=full&geometries=geojson&steps=true&annotations=duration';
       const urls = [`https://routing.openstreetmap.de/routed-${prof}/route/v1/driving/${ll}${q}`];
       if (prof === 'car') urls.push(`https://router.project-osrm.org/route/v1/driving/${ll}${q}`);
       let r = null;
@@ -996,31 +1314,126 @@
         } catch {} finally { clearTimeout(timer); }
       }
       G.fetching = false;
-      const cur = S.target;
-      if (!cur || `${cur.place.id}|${travelProfile(cur)}` !== key) { G.routeKey = null; fetchRoute(); return; }
-      G.routeKey = key;
+      if (routeKeyFor(S.target) !== key) { fetchRoute(); return; }
       if (r) {
-        G.route = r.geometry.coordinates;
-        G.cum = cumulative(G.route);
-        G.routeLen = r.distance; G.routeDur = r.duration;
-        // map each manoeuvre to its position along the line
-        G.steps = [];
-        let from = 0;
-        for (const st of (r.legs[0] && r.legs[0].steps) || []) {
-          const loc = st.maneuver.location;
-          let bi = from, bd = Infinity;
-          for (let i = from; i < G.route.length; i++) {
-            const d = Math.abs(G.route[i][0] - loc[0]) + Math.abs(G.route[i][1] - loc[1]);
-            if (d < bd) { bd = d; bi = i; }
-            if (d < 1e-7) break;
-          }
-          from = bi;
-          G.steps.push({ type: st.maneuver.type, modifier: st.maneuver.modifier, exit: st.maneuver.exit, name: st.name, ref: st.ref, at: G.cum[bi] });
+        // the router starts at the nearest road; start the line where you actually are (car park, building…)
+        const c0 = r.geometry.coordinates[0], gap = haversine(p.lat, p.lon, c0[1], c0[0]).dist;
+        if (gap > 8) {
+          r.geometry.coordinates.unshift([p.lon, p.lat]);
+          const ann = r.legs[0] && r.legs[0].annotation;
+          if (ann && ann.duration) ann.duration.unshift(gap / 4);
         }
+        const R = processRoute(r);
+        applyRoute(R, key); saveRoute(key, R); G.failKey = null;
+        if (!rerouting && prof === 'car') voice.say(`Starting route to ${latin(t.place.name) || 'your destination'}. ${Math.max(1, Math.round(R.dur / 60))} minutes.`);
+      } else if (rerouting) {
+        G.nav.offSince = now;                                         // keep the old route, try again shortly
       } else {
-        G.route = null; G.cum = null; G.steps = [];
+        const R = savedRoute(key, p);
+        if (R) applyRoute(R, key); else { G.route = null; G.routeKey = null; }
+        G.failKey = key;
       }
       sync();
+    }
+
+    // match a new GPS fix to the route: how far along it you are, and whether you've left it
+    function onFix(p, now) {
+      const N = G.nav;
+      N.fixAt = p.at; N.fixPerf = now;
+      N.speed = p.speed > 0.4 ? p.speed : 0;
+      if (!haveRouteNow()) { N.onRoute = null; return; }
+      const R = G.route;
+      let m = nearestOnRoute(p, R, Math.max(0, N.idx - 3), Math.min(R.length - 1, N.idx + 400)); // near where you were
+      if (m.dist > 30) { const f = nearestOnRoute(p, R); if (f.dist < m.dist - 10) m = f; }
+      const tol = clamp((p.acc || 10) * 1.5, 25, 60);
+      if (m.dist <= tol) {
+        let a = alongOf(m);
+        if (N.along != null && a < N.along && N.along - a < 20) a = N.along; // GPS wobbling backwards: hold still
+        N.alongFix = a; N.idx = m.idx; N.onRoute = true; N.offSince = null;
+        if (N.along == null) N.along = a;
+      } else {
+        N.onRoute = false;
+        N.offSince = N.offSince || now;
+      }
+    }
+
+    // turn banner, lanes, trip line, route line and voice prompts — runs ~5×/s while there's a route
+    function navTick() {
+      const t = S.target, p = S.pos;
+      if (!t || !p) return false;
+      if (isHere(t, p)) {
+        el.gTurn.hidden = el.gLanes.hidden = el.gThen.hidden = true; G.nextTurnIn = null;
+        setText(el.gStatus, 'YOU HAVE ARRIVED');
+        if (ready) map.getSource('route').setData(line([]));
+        if (G.arrivedFor !== t.place.id && haveRouteNow()) { G.arrivedFor = t.place.id; voice.say(`You have arrived at ${latin(t.place.name) || 'your destination'}`); }
+        return true;
+      }
+      if (!haveRouteNow()) return false;
+      const N = G.nav;
+      const total = G.cum[G.cum.length - 1] || 1;
+      const along = N.along != null ? N.along : alongOf(nearestOnRoute(p, G.route));
+      const here = pointAt(along);
+      const remain = Math.max(0, total - along);
+      let secs;
+      if (G.durCum) {
+        const i = here[2], seg = (G.cum[i + 1] - G.cum[i]) || 1;
+        secs = G.durCum[G.durCum.length - 1] - (G.durCum[i] + (G.durCum[i + 1] - G.durCum[i]) * clamp((along - G.cum[i]) / seg, 0, 1));
+      } else secs = G.routeDur * (remain / total);
+      const eta = new Date(Date.now() + secs * 1000);
+      const mins = Math.max(1, Math.round(secs / 60));
+      setText(el.gStatus, N.onRoute === false
+        ? (G.fetching ? 'OFF ROUTE · REROUTING…' : 'OFF ROUTE')
+        : `${mins} MIN  ·  ${fmtDist(remain).join(' ').toUpperCase()}  ·  ARRIVE ${eta.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`);
+
+      // route line from where you are
+      const from = N.onRoute === false ? [p.lon, p.lat] : [G.lon ?? here[0], G.lat ?? here[1]];
+      if (ready) map.getSource('route').setData(line([from, ...G.route.slice(here[2] + 1), [t.place.lon, t.place.lat]]));
+
+      // next manoeuvre
+      const k = G.steps.findIndex((s) => isManeuver(s) && s.at > along + 3);
+      const next = G.steps[k];
+      G.nextTurnIn = next ? next.at - along : null;
+      if (!next) { el.gTurn.hidden = el.gLanes.hidden = el.gThen.hidden = true; return true; }
+      const d = Math.max(0, next.at - along);
+      el.gTurn.hidden = false;
+      setHTML(el.gTurnIcon, turnIcon(next));
+      setText(el.gTurnDist, fmtDist(d).join(' ').toUpperCase());
+      setText(el.gTurnRoad, instruction(next));
+      const sg = signOf(next);
+      const sign = [next.exits ? 'EXIT ' + next.exits.split(';')[0] : '', sg ? [sg.refs, sg.to].filter(Boolean).join(' · ') : ''].filter(Boolean).join('  ');
+      el.gTurnSign.hidden = !sign;
+      setText(el.gTurnSign, sign);
+      // lane arrows (only when some lanes are wrong for this turn — otherwise they say nothing)
+      const lanes = next.lanes;
+      if (lanes && lanes.length > 1 && lanes.some((l) => !l.valid) && d < 1500) {
+        el.gLanes.hidden = false;
+        setHTML(el.gLanes, lanes.map((l) => {
+          const ind = (l.valid && l.indications.includes(next.modifier) ? next.modifier : l.indications[0]) || 'straight';
+          return `<svg viewBox="-20 -20 40 40" class="${l.valid ? '' : 'off'}">${turnIcon({ modifier: ind === 'none' ? 'straight' : ind })}</svg>`;
+        }).join(''));
+      } else el.gLanes.hidden = true;
+      // "then": a second manoeuvre right after this one
+      const after = G.steps.slice(k + 1).find(isManeuver);
+      const soon = after && after.at - next.at < 150;
+      el.gThen.hidden = !soon;
+      if (soon) setHTML(el.gThenIcon, turnIcon(after));
+
+      // voice: a heads-up well before the turn, then the instruction just before it
+      if (N.onRoute) {
+        const car = travelProfile(t) === 'car', v = Math.max(N.speed, car ? 8 : 1.4);
+        const farAt = car ? Math.max(400, v * 25) : 120, nearAt = car ? Math.max(60, v * 7) : 25;
+        const id = next.loc ? `${next.loc}|${next.type}|${next.modifier}` : `${G.routeId}|${k}`; // same junction = same prompt
+        if (next.type === 'arrive') {
+          if (d <= nearAt * 1.5 && !G.spoken.has(id)) { G.spoken.add(id); voice.say(`Your destination, ${latin(t.place.name) || ''}, is ahead`); }
+        } else if (d <= nearAt && !G.spoken.has(id + 'n')) {
+          G.spoken.add(id + 'n'); G.spoken.add(id + 'f');
+          voice.say(speech(next) + (soon ? `, then ${speech(after).replace(/^./, (c) => c.toLowerCase())}` : ''));
+        } else if (d <= farAt && d > nearAt * 2 && !G.spoken.has(id + 'f')) {
+          G.spoken.add(id + 'f');
+          voice.say(`In ${spokenDist(d)}, ${speech(next).replace(/^./, (c) => c.toLowerCase())}`);
+        }
+      }
+      return true;
     }
 
     // push target, places and route to the map; update the turn banner and trip line
@@ -1043,62 +1456,82 @@
         map.getSource('target').setData(pointFC(t ? t.place : null));
       }
 
-      const key = t ? `${t.place.id}|${prof}` : null;
-      const haveRoute = !!(t && p && G.route && G.routeKey === key);
-      let status = '', coords = [];
-      el.gTurn.hidden = true;
-      if (!p) status = 'WAITING FOR GPS';
-      else if (!t) status = '';
-      else if (isHere(t, p)) { status = 'YOU HAVE ARRIVED'; coords = []; }
-      else if (haveRoute) {
-        const near = nearestOnRoute(p, G.route);
-        const segLen = G.cum[near.idx + 1] - G.cum[near.idx];
-        const along = G.cum[near.idx] + near.u * segLen;
-        const total = G.cum[G.cum.length - 1] || 1;
-        const remain = Math.max(0, total - along);
-        coords = [[p.lon, p.lat], ...G.route.slice(near.idx + 1), [t.place.lon, t.place.lat]];
-        const secs = G.routeDur * (remain / total);
-        const eta = new Date(Date.now() + secs * 1000);
-        const mins = Math.max(1, Math.round(secs / 60));
-        status = `${mins} MIN  ·  ${fmtDist(remain).join(' ').toUpperCase()}  ·  ARRIVE ${eta.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
-        const next = G.steps.find((s) => s.type !== 'depart' && s.at > along + 3);
-        if (next) {
-          el.gTurn.hidden = false;
-          setHTML(el.gTurnIcon, turnIcon(next));
-          setText(el.gTurnDist, next.type === 'arrive' ? fmtDist(Math.max(0, next.at - along)).join(' ').toUpperCase()
-                                                       : fmtDist(Math.max(0, next.at - along)).join(' ').toUpperCase());
-          setText(el.gTurnRoad, instruction(next));
+      if (!navTick()) {
+        el.gTurn.hidden = el.gLanes.hidden = el.gThen.hidden = true;
+        G.nextTurnIn = null;
+        let status = '', coords = [];
+        if (!p) status = 'WAITING FOR GPS';
+        else if (t) {
+          coords = [[p.lon, p.lat], [t.place.lon, t.place.lat]];
+          status = G.fetching ? 'PLOTTING ROUTE…' : navigator.onLine ? 'NO ROUTE FOUND · STRAIGHT LINE' : 'OFFLINE · STRAIGHT LINE';
         }
-      } else {
-        coords = [[p.lon, p.lat], [t.place.lon, t.place.lat]];
-        status = G.fetching ? 'PLOTTING ROUTE…' : navigator.onLine ? 'NO ROUTE FOUND · STRAIGHT LINE' : 'OFFLINE · STRAIGHT LINE';
+        setText(el.gStatus, status);
+        if (ready) map.getSource('route').setData(line(coords));
       }
-      setText(el.gStatus, status);
-      if (ready) map.getSource('route').setData(line(coords));
       if (!skipFetch) fetchRoute();
     }
 
     function frame(t, dt, h) {
       const tgt = S.target, p = S.pos;
       if (!ready || !p) return;
+      const N = G.nav;
+      if (p.at !== N.fixAt) onFix(p, t);
+      else if (t - N.fixPerf > 4000) N.speed = 0;   // no fixes for a while: you've stopped (phones only report movement)
 
-      // glide between GPS fixes instead of jumping
-      const kp = 1 - Math.exp(-dt / 450);
-      G.lat += (p.lat - G.lat) * kp; G.lon += (p.lon - G.lon) * kp;
-      const heading = norm360(-anim.dial);
+      const compass = h != null;
+      let hdgWant = compass ? norm360(-anim.dial) : (N.hdg ?? 0);
+      const onRoute = haveRouteNow() && N.onRoute;
+      if (onRoute) {
+        // snapped to the road; between fixes keep rolling forward at your speed (dead reckoning)
+        const total = G.cum[G.cum.length - 1];
+        const want = Math.min(total, N.alongFix + N.speed * Math.min(2.5, (t - N.fixPerf) / 1000));
+        N.along += (want - N.along) * (1 - Math.exp(-dt / 220));
+        const pt = pointAt(N.along);
+        G.lon = pt[0]; G.lat = pt[1];
+        if (N.speed > 2.5 || !compass) hdgWant = bearingAt(N.along);   // driving: the road's direction, not the phone's
+      } else {
+        let tl = p.lat, tn = p.lon;
+        if (N.speed > 1.5 && p.course != null && !isNaN(p.course)) {
+          const m = N.speed * Math.min(2, (t - N.fixPerf) / 1000);
+          tl += m * Math.cos(p.course * RAD) / 110540;
+          tn += m * Math.sin(p.course * RAD) / (111320 * Math.cos(p.lat * RAD));
+          if (N.speed > 2.5 || !compass) hdgWant = p.course;
+        }
+        const kp = 1 - Math.exp(-dt / 350);
+        G.lat += (tl - G.lat) * kp; G.lon += (tn - G.lon) * kp;
+      }
+      if (N.hdg == null) N.hdg = hdgWant;
+      N.hdg = norm360(N.hdg + shortest(hdgWant - N.hdg) * (1 - Math.exp(-dt / 180)));
+      const heading = N.hdg;
       player.setLngLat([G.lon, G.lat]);
       player.setRotation(heading);
       G.orbit.style.display = tgt ? '' : 'none';
-      G.orbit.style.transform = `rotate(${anim.arrow.toFixed(2)}deg)`;
+      if (tgt) G.orbit.style.transform = `rotate(${shortest(tgt.bearing - heading).toFixed(2)}deg)`;
+
+      if (t - G.tickAt > 200) {
+        G.tickAt = t;
+        navTick();
+        const kmh = Math.round(N.speed * 3.6);
+        el.gSpeed.hidden = !(kmh >= 3);
+        setText(el.gSpeedNum, String(kmh));
+      }
 
       if (G.follow && !G.touching && t > (G.resumeAt || 0)) {
-        let zt = 16.6;
-        if (tgt) {
+        let zt = 16.6, pitch = 52, top = innerHeight * 0.28;
+        const kmh = N.speed * 3.6;
+        if (onRoute && kmh > 8) {
+          // like a car nav app: zoom out with speed, in for the next turn, you low on screen looking ahead
+          zt = clamp(17.3 - 0.75 * Math.log2(Math.max(kmh, 20) / 20), 15, 17.3);
+          if (G.nextTurnIn != null && G.nextTurnIn < 180) zt += 0.5;
+          pitch = 58; top = innerHeight * 0.4;
+        } else if (tgt) {
           const mpp = tgt.dist / (Math.min(innerWidth, innerHeight) * 0.42);
           zt = clamp(Math.log2(156543.03 * Math.cos(G.lat * RAD) / Math.max(mpp, 0.01)), 13, 17.4);
         }
         G.zoom += (zt - G.zoom) * (1 - Math.exp(-dt / 700));
-        const want = { lon: G.lon, lat: G.lat, zoom: G.zoom, bearing: heading, pitch: 52, top: innerHeight * 0.28 };
+        G.pitch = G.pitch == null ? pitch : G.pitch + (pitch - G.pitch) * (1 - Math.exp(-dt / 700));
+        G.top = G.top == null ? top : G.top + (top - G.top) * (1 - Math.exp(-dt / 700));
+        const want = { lon: G.lon, lat: G.lat, zoom: G.zoom, bearing: heading, pitch: G.pitch, top: G.top };
         let cam = want;
         if (G.blend) { // ease back from wherever the user left the camera
           const e = easeOut(clamp((t - G.blend.t0) / 700, 0, 1)), f = G.blend.from;
@@ -1127,9 +1560,9 @@
         const me = map.project([G.lon, G.lat]);
         const sp = map.project([tgt.place.lon, tgt.place.lat]);
         let a;
-        if (G.follow) a = anim.arrow;
+        if (G.follow) a = shortest(tgt.bearing - map.getBearing());
         else a = Math.atan2(sp.x - me.x, -(sp.y - me.y)) * DEG;
-        const facingAway = G.follow && Math.abs(shortest(anim.arrow)) > 100;
+        const facingAway = G.follow && Math.abs(a) > 100;
         const onScreen = !facingAway && sp.x > L && sp.x < R && sp.y > T && sp.y < B;
         if (onScreen) { el.gEdge.style.display = 'none'; }
         else {
@@ -1149,6 +1582,10 @@
       }
     }
 
+    if (new URLSearchParams(location.search).has('debug')) {
+      window.__nav = () => ({ lat: G.lat, lon: G.lon, along: G.nav.along, onRoute: G.nav.onRoute, hdg: G.nav.hdg, speed: G.nav.speed,
+                              zoom: map && map.getZoom(), routePts: G.route && G.route.length, routeId: G.routeId, route: G.route });
+    }
     return { show, sync, frame, recenter, clearPin, resize: () => map && map.resize() };
   })();
 
@@ -1248,11 +1685,44 @@
     recompute();
   }
 
+  // ---------- save the map around you for offline use ----------
+  let savingOffline = false;
+  function offlineSub() {
+    try {
+      const o = JSON.parse(localStorage.getItem(LS('offline')) || 'null');
+      if (o) {
+        const where = S.pos ? ` · ${fmtDist(haversine(S.pos.lat, S.pos.lon, o.lat, o.lon).dist).join(' ')} away` : '';
+        setText(el.menuOfflineSub, `Saved ${new Date(o.at).toLocaleDateString([], { day: 'numeric', month: 'short' })}${where} · tap to update`);
+        return;
+      }
+    } catch {}
+    setText(el.menuOfflineSub, '15 km around you');
+  }
+  async function saveOffline() {
+    if (savingOffline) return;
+    if (!S.pos) { toast('Waiting for your location…'); return; }
+    if (!navigator.onLine) { toast('Connect to the internet to save the map'); return; }
+    savingOffline = true;
+    const { lat, lon } = S.pos;
+    try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch {}
+    toast('Saving map…');
+    try {
+      const r = await TILES.download(lat, lon, 15, (done, total) => toast(`Saving map… ${Math.round(done / total * 100)}%`));
+      localStorage.setItem(LS('offline'), JSON.stringify({ lat, lon, at: Date.now() }));
+      toast(r.failed ? `Map saved, but ${r.failed} pieces failed. Try again later.` : 'Map saved. It works offline within 15 km.');
+    } catch {
+      toast('Couldn\u2019t save the map. Try again later.');
+    }
+    savingOffline = false;
+    offlineSub();
+  }
+
   // ---------- options menu: iOS-style pull-down from the ••• button ----------
   let menuOpen = false;
   function openMenu() {
     if (menuOpen) return;
     menuOpen = true;
+    offlineSub();
     el.menu.classList.add('open');
     el.menu.setAttribute('aria-hidden', 'false');
     el.settingsBtn.setAttribute('aria-expanded', 'true');
@@ -1274,6 +1744,9 @@
       setView(btn.dataset.view);           // checkmark moves instantly…
       haptic(8);
       setTimeout(closeMenu, 140);          // …then the menu tucks away
+    } else if (btn === el.menuOffline) {
+      closeMenu();
+      saveOffline();
     } else if (btn === el.menuHomes) {
       closeMenu();
       settings.set('large');
@@ -1387,6 +1860,14 @@
     bindSegmented();
     el.listBtn.addEventListener('click', () => nearby.set('medium'));
     bindMenu();
+    el.gVoice.setAttribute('aria-pressed', String(voice.on));
+    el.gVoice.addEventListener('click', () => {
+      voice.set(!voice.on);
+      voice.unlock();
+      toast(voice.on ? 'Voice guidance on' : 'Voice guidance off');
+      if (voice.on) voice.say('Voice guidance on');
+    });
+    el.gView.addEventListener('pointerdown', () => voice.unlock(), { passive: true });
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       if (menuOpen) closeMenu(); else if (pinSheet.state) pinSheet.set(null); else if (settings.state) settings.set(null); else if (nearby.state) nearby.set(null);

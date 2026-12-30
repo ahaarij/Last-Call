@@ -13,6 +13,22 @@ arrival time, Walk / Drive, tap a marker to go there, and long-press to drop a p
 **Home** tab: points to your nearest saved home. Add homes via ••• → Homes… (address search via Photon/komoot,
 current location) or by long-pressing the map. Homes are stored only on the device.
 
+## Driving navigation (Waypoint view)
+- **Snapped to the road:** each GPS fix is matched to the route, and between fixes the arrow keeps rolling forward at your
+  speed, so it glides along the road instead of jumping. While driving, the map turns with the road, not the phone.
+- **Turn-by-turn:** voice prompts (heads-up ~25 s before a turn, then the instruction itself, with "then…" for back-to-back
+  turns), lane arrows where some lanes are wrong for the turn, exit numbers and road signs, English road names
+  (learned from the map labels and remembered for offline use), speedometer, ETA from per-road speeds.
+- **Rerouting:** off the route for 3 s → new route (at most every 6 s). The destination stays fixed while you drive.
+- **Limits:** routes come from the free OSRM servers: no live traffic, no speed limits, no police or hazard reports.
+  Real-time traffic needs a paid or key-based API (e.g. TomTom, Mapbox, HERE).
+
+## Offline
+- App, map library and UAE places are stored on the device on first visit; compass, finder and distances need no signal.
+- Map tiles you've seen are cached automatically (up to ~4,000), and ••• → **Save Map Offline** stores everything within
+  15 km of you (~330 tiles, ~16 MB).
+- The last 6 routes are kept, so a trip you started keeps turn-by-turn without signal. New routes need a connection.
+
 ## How it's accurate
 - **Distance & bearing:** Vincenty on the WGS-84 ellipsoid (matches GeographicLib to < 1 mm).
 - **Heading:** iOS `webkitCompassHeading` / Android `deviceorientationabsolute`, corrected
